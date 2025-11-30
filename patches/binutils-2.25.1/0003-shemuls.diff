@@ -1,7 +1,7 @@
-diff -ur ../baseline/binutils-2.25.1/bfd/config.bfd binutils-2.25.1/bfd/config.bfd
---- ../baseline/binutils-2.25.1/bfd/config.bfd	2014-10-14 07:32:02.000000000 +0000
-+++ binutils-2.25.1/bfd/config.bfd	2015-09-04 19:24:08.678337083 +0000
-@@ -1370,6 +1370,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0002-cas/bfd/config.bfd binutils-2.25.1-0003-shemuls/bfd/config.bfd
+--- a/bfd/config.bfd	2014-10-14 07:32:02.000000000 +0000
++++ b/bfd/config.bfd	2025-11-30 01:39:20.509138358 +0000
+@@ -1370,6 +1370,7 @@ case "${targ}" in
    sh-*-linux*)
      targ_defvec=sh_elf32_linux_be_vec
      targ_selvecs="sh_elf32_linux_vec sh64_elf32_linux_vec sh64_elf32_linux_be_vec sh64_elf64_linux_vec sh64_elf64_linux_be_vec"
@@ -9,7 +9,7 @@ diff -ur ../baseline/binutils-2.25.1/bfd/config.bfd binutils-2.25.1/bfd/config.b
      want64=true
      ;;
  #endif /* BFD64 */
-@@ -1377,10 +1378,12 @@
+@@ -1377,10 +1378,12 @@ case "${targ}" in
    sh*eb-*-linux*)
      targ_defvec=sh_elf32_linux_be_vec
      targ_selvecs=sh_elf32_linux_vec
@@ -22,10 +22,10 @@ diff -ur ../baseline/binutils-2.25.1/bfd/config.bfd binutils-2.25.1/bfd/config.b
      ;;
  
    sh-*-uclinux* | sh[12]-*-uclinux*)
-diff -ur ../baseline/binutils-2.25.1/ld/configure.tgt binutils-2.25.1/ld/configure.tgt
---- ../baseline/binutils-2.25.1/ld/configure.tgt	2014-10-14 07:32:04.000000000 +0000
-+++ binutils-2.25.1/ld/configure.tgt	2015-09-04 19:22:05.151677949 +0000
-@@ -623,15 +623,17 @@
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0002-cas/ld/configure.tgt binutils-2.25.1-0003-shemuls/ld/configure.tgt
+--- a/ld/configure.tgt	2014-10-14 07:32:04.000000000 +0000
++++ b/ld/configure.tgt	2025-11-30 01:39:20.511413647 +0000
+@@ -623,15 +623,17 @@ s390-*-linux*)          targ_emul=elf_s3
  score-*-elf)            targ_emul=score7_elf
  			targ_extra_emuls=score3_elf ;;
  sh-*-linux*)		targ_emul=shlelf_linux

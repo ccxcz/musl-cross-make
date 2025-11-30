@@ -1,8 +1,7 @@
-diff --git a/gcc/cgraph.c b/gcc/cgraph.c
-index fcdc02e..db04afd 100644
---- a/gcc/cgraph.c
-+++ b/gcc/cgraph.c
-@@ -1169,7 +1169,7 @@ cgraph_function_body_availability (struct cgraph_node *node)
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0001-musl/gcc/cgraph.c gcc-4.2.1-0002-weakbugs/gcc/cgraph.c
+--- a/gcc/cgraph.c	2007-03-05 23:52:09.000000000 +0000
++++ b/gcc/cgraph.c	2025-11-30 02:42:07.495133890 +0000
+@@ -1169,7 +1169,7 @@ cgraph_function_body_availability (struc
       inline and offline) having same side effect characteristics as
       good optimization is what this optimization is about.  */
  
@@ -11,7 +10,7 @@ index fcdc02e..db04afd 100644
  	   && !DECL_COMDAT (node->decl) && !DECL_EXTERNAL (node->decl))
      avail = AVAIL_OVERWRITABLE;
    else avail = AVAIL_AVAILABLE;
-@@ -1190,7 +1190,8 @@ cgraph_variable_initializer_availability (struct cgraph_varpool_node *node)
+@@ -1190,7 +1190,8 @@ cgraph_variable_initializer_availability
    /* If the variable can be overwritten, return OVERWRITABLE.  Takes
       care of at least two notable extensions - the COMDAT variables
       used to share template instantiations in C++.  */
@@ -21,11 +20,10 @@ index fcdc02e..db04afd 100644
      return AVAIL_OVERWRITABLE;
    return AVAIL_AVAILABLE;
  }
-diff --git a/gcc/ipa-inline.c b/gcc/ipa-inline.c
-index 84ef830..73d9fcc 100644
---- a/gcc/ipa-inline.c
-+++ b/gcc/ipa-inline.c
-@@ -300,7 +300,7 @@ cgraph_default_inline_p (struct cgraph_node *n, const char **reason)
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0001-musl/gcc/ipa-inline.c gcc-4.2.1-0002-weakbugs/gcc/ipa-inline.c
+--- a/gcc/ipa-inline.c	2006-12-13 12:17:52.000000000 +0000
++++ b/gcc/ipa-inline.c	2025-11-30 02:42:07.498772481 +0000
+@@ -300,7 +300,7 @@ cgraph_default_inline_p (struct cgraph_n
  
    if (n->inline_decl)
      decl = n->inline_decl;
@@ -34,11 +32,10 @@ index 84ef830..73d9fcc 100644
      {
        if (reason)
  	*reason = N_("function not inlinable");
-diff --git a/gcc/ipa-pure-const.c b/gcc/ipa-pure-const.c
-index fdaff50..1bfd577 100644
---- a/gcc/ipa-pure-const.c
-+++ b/gcc/ipa-pure-const.c
-@@ -512,7 +512,7 @@ analyze_function (struct cgraph_node *fn)
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0001-musl/gcc/ipa-pure-const.c gcc-4.2.1-0002-weakbugs/gcc/ipa-pure-const.c
+--- a/gcc/ipa-pure-const.c	2006-11-25 16:45:09.000000000 +0000
++++ b/gcc/ipa-pure-const.c	2025-11-30 02:42:07.499428221 +0000
+@@ -512,7 +512,7 @@ analyze_function (struct cgraph_node *fn
    /* If this function does not return normally or does not bind local,
       do not touch this unless it has been marked as const or pure by the
       front end.  */
@@ -47,10 +44,9 @@ index fdaff50..1bfd577 100644
        || !targetm.binds_local_p (decl))
      {
        l->pure_const_state = IPA_NEITHER;
-diff --git a/gcc/tree-inline.c b/gcc/tree-inline.c
-index 1c0b79b..5a3ba7e 100644
---- a/gcc/tree-inline.c
-+++ b/gcc/tree-inline.c
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0001-musl/gcc/tree-inline.c gcc-4.2.1-0002-weakbugs/gcc/tree-inline.c
+--- a/gcc/tree-inline.c	2007-04-26 07:39:25.000000000 +0000
++++ b/gcc/tree-inline.c	2025-11-30 02:42:07.499929681 +0000
 @@ -1522,6 +1522,8 @@ inlinable_function_p (tree fn)
    else if (!DECL_INLINE (fn) && !flag_unit_at_a_time)
      inlinable = false;

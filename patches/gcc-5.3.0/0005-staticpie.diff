@@ -1,6 +1,7 @@
---- gcc-5.2.0.orig/gcc/config/gnu-user.h	2015-01-05 12:33:28.000000000 +0000
-+++ gcc-5.2.0/gcc/config/gnu-user.h	2015-08-25 08:15:18.354957759 +0000
-@@ -42,8 +42,8 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0004-j2/gcc/config/gnu-user.h gcc-5.3.0-0005-staticpie/gcc/config/gnu-user.h
+--- a/gcc/config/gnu-user.h	2015-01-05 12:33:28.000000000 +0000
++++ b/gcc/config/gnu-user.h	2025-11-30 02:46:04.777165151 +0000
+@@ -42,8 +42,8 @@ see the files COPYING3 and COPYING.RUNTI
  
  #if defined HAVE_LD_PIE
  #define GNU_USER_TARGET_STARTFILE_SPEC \
@@ -11,9 +12,10 @@
     %{fvtable-verify=none:%s; \
       fvtable-verify=preinit:vtv_start_preinit.o%s; \
       fvtable-verify=std:vtv_start.o%s}"
---- gcc-5.2.0.orig/gcc/gcc.c	2015-03-10 09:37:41.000000000 +0000
-+++ gcc-5.2.0/gcc/gcc.c	2015-09-30 00:25:33.225927941 +0000
-@@ -739,7 +739,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0004-j2/gcc/gcc.c gcc-5.3.0-0005-staticpie/gcc/gcc.c
+--- a/gcc/gcc.c	2015-03-10 09:37:41.000000000 +0000
++++ b/gcc/gcc.c	2025-11-30 02:46:04.781643653 +0000
+@@ -739,7 +739,7 @@ proper position among the other output f
  
  #ifndef LINK_PIE_SPEC
  #ifdef HAVE_LD_PIE

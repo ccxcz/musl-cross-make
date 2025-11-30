@@ -1,7 +1,6 @@
-diff --git a/libcilkrts/runtime/os-unix.c b/libcilkrts/runtime/os-unix.c
-index c419fb68abf..155d8669e91 100644
---- a/libcilkrts/runtime/os-unix.c
-+++ b/libcilkrts/runtime/os-unix.c
+diff -ru --no-dereference --show-c-function gcc-7.5.0-0002-posix_memalign/libcilkrts/runtime/os-unix.c gcc-7.5.0-0003-cilkrts/libcilkrts/runtime/os-unix.c
+--- a/libcilkrts/runtime/os-unix.c	2016-12-01 14:48:49.000000000 +0000
++++ b/libcilkrts/runtime/os-unix.c	2025-11-30 03:10:14.239211305 +0000
 @@ -55,6 +55,7 @@
  #if defined __linux__
  #   include <sys/sysinfo.h>

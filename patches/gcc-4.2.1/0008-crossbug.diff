@@ -1,7 +1,6 @@
-diff --git a/Makefile.in b/Makefile.in
-index 218d8fa..45c1764 100644
---- a/Makefile.in
-+++ b/Makefile.in
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0006-defaultpie/Makefile.in gcc-4.2.1-0008-crossbug/Makefile.in
+--- a/Makefile.in	2006-12-29 17:47:06.000000000 +0000
++++ b/Makefile.in	2025-11-30 02:42:44.281598693 +0000
 @@ -208,7 +208,7 @@ BASE_TARGET_EXPORTS = \
  	RANLIB="$(RANLIB_FOR_TARGET)"; export RANLIB; \
  	STRIP="$(STRIP_FOR_TARGET)"; export STRIP; \

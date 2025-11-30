@@ -1,7 +1,7 @@
-diff -ur binutils-2.25.1.orig/bfd/elfxx-mips.c binutils-2.25.1/bfd/elfxx-mips.c
---- binutils-2.25.1.orig/bfd/elfxx-mips.c	2018-01-31 11:26:12.000000000 -0500
-+++ binutils-2.25.1/bfd/elfxx-mips.c	2018-01-31 12:16:00.179841734 -0500
-@@ -3228,7 +3228,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0007-tcarm/bfd/elfxx-mips.c binutils-2.25.1-0008-mips-pie-tls/bfd/elfxx-mips.c
+--- a/bfd/elfxx-mips.c	2025-11-30 01:39:11.000000000 +0000
++++ b/bfd/elfxx-mips.c	2025-11-30 01:39:42.605683771 +0000
+@@ -3228,7 +3228,7 @@ mips_tls_got_relocs (struct bfd_link_inf
        && (!info->shared || !SYMBOL_REFERENCES_LOCAL (info, h)))
      indx = h->dynindx;
  
@@ -10,7 +10,7 @@ diff -ur binutils-2.25.1.orig/bfd/elfxx-mips.c binutils-2.25.1/bfd/elfxx-mips.c
        && (h == NULL
  	  || ELF_ST_VISIBILITY (h->other) == STV_DEFAULT
  	  || h->root.type != bfd_link_hash_undefweak))
-@@ -3338,7 +3338,7 @@
+@@ -3338,7 +3338,7 @@ mips_elf_initialize_tls_slots (bfd *abfd
    if (entry->tls_initialized)
      return;
  

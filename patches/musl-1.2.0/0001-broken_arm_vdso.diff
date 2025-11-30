@@ -1,8 +1,7 @@
-diff --git a/arch/arm/syscall_arch.h b/arch/arm/syscall_arch.h
-index 4b08762d..a877b2cf 100644
---- a/arch/arm/syscall_arch.h
-+++ b/arch/arm/syscall_arch.h
-@@ -98,12 +98,6 @@ static inline long __syscall6(long n, long a, long b, long c, long d, long e, lo
+diff -ru --no-dereference --show-c-function musl-1.2.0/arch/arm/syscall_arch.h musl-1.2.0-0001-broken_arm_vdso/arch/arm/syscall_arch.h
+--- a/arch/arm/syscall_arch.h	2020-02-21 00:37:02.000000000 +0000
++++ b/arch/arm/syscall_arch.h	2025-11-30 03:41:29.428670082 +0000
+@@ -98,12 +98,6 @@ static inline long __syscall6(long n, lo
  	__asm_syscall(R7_OPERAND, "0"(r0), "r"(r1), "r"(r2), "r"(r3), "r"(r4), "r"(r5));
  }
  

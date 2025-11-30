@@ -1,8 +1,7 @@
-diff --git a/libvtv/testsuite/Makefile.am b/libvtv/testsuite/Makefile.am
-index 41cfbc46e4b..16f82bdf691 100644
---- a/libvtv/testsuite/Makefile.am
-+++ b/libvtv/testsuite/Makefile.am
-@@ -11,3 +11,9 @@ EXPECT = $(shell if test -f $(top_builddir)/../expect/expect; then \
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0005-libitm-test-fix/libvtv/testsuite/Makefile.am gcc-9.4.0-0006-libvtv-test-fix/libvtv/testsuite/Makefile.am
+--- a/libvtv/testsuite/Makefile.am	2021-06-01 07:53:07.000000000 +0000
++++ b/libvtv/testsuite/Makefile.am	2025-11-30 03:31:31.398869626 +0000
+@@ -11,3 +11,9 @@ EXPECT = $(shell if test -f $(top_buildd
  _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  RUNTEST = $(_RUNTEST) $(AM_RUNTESTFLAGS)
@@ -12,11 +11,10 @@ index 41cfbc46e4b..16f82bdf691 100644
 +extra.exp:
 +	echo 'set BUILD_CC "$(CC)"' > $@.tmp
 +	mv $@.tmp $@
-diff --git a/libvtv/testsuite/Makefile.in b/libvtv/testsuite/Makefile.in
-index e104f62c035..d7401b110ff 100644
---- a/libvtv/testsuite/Makefile.in
-+++ b/libvtv/testsuite/Makefile.in
-@@ -280,6 +280,7 @@ _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0005-libitm-test-fix/libvtv/testsuite/Makefile.in gcc-9.4.0-0006-libvtv-test-fix/libvtv/testsuite/Makefile.in
+--- a/libvtv/testsuite/Makefile.in	2021-06-01 07:53:07.000000000 +0000
++++ b/libvtv/testsuite/Makefile.in	2025-11-30 03:31:31.405439246 +0000
+@@ -280,6 +280,7 @@ _RUNTEST = $(shell if test -f $(top_srcd
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  
  RUNTEST = $(_RUNTEST) $(AM_RUNTESTFLAGS)
@@ -35,10 +33,9 @@ index e104f62c035..d7401b110ff 100644
  # Tell versions [3.59,3.63) of GNU make to not export all variables.
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
-diff --git a/libvtv/testsuite/lib/libvtv.exp b/libvtv/testsuite/lib/libvtv.exp
-index 4b71c9ce7bc..ef06e4a3199 100644
---- a/libvtv/testsuite/lib/libvtv.exp
-+++ b/libvtv/testsuite/lib/libvtv.exp
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0005-libitm-test-fix/libvtv/testsuite/lib/libvtv.exp gcc-9.4.0-0006-libvtv-test-fix/libvtv/testsuite/lib/libvtv.exp
+--- a/libvtv/testsuite/lib/libvtv.exp	2021-06-01 07:53:07.000000000 +0000
++++ b/libvtv/testsuite/lib/libvtv.exp	2025-11-30 03:31:31.405931208 +0000
 @@ -76,6 +76,7 @@ proc libvtv_init { args } {
      global ALWAYS_CFLAGS
      global CFLAGS

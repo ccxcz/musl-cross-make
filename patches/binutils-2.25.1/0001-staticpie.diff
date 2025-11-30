@@ -1,8 +1,7 @@
-diff --git a/bfd/elf32-arm.c b/bfd/elf32-arm.c
-index bd4b576..41803c2 100644
---- a/bfd/elf32-arm.c
-+++ b/bfd/elf32-arm.c
-@@ -13786,7 +13786,7 @@ elf32_arm_size_dynamic_sections (bfd * output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-arm.c binutils-2.25.1-0001-staticpie/bfd/elf32-arm.c
+--- a/bfd/elf32-arm.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-arm.c	2025-11-30 01:39:11.359188568 +0000
+@@ -13765,7 +13765,7 @@ elf32_arm_size_dynamic_sections (bfd * o
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -11,11 +10,10 @@ index bd4b576..41803c2 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-bfin.c b/bfd/elf32-bfin.c
-index 49ef360..8346d57 100644
---- a/bfd/elf32-bfin.c
-+++ b/bfd/elf32-bfin.c
-@@ -4257,7 +4257,7 @@ elf32_bfinfdpic_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-bfin.c binutils-2.25.1-0001-staticpie/bfd/elf32-bfin.c
+--- a/bfd/elf32-bfin.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-bfin.c	2025-11-30 01:39:11.359501247 +0000
+@@ -4251,7 +4251,7 @@ elf32_bfinfdpic_size_dynamic_sections (b
    if (htab->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -24,11 +22,10 @@ index 49ef360..8346d57 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-cr16.c b/bfd/elf32-cr16.c
-index 5d8ffbc..497630e 100644
---- a/bfd/elf32-cr16.c
-+++ b/bfd/elf32-cr16.c
-@@ -2464,7 +2464,7 @@ _bfd_cr16_elf_size_dynamic_sections (bfd * output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-cr16.c binutils-2.25.1-0001-staticpie/bfd/elf32-cr16.c
+--- a/bfd/elf32-cr16.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-cr16.c	2025-11-30 01:39:11.361205654 +0000
+@@ -2464,7 +2464,7 @@ _bfd_cr16_elf_size_dynamic_sections (bfd
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -37,11 +34,10 @@ index 5d8ffbc..497630e 100644
          {
  #if 0
            s = bfd_get_linker_section (dynobj, ".interp");
-diff --git a/bfd/elf32-cris.c b/bfd/elf32-cris.c
-index 3031173..5b40524 100644
---- a/bfd/elf32-cris.c
-+++ b/bfd/elf32-cris.c
-@@ -3764,7 +3764,7 @@ elf_cris_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-cris.c binutils-2.25.1-0001-staticpie/bfd/elf32-cris.c
+--- a/bfd/elf32-cris.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-cris.c	2025-11-30 01:39:11.362521883 +0000
+@@ -3764,7 +3764,7 @@ elf_cris_size_dynamic_sections (bfd *out
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -50,11 +46,10 @@ index 3031173..5b40524 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-frv.c b/bfd/elf32-frv.c
-index b55a7ab..ef72c23 100644
---- a/bfd/elf32-frv.c
-+++ b/bfd/elf32-frv.c
-@@ -5444,7 +5444,7 @@ elf32_frvfdpic_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-frv.c binutils-2.25.1-0001-staticpie/bfd/elf32-frv.c
+--- a/bfd/elf32-frv.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-frv.c	2025-11-30 01:39:11.363918569 +0000
+@@ -5439,7 +5439,7 @@ elf32_frvfdpic_size_dynamic_sections (bf
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -63,11 +58,10 @@ index b55a7ab..ef72c23 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-hppa.c b/bfd/elf32-hppa.c
-index 41bf5c5..62c7cf6 100644
---- a/bfd/elf32-hppa.c
-+++ b/bfd/elf32-hppa.c
-@@ -2215,7 +2215,7 @@ elf32_hppa_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-hppa.c binutils-2.25.1-0001-staticpie/bfd/elf32-hppa.c
+--- a/bfd/elf32-hppa.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-hppa.c	2025-11-30 01:39:11.365855198 +0000
+@@ -2215,7 +2215,7 @@ elf32_hppa_size_dynamic_sections (bfd *o
    if (htab->etab.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -76,11 +70,10 @@ index 41bf5c5..62c7cf6 100644
  	{
  	  sec = bfd_get_linker_section (dynobj, ".interp");
  	  if (sec == NULL)
-diff --git a/bfd/elf32-i370.c b/bfd/elf32-i370.c
-index 7fba4d1..458f694 100644
---- a/bfd/elf32-i370.c
-+++ b/bfd/elf32-i370.c
-@@ -594,7 +594,7 @@ i370_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-i370.c binutils-2.25.1-0001-staticpie/bfd/elf32-i370.c
+--- a/bfd/elf32-i370.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-i370.c	2025-11-30 01:39:11.367270951 +0000
+@@ -594,7 +594,7 @@ i370_elf_size_dynamic_sections (bfd *out
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -89,11 +82,10 @@ index 7fba4d1..458f694 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-i386.c b/bfd/elf32-i386.c
-index 7642d0f..b0844c8 100644
---- a/bfd/elf32-i386.c
-+++ b/bfd/elf32-i386.c
-@@ -2834,7 +2834,7 @@ elf_i386_size_dynamic_sections (bfd *output_bfd, struct bfd_link_info *info)
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-i386.c binutils-2.25.1-0001-staticpie/bfd/elf32-i386.c
+--- a/bfd/elf32-i386.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-i386.c	2025-11-30 01:39:11.369188513 +0000
+@@ -2677,7 +2677,7 @@ elf_i386_size_dynamic_sections (bfd *out
    if (htab->elf.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -102,11 +94,10 @@ index 7642d0f..b0844c8 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf32-lm32.c b/bfd/elf32-lm32.c
-index 23f6e5e..0805e3c 100644
---- a/bfd/elf32-lm32.c
-+++ b/bfd/elf32-lm32.c
-@@ -2141,7 +2141,7 @@ lm32_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-lm32.c binutils-2.25.1-0001-staticpie/bfd/elf32-lm32.c
+--- a/bfd/elf32-lm32.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-lm32.c	2025-11-30 01:39:11.369573059 +0000
+@@ -2139,7 +2139,7 @@ lm32_elf_size_dynamic_sections (bfd *out
    if (htab->root.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -115,11 +106,10 @@ index 23f6e5e..0805e3c 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-m32r.c b/bfd/elf32-m32r.c
-index 155d079..a2e3c7c 100644
---- a/bfd/elf32-m32r.c
-+++ b/bfd/elf32-m32r.c
-@@ -2170,7 +2170,7 @@ m32r_elf_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-m32r.c binutils-2.25.1-0001-staticpie/bfd/elf32-m32r.c
+--- a/bfd/elf32-m32r.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-m32r.c	2025-11-30 01:39:11.370537916 +0000
+@@ -2170,7 +2170,7 @@ m32r_elf_size_dynamic_sections (bfd *out
    if (htab->root.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -128,11 +118,10 @@ index 155d079..a2e3c7c 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-m68k.c b/bfd/elf32-m68k.c
-index 10d2fcb..489f3f1 100644
---- a/bfd/elf32-m68k.c
-+++ b/bfd/elf32-m68k.c
-@@ -3257,7 +3257,7 @@ elf_m68k_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-m68k.c binutils-2.25.1-0001-staticpie/bfd/elf32-m68k.c
+--- a/bfd/elf32-m68k.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-m68k.c	2025-11-30 01:39:11.372521828 +0000
+@@ -3257,7 +3257,7 @@ elf_m68k_size_dynamic_sections (bfd *out
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -141,11 +130,10 @@ index 10d2fcb..489f3f1 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-metag.c b/bfd/elf32-metag.c
-index 9c54a71..755c431 100644
---- a/bfd/elf32-metag.c
-+++ b/bfd/elf32-metag.c
-@@ -2848,7 +2848,7 @@ elf_metag_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-metag.c binutils-2.25.1-0001-staticpie/bfd/elf32-metag.c
+--- a/bfd/elf32-metag.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-metag.c	2025-11-30 01:39:11.373517835 +0000
+@@ -2843,7 +2843,7 @@ elf_metag_size_dynamic_sections (bfd *ou
    if (htab->etab.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -154,11 +142,10 @@ index 9c54a71..755c431 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf32-nios2.c b/bfd/elf32-nios2.c
-index fd70007..2a2b3a6 100644
---- a/bfd/elf32-nios2.c
-+++ b/bfd/elf32-nios2.c
-@@ -5849,7 +5849,7 @@ nios2_elf32_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-nios2.c binutils-2.25.1-0001-staticpie/bfd/elf32-nios2.c
+--- a/bfd/elf32-nios2.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-nios2.c	2025-11-30 01:39:11.375855143 +0000
+@@ -4870,7 +4870,7 @@ nios2_elf32_size_dynamic_sections (bfd *
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -167,11 +154,10 @@ index fd70007..2a2b3a6 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-or1k.c b/bfd/elf32-or1k.c
-index d4f92b7..a1eba09 100644
---- a/bfd/elf32-or1k.c
-+++ b/bfd/elf32-or1k.c
-@@ -2447,7 +2447,7 @@ or1k_elf_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-or1k.c binutils-2.25.1-0001-staticpie/bfd/elf32-or1k.c
+--- a/bfd/elf32-or1k.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-or1k.c	2025-11-30 01:39:11.376346686 +0000
+@@ -2445,7 +2445,7 @@ or1k_elf_size_dynamic_sections (bfd *out
    if (htab->root.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -180,11 +166,10 @@ index d4f92b7..a1eba09 100644
          {
            s = bfd_get_section_by_name (dynobj, ".interp");
            BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-ppc.c b/bfd/elf32-ppc.c
-index 8415f1e..5597051 100644
---- a/bfd/elf32-ppc.c
-+++ b/bfd/elf32-ppc.c
-@@ -6191,7 +6191,7 @@ ppc_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-ppc.c binutils-2.25.1-0001-staticpie/bfd/elf32-ppc.c
+--- a/bfd/elf32-ppc.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-ppc.c	2025-11-30 01:39:11.379188458 +0000
+@@ -6159,7 +6159,7 @@ ppc_elf_size_dynamic_sections (bfd *outp
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -193,11 +178,10 @@ index 8415f1e..5597051 100644
  	{
  	  s = bfd_get_linker_section (htab->elf.dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-s390.c b/bfd/elf32-s390.c
-index de37ca4..a1e628c 100644
---- a/bfd/elf32-s390.c
-+++ b/bfd/elf32-s390.c
-@@ -2039,7 +2039,7 @@ elf_s390_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-s390.c binutils-2.25.1-0001-staticpie/bfd/elf32-s390.c
+--- a/bfd/elf32-s390.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-s390.c	2025-11-30 01:39:11.380335741 +0000
+@@ -2039,7 +2039,7 @@ elf_s390_size_dynamic_sections (bfd *out
    if (htab->elf.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -206,11 +190,10 @@ index de37ca4..a1e628c 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf32-sh.c b/bfd/elf32-sh.c
-index 012ee4e..a51453f 100644
---- a/bfd/elf32-sh.c
-+++ b/bfd/elf32-sh.c
-@@ -3349,7 +3349,7 @@ sh_elf_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-sh.c binutils-2.25.1-0001-staticpie/bfd/elf32-sh.c
+--- a/bfd/elf32-sh.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-sh.c	2025-11-30 01:39:11.382521773 +0000
+@@ -3344,7 +3344,7 @@ sh_elf_size_dynamic_sections (bfd *outpu
    if (htab->root.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -219,11 +202,10 @@ index 012ee4e..a51453f 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-tic6x.c b/bfd/elf32-tic6x.c
-index b6640ea..380ab8d 100644
---- a/bfd/elf32-tic6x.c
-+++ b/bfd/elf32-tic6x.c
-@@ -3300,7 +3300,7 @@ elf32_tic6x_size_dynamic_sections (bfd *output_bfd, struct bfd_link_info *info)
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-tic6x.c binutils-2.25.1-0001-staticpie/bfd/elf32-tic6x.c
+--- a/bfd/elf32-tic6x.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-tic6x.c	2025-11-30 01:39:11.383620726 +0000
+@@ -3297,7 +3297,7 @@ elf32_tic6x_size_dynamic_sections (bfd *
    if (htab->elf.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -232,11 +214,10 @@ index b6640ea..380ab8d 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf32-tilepro.c b/bfd/elf32-tilepro.c
-index cb3f896..d55be2d 100644
---- a/bfd/elf32-tilepro.c
-+++ b/bfd/elf32-tilepro.c
-@@ -2463,7 +2463,7 @@ tilepro_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-tilepro.c binutils-2.25.1-0001-staticpie/bfd/elf32-tilepro.c
+--- a/bfd/elf32-tilepro.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-tilepro.c	2025-11-30 01:39:11.384747056 +0000
+@@ -2461,7 +2461,7 @@ tilepro_elf_size_dynamic_sections (bfd *
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -245,11 +226,10 @@ index cb3f896..d55be2d 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-vax.c b/bfd/elf32-vax.c
-index 6089e8c..893ea8d 100644
---- a/bfd/elf32-vax.c
-+++ b/bfd/elf32-vax.c
-@@ -1124,7 +1124,7 @@ elf_vax_size_dynamic_sections (bfd *output_bfd, struct bfd_link_info *info)
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-vax.c binutils-2.25.1-0001-staticpie/bfd/elf32-vax.c
+--- a/bfd/elf32-vax.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-vax.c	2025-11-30 01:39:11.385947488 +0000
+@@ -1124,7 +1124,7 @@ elf_vax_size_dynamic_sections (bfd *outp
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -258,11 +238,10 @@ index 6089e8c..893ea8d 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf32-xtensa.c b/bfd/elf32-xtensa.c
-index 73538cd..37ea5da 100644
---- a/bfd/elf32-xtensa.c
-+++ b/bfd/elf32-xtensa.c
-@@ -1637,7 +1637,7 @@ elf_xtensa_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf32-xtensa.c binutils-2.25.1-0001-staticpie/bfd/elf32-xtensa.c
+--- a/bfd/elf32-xtensa.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf32-xtensa.c	2025-11-30 01:39:11.386621666 +0000
+@@ -1632,7 +1632,7 @@ elf_xtensa_size_dynamic_sections (bfd *o
  		  && htab->sgotloc != NULL);
  
        /* Set the contents of the .interp section to the interpreter.  */
@@ -271,11 +250,10 @@ index 73538cd..37ea5da 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf64-alpha.c b/bfd/elf64-alpha.c
-index f67b0af..1973cd0 100644
---- a/bfd/elf64-alpha.c
-+++ b/bfd/elf64-alpha.c
-@@ -2877,7 +2877,7 @@ elf64_alpha_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf64-alpha.c binutils-2.25.1-0001-staticpie/bfd/elf64-alpha.c
+--- a/bfd/elf64-alpha.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf64-alpha.c	2025-11-30 01:39:11.389188403 +0000
+@@ -2875,7 +2875,7 @@ elf64_alpha_size_dynamic_sections (bfd *
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -284,11 +262,10 @@ index f67b0af..1973cd0 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf64-hppa.c b/bfd/elf64-hppa.c
-index 6f40b88..3b628b4 100644
---- a/bfd/elf64-hppa.c
-+++ b/bfd/elf64-hppa.c
-@@ -1558,7 +1558,7 @@ elf64_hppa_size_dynamic_sections (bfd *output_bfd, struct bfd_link_info *info)
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf64-hppa.c binutils-2.25.1-0001-staticpie/bfd/elf64-hppa.c
+--- a/bfd/elf64-hppa.c	2014-10-14 07:32:02.000000000 +0000
++++ b/bfd/elf64-hppa.c	2025-11-30 01:39:11.390660657 +0000
+@@ -1558,7 +1558,7 @@ elf64_hppa_size_dynamic_sections (bfd *o
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -297,11 +274,10 @@ index 6f40b88..3b628b4 100644
  	{
  	  sec = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (sec != NULL);
-diff --git a/bfd/elf64-ppc.c b/bfd/elf64-ppc.c
-index 8cff990..851845f 100644
---- a/bfd/elf64-ppc.c
-+++ b/bfd/elf64-ppc.c
-@@ -9748,7 +9748,7 @@ ppc64_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf64-ppc.c binutils-2.25.1-0001-staticpie/bfd/elf64-ppc.c
+--- a/bfd/elf64-ppc.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf64-ppc.c	2025-11-30 01:39:11.392521718 +0000
+@@ -9734,7 +9734,7 @@ ppc64_elf_size_dynamic_sections (bfd *ou
    if (htab->elf.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -310,11 +286,10 @@ index 8cff990..851845f 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf64-s390.c b/bfd/elf64-s390.c
-index 2e505f3..406bb66 100644
---- a/bfd/elf64-s390.c
-+++ b/bfd/elf64-s390.c
-@@ -1989,7 +1989,7 @@ elf_s390_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf64-s390.c binutils-2.25.1-0001-staticpie/bfd/elf64-s390.c
+--- a/bfd/elf64-s390.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf64-s390.c	2025-11-30 01:39:11.395030976 +0000
+@@ -1989,7 +1989,7 @@ elf_s390_size_dynamic_sections (bfd *out
    if (htab->elf.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -323,11 +298,10 @@ index 2e505f3..406bb66 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elf64-sh64.c b/bfd/elf64-sh64.c
-index e460895..d920598 100644
---- a/bfd/elf64-sh64.c
-+++ b/bfd/elf64-sh64.c
-@@ -3404,7 +3404,7 @@ sh64_elf64_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf64-sh64.c binutils-2.25.1-0001-staticpie/bfd/elf64-sh64.c
+--- a/bfd/elf64-sh64.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf64-sh64.c	2025-11-30 01:39:11.396132932 +0000
+@@ -3404,7 +3404,7 @@ sh64_elf64_size_dynamic_sections (bfd *o
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -336,11 +310,10 @@ index e460895..d920598 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elf64-x86-64.c b/bfd/elf64-x86-64.c
-index f15d33e..870aadf 100644
---- a/bfd/elf64-x86-64.c
-+++ b/bfd/elf64-x86-64.c
-@@ -3181,7 +3181,7 @@ elf_x86_64_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elf64-x86-64.c binutils-2.25.1-0001-staticpie/bfd/elf64-x86-64.c
+--- a/bfd/elf64-x86-64.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elf64-x86-64.c	2025-11-30 01:39:11.397203110 +0000
+@@ -2970,7 +2970,7 @@ elf_x86_64_size_dynamic_sections (bfd *o
    if (htab->elf.dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -349,11 +322,10 @@ index f15d33e..870aadf 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elflink.c b/bfd/elflink.c
-index 7f04271..5b3438d 100644
---- a/bfd/elflink.c
-+++ b/bfd/elflink.c
-@@ -246,7 +246,7 @@ _bfd_elf_link_create_dynamic_sections (bfd *abfd, struct bfd_link_info *info)
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elflink.c binutils-2.25.1-0001-staticpie/bfd/elflink.c
+--- a/bfd/elflink.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elflink.c	2025-11-30 01:39:11.399188348 +0000
+@@ -206,7 +206,7 @@ _bfd_elf_link_create_dynamic_sections (b
  
    /* A dynamically linked executable has a .interp section, but a
       shared library does not.  */
@@ -362,7 +334,7 @@ index 7f04271..5b3438d 100644
      {
        s = bfd_make_section_anyway_with_flags (abfd, ".interp",
  					      flags | SEC_READONLY);
-@@ -5763,7 +5763,7 @@ bfd_elf_size_dynamic_sections (bfd *output_bfd,
+@@ -5620,7 +5620,7 @@ bfd_elf_size_dynamic_sections (bfd *outp
        bfd_boolean all_defined;
  
        *sinterpptr = bfd_get_linker_section (dynobj, ".interp");
@@ -371,11 +343,10 @@ index 7f04271..5b3438d 100644
  
        if (soname != NULL)
  	{
-diff --git a/bfd/elfnn-aarch64.c b/bfd/elfnn-aarch64.c
-index beedb70..599f9cf 100644
---- a/bfd/elfnn-aarch64.c
-+++ b/bfd/elfnn-aarch64.c
-@@ -7674,7 +7674,7 @@ elfNN_aarch64_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elfnn-aarch64.c binutils-2.25.1-0001-staticpie/bfd/elfnn-aarch64.c
+--- a/bfd/elfnn-aarch64.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elfnn-aarch64.c	2025-11-30 01:39:11.402521663 +0000
+@@ -7028,7 +7028,7 @@ elfNN_aarch64_size_dynamic_sections (bfd
  
    if (htab->root.dynamic_sections_created)
      {
@@ -384,11 +355,10 @@ index beedb70..599f9cf 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  if (s == NULL)
-diff --git a/bfd/elfnn-ia64.c b/bfd/elfnn-ia64.c
-index c45fa28..3b304d5 100644
---- a/bfd/elfnn-ia64.c
-+++ b/bfd/elfnn-ia64.c
-@@ -2992,7 +2992,7 @@ elfNN_ia64_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elfnn-ia64.c binutils-2.25.1-0001-staticpie/bfd/elfnn-ia64.c
+--- a/bfd/elfnn-ia64.c	2014-10-14 07:32:02.000000000 +0000
++++ b/bfd/elfnn-ia64.c	2025-11-30 01:39:11.403439517 +0000
+@@ -2992,7 +2992,7 @@ elfNN_ia64_size_dynamic_sections (bfd *o
  
    /* Set the contents of the .interp section to the interpreter.  */
    if (ia64_info->root.dynamic_sections_created
@@ -397,11 +367,10 @@ index c45fa28..3b304d5 100644
      {
        sec = bfd_get_linker_section (dynobj, ".interp");
        BFD_ASSERT (sec != NULL);
-diff --git a/bfd/elfxx-mips.c b/bfd/elfxx-mips.c
-index be1e59a..329dec3 100644
---- a/bfd/elfxx-mips.c
-+++ b/bfd/elfxx-mips.c
-@@ -9579,7 +9579,7 @@ _bfd_mips_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elfxx-mips.c binutils-2.25.1-0001-staticpie/bfd/elfxx-mips.c
+--- a/bfd/elfxx-mips.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elfxx-mips.c	2025-11-30 01:39:11.405854978 +0000
+@@ -9587,7 +9587,7 @@ _bfd_mips_elf_size_dynamic_sections (bfd
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -410,11 +379,10 @@ index be1e59a..329dec3 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elfxx-sparc.c b/bfd/elfxx-sparc.c
-index 9bb71a9..db0d4f1 100644
---- a/bfd/elfxx-sparc.c
-+++ b/bfd/elfxx-sparc.c
-@@ -2559,7 +2559,7 @@ _bfd_sparc_elf_size_dynamic_sections (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elfxx-sparc.c binutils-2.25.1-0001-staticpie/bfd/elfxx-sparc.c
+--- a/bfd/elfxx-sparc.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elfxx-sparc.c	2025-11-30 01:39:11.409188293 +0000
+@@ -2557,7 +2557,7 @@ _bfd_sparc_elf_size_dynamic_sections (bf
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -423,11 +391,10 @@ index 9bb71a9..db0d4f1 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/bfd/elfxx-tilegx.c b/bfd/elfxx-tilegx.c
-index 59a2f7e..6f7485a 100644
---- a/bfd/elfxx-tilegx.c
-+++ b/bfd/elfxx-tilegx.c
-@@ -2724,7 +2724,7 @@ tilegx_elf_size_dynamic_sections (bfd *output_bfd ATTRIBUTE_UNUSED,
+diff -ru --no-dereference --show-c-function binutils-2.25.1/bfd/elfxx-tilegx.c binutils-2.25.1-0001-staticpie/bfd/elfxx-tilegx.c
+--- a/bfd/elfxx-tilegx.c	2015-07-21 08:20:58.000000000 +0000
++++ b/bfd/elfxx-tilegx.c	2025-11-30 01:39:11.409706236 +0000
+@@ -2722,7 +2722,7 @@ tilegx_elf_size_dynamic_sections (bfd *o
    if (elf_hash_table (info)->dynamic_sections_created)
      {
        /* Set the contents of the .interp section to the interpreter.  */
@@ -436,11 +403,10 @@ index 59a2f7e..6f7485a 100644
  	{
  	  s = bfd_get_linker_section (dynobj, ".interp");
  	  BFD_ASSERT (s != NULL);
-diff --git a/include/bfdlink.h b/include/bfdlink.h
-index 797a465..cf533dd 100644
---- a/include/bfdlink.h
-+++ b/include/bfdlink.h
-@@ -433,6 +433,9 @@ struct bfd_link_info
+diff -ru --no-dereference --show-c-function binutils-2.25.1/include/bfdlink.h binutils-2.25.1-0001-staticpie/include/bfdlink.h
+--- a/include/bfdlink.h	2015-07-21 08:20:58.000000000 +0000
++++ b/include/bfdlink.h	2025-11-30 01:39:11.411311957 +0000
+@@ -426,6 +426,9 @@ struct bfd_link_info
    /* TRUE if BND prefix in PLT entries is always generated.  */
    unsigned int bndplt: 1;
  
@@ -450,11 +416,10 @@ index 797a465..cf533dd 100644
    /* Char that may appear as the first char of a symbol, but should be
       skipped (like symbol_leading_char) when looking up symbols in
       wrap_hash.  Used by PowerPC Linux for 'dot' symbols.  */
-diff --git a/ld/ld.texinfo b/ld/ld.texinfo
-index cf3b586..1e5e5cf 100644
---- a/ld/ld.texinfo
-+++ b/ld/ld.texinfo
-@@ -1426,6 +1426,13 @@ generating dynamically linked ELF executables.  The default dynamic
+diff -ru --no-dereference --show-c-function binutils-2.25.1/ld/ld.texinfo binutils-2.25.1-0001-staticpie/ld/ld.texinfo
+--- a/ld/ld.texinfo	2014-12-23 08:47:10.000000000 +0000
++++ b/ld/ld.texinfo	2025-11-30 01:39:11.412521608 +0000
+@@ -1393,6 +1393,13 @@ generating dynamically linked ELF execut
  linker is normally correct; don't use this unless you know what you are
  doing.
  
@@ -468,10 +433,9 @@ index cf3b586..1e5e5cf 100644
  @kindex --fatal-warnings
  @kindex --no-fatal-warnings
  @item --fatal-warnings
-diff --git a/ld/ldlex.h b/ld/ldlex.h
-index 59bd14f..8b57f84 100644
---- a/ld/ldlex.h
-+++ b/ld/ldlex.h
+diff -ru --no-dereference --show-c-function binutils-2.25.1/ld/ldlex.h binutils-2.25.1-0001-staticpie/ld/ldlex.h
+--- a/ld/ldlex.h	2014-11-04 09:54:41.000000000 +0000
++++ b/ld/ldlex.h	2025-11-30 01:39:11.414387069 +0000
 @@ -33,6 +33,7 @@ enum option_values
    OPTION_DEFSYM,
    OPTION_DEMANGLE,
@@ -480,11 +444,10 @@ index 59bd14f..8b57f84 100644
    OPTION_SYSROOT,
    OPTION_EB,
    OPTION_EL,
-diff --git a/ld/lexsup.c b/ld/lexsup.c
-index 777d6e2..1b992f7 100644
---- a/ld/lexsup.c
-+++ b/ld/lexsup.c
-@@ -138,6 +138,9 @@ static const struct ld_option ld_options[] =
+diff -ru --no-dereference --show-c-function binutils-2.25.1/ld/lexsup.c binutils-2.25.1-0001-staticpie/ld/lexsup.c
+--- a/ld/lexsup.c	2014-11-04 09:54:41.000000000 +0000
++++ b/ld/lexsup.c	2025-11-30 01:39:11.414842644 +0000
+@@ -138,6 +138,9 @@ static const struct ld_option ld_options
    { {"dynamic-linker", required_argument, NULL, OPTION_DYNAMIC_LINKER},
      'I', N_("PROGRAM"), N_("Set PROGRAM as the dynamic linker to use"),
      TWO_DASHES },
@@ -494,7 +457,7 @@ index 777d6e2..1b992f7 100644
    { {"library", required_argument, NULL, 'l'},
      'l', N_("LIBNAME"), N_("Search for library LIBNAME"), TWO_DASHES },
    { {"library-path", required_argument, NULL, 'L'},
-@@ -762,6 +765,10 @@ parse_args (unsigned argc, char **argv)
+@@ -747,6 +750,10 @@ parse_args (unsigned argc, char **argv)
  	case 'I':		/* Used on Solaris.  */
  	case OPTION_DYNAMIC_LINKER:
  	  command_line.interpreter = optarg;

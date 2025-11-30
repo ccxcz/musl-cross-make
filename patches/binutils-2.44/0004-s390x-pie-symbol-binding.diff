@@ -1,8 +1,7 @@
-See riscv-pie.patch
-
---- a/bfd/elf64-s390.c
-+++ b/bfd/elf64-s390.c
-@@ -2953,7 +2953,7 @@ elf_s390_relocate_section (bfd *output_bfd,
+diff -ru --no-dereference --show-c-function binutils-2.44-0003-riscv-pie-symbol-binding/bfd/elf64-s390.c binutils-2.44-0004-s390x-pie-symbol-binding/bfd/elf64-s390.c
+--- a/bfd/elf64-s390.c	2025-02-02 00:00:00.000000000 +0000
++++ b/bfd/elf64-s390.c	2025-11-30 01:43:27.371117049 +0000
+@@ -2691,7 +2691,7 @@ elf_s390_relocate_section (bfd *output_b
  			   || r_type == R_390_PC32DBL
  			   || r_type == R_390_PC64
  			   || !bfd_link_pic (info)

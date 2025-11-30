@@ -1,6 +1,7 @@
---- a/libgcc/config/mips/linux-unwind.h	2016-04-07 23:08:58.088577977 +0000
-+++ b/libgcc/config/mips/linux-unwind.h	2016-04-07 23:04:34.016523639 +0000
-@@ -27,7 +27,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0008-shsibcall/libgcc/config/mips/linux-unwind.h gcc-5.3.0-0009-mipsdw/libgcc/config/mips/linux-unwind.h
+--- a/libgcc/config/mips/linux-unwind.h	2015-01-05 12:33:28.000000000 +0000
++++ b/libgcc/config/mips/linux-unwind.h	2025-11-30 02:47:39.276646590 +0000
+@@ -27,7 +27,7 @@ see the files COPYING3 and COPYING.RUNTI
     state data appropriately.  See unwind-dw2.c for the structs.  */
  
  #include <signal.h>

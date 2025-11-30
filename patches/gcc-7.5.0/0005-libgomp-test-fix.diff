@@ -1,8 +1,7 @@
-diff --git a/libgomp/testsuite/Makefile.am b/libgomp/testsuite/Makefile.am
-index e2a3f460eb0..3309f71e02e 100644
---- a/libgomp/testsuite/Makefile.am
-+++ b/libgomp/testsuite/Makefile.am
-@@ -12,6 +12,11 @@ _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
+diff -ru --no-dereference --show-c-function gcc-7.5.0-0004-libatomic-test-fix/libgomp/testsuite/Makefile.am gcc-7.5.0-0005-libgomp-test-fix/libgomp/testsuite/Makefile.am
+--- a/libgomp/testsuite/Makefile.am	2017-01-21 08:47:11.000000000 +0000
++++ b/libgomp/testsuite/Makefile.am	2025-11-30 03:10:52.282335879 +0000
+@@ -12,6 +12,11 @@ _RUNTEST = $(shell if test -f $(top_srcd
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  RUNTEST = "$(_RUNTEST) $(AM_RUNTESTFLAGS)"
  
@@ -14,11 +13,10 @@ index e2a3f460eb0..3309f71e02e 100644
  
  # Instead of directly in ../testsuite/libgomp-test-support.exp.in, the
  # following variables have to be "routed through" this Makefile, for expansion
-diff --git a/libgomp/testsuite/Makefile.in b/libgomp/testsuite/Makefile.in
-index 6edb7ae7ade..b3eddbc3e62 100644
---- a/libgomp/testsuite/Makefile.in
-+++ b/libgomp/testsuite/Makefile.in
-@@ -254,6 +254,7 @@ _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
+diff -ru --no-dereference --show-c-function gcc-7.5.0-0004-libatomic-test-fix/libgomp/testsuite/Makefile.in gcc-7.5.0-0005-libgomp-test-fix/libgomp/testsuite/Makefile.in
+--- a/libgomp/testsuite/Makefile.in	2019-11-14 07:35:24.000000000 +0000
++++ b/libgomp/testsuite/Makefile.in	2025-11-30 03:10:52.286364743 +0000
+@@ -254,6 +254,7 @@ _RUNTEST = $(shell if test -f $(top_srcd
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  
  RUNTEST = "$(_RUNTEST) $(AM_RUNTESTFLAGS)"
@@ -37,10 +35,9 @@ index 6edb7ae7ade..b3eddbc3e62 100644
  # Instead of directly in ../testsuite/libgomp-test-support.exp.in, the
  # following variables have to be "routed through" this Makefile, for expansion
  # of the several (Makefile) variables used therein.
-diff --git a/libgomp/testsuite/lib/libgomp.exp b/libgomp/testsuite/lib/libgomp.exp
-index 5e47872c5c4..b277c93047d 100644
---- a/libgomp/testsuite/lib/libgomp.exp
-+++ b/libgomp/testsuite/lib/libgomp.exp
+diff -ru --no-dereference --show-c-function gcc-7.5.0-0004-libatomic-test-fix/libgomp/testsuite/lib/libgomp.exp gcc-7.5.0-0005-libgomp-test-fix/libgomp/testsuite/lib/libgomp.exp
+--- a/libgomp/testsuite/lib/libgomp.exp	2017-01-26 19:37:08.000000000 +0000
++++ b/libgomp/testsuite/lib/libgomp.exp	2025-11-30 03:10:52.286835473 +0000
 @@ -85,6 +85,7 @@ proc libgomp_init { args } {
      global ALWAYS_CFLAGS
      global CFLAGS

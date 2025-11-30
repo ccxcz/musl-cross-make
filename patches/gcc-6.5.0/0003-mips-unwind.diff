@@ -1,8 +1,7 @@
-diff --git a/libgcc/config/mips/linux-unwind.h b/libgcc/config/mips/linux-unwind.h
-index bf12de5..4035c121 100644
---- a/libgcc/config/mips/linux-unwind.h
-+++ b/libgcc/config/mips/linux-unwind.h
-@@ -27,7 +27,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0002-ssp_nonshared/libgcc/config/mips/linux-unwind.h gcc-6.5.0-0003-mips-unwind/libgcc/config/mips/linux-unwind.h
+--- a/libgcc/config/mips/linux-unwind.h	2016-01-04 14:30:50.000000000 +0000
++++ b/libgcc/config/mips/linux-unwind.h	2025-11-30 02:56:34.283710767 +0000
+@@ -27,7 +27,7 @@ see the files COPYING3 and COPYING.RUNTI
     state data appropriately.  See unwind-dw2.c for the structs.  */
  
  #include <signal.h>

@@ -1,7 +1,7 @@
-diff -ur gcc-6.4.0/gcc/config/m68k/linux.h gcc-6.4.0.new/gcc/config/m68k/linux.h
---- gcc-6.4.0/gcc/config/m68k/linux.h	2016-01-04 09:30:50.000000000 -0500
-+++ gcc-6.4.0.new/gcc/config/m68k/linux.h	2018-06-12 20:03:47.047502695 -0400
-@@ -73,6 +73,9 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0010-cfns-inline-fix/gcc/config/m68k/linux.h gcc-5.3.0-0011-m68k/gcc/config/m68k/linux.h
+--- a/gcc/config/m68k/linux.h	2015-01-05 12:33:28.000000000 +0000
++++ b/gcc/config/m68k/linux.h	2025-11-30 02:48:28.429710198 +0000
+@@ -73,6 +73,9 @@ along with GCC; see the file COPYING3.
  
  #define GLIBC_DYNAMIC_LINKER "/lib/ld.so.1"
  
@@ -11,10 +11,10 @@ diff -ur gcc-6.4.0/gcc/config/m68k/linux.h gcc-6.4.0.new/gcc/config/m68k/linux.h
  #undef LINK_SPEC
  #define LINK_SPEC "-m m68kelf %{shared} \
    %{!shared: \
-diff -ur gcc-6.4.0/libgcc/config/m68k/linux-atomic.c gcc-6.4.0.new/libgcc/config/m68k/linux-atomic.c
---- gcc-6.4.0/libgcc/config/m68k/linux-atomic.c	2016-01-04 09:30:50.000000000 -0500
-+++ gcc-6.4.0.new/libgcc/config/m68k/linux-atomic.c	2018-06-07 16:15:11.610163418 -0400
-@@ -33,7 +33,6 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0010-cfns-inline-fix/libgcc/config/m68k/linux-atomic.c gcc-5.3.0-0011-m68k/libgcc/config/m68k/linux-atomic.c
+--- a/libgcc/config/m68k/linux-atomic.c	2015-01-05 12:33:28.000000000 +0000
++++ b/libgcc/config/m68k/linux-atomic.c	2025-11-30 02:48:28.434599507 +0000
+@@ -33,7 +33,6 @@ see the files COPYING3 and COPYING.RUNTI
     using the kernel helper defined below.  There is no support for
     64-bit operations yet.  */
  
@@ -22,10 +22,10 @@ diff -ur gcc-6.4.0/libgcc/config/m68k/linux-atomic.c gcc-6.4.0.new/libgcc/config
  #include <stdbool.h>
  
  #ifndef __NR_atomic_cmpxchg_32
-diff -ur gcc-6.4.0/libgcc/config/m68k/linux-unwind.h gcc-6.4.0.new/libgcc/config/m68k/linux-unwind.h
---- gcc-6.4.0/libgcc/config/m68k/linux-unwind.h	2016-01-04 09:30:50.000000000 -0500
-+++ gcc-6.4.0.new/libgcc/config/m68k/linux-unwind.h	2018-06-07 16:17:16.964591108 -0400
-@@ -37,7 +37,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0010-cfns-inline-fix/libgcc/config/m68k/linux-unwind.h gcc-5.3.0-0011-m68k/libgcc/config/m68k/linux-unwind.h
+--- a/libgcc/config/m68k/linux-unwind.h	2015-01-05 12:33:28.000000000 +0000
++++ b/libgcc/config/m68k/linux-unwind.h	2025-11-30 02:48:28.435050333 +0000
+@@ -37,7 +37,7 @@ struct uw_ucontext {
  	stack_t		  uc_stack;
  	mcontext_t	  uc_mcontext;
  	unsigned long	  uc_filler[80];

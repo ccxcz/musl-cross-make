@@ -1,37 +1,7 @@
-From: Stafford Horne <shorne@gmail.com>
-To: GNU Binutils <binutils@sourceware.org>
-Cc: Openrisc <openrisc@lists.librecores.org>,	dalias@libc.org,	Stafford Horne <shorne@gmail.com>
-Subject: [PATCH 2/2] or1k: Regnerate opcode files after removing 64-bit support
-Date: Wed, 11 Dec 2019 06:49:06 +0900
-
-opcodes/ChangeLog:
-
-yyyy-mm-dd  Stafford Horne  <shorne@gmail.com>
-
-	* or1k-asm.c: Regenerate.
-	* or1k-desc.c: Regenerate.
-	* or1k-desc.h: Regenerate.
-	* or1k-dis.c: Regenerate.
-	* or1k-ibld.c: Regenerate.
-	* or1k-opc.c: Regenerate.
-	* or1k-opc.h: Regenerate.
-	* or1k-opinst.c: Regenerate.
----
- opcodes/or1k-asm.c    |    9 -
- opcodes/or1k-desc.c   | 1811 +++++++++++++++++++----------------------
- opcodes/or1k-desc.h   |  332 ++++----
- opcodes/or1k-dis.c    |    9 -
- opcodes/or1k-ibld.c   |   60 +-
- opcodes/or1k-opc.c    |  152 ----
- opcodes/or1k-opc.h    |   28 +-
- opcodes/or1k-opinst.c |  428 +++++-----
- 8 files changed, 1182 insertions(+), 1647 deletions(-)
-
-diff --git a/opcodes/or1k-asm.c b/opcodes/or1k-asm.c
-index 55668afee5..11f25868bb 100644
---- a/opcodes/or1k-asm.c
-+++ b/opcodes/or1k-asm.c
-@@ -519,9 +519,6 @@ or1k_cgen_parse_operand (CGEN_CPU_DESC cd,
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-asm.c binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-asm.c
+--- a/opcodes/or1k-asm.c	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-asm.c	2025-11-30 01:42:27.241447008 +0000
+@@ -519,9 +519,6 @@ or1k_cgen_parse_operand (CGEN_CPU_DESC c
      case OR1K_OPERAND_RAD32F :
        errmsg = parse_regpair (cd, strp, OR1K_OPERAND_RAD32F, (unsigned long *) (& fields->f_rad32));
        break;
@@ -41,7 +11,7 @@ index 55668afee5..11f25868bb 100644
      case OR1K_OPERAND_RADI :
        errmsg = parse_regpair (cd, strp, OR1K_OPERAND_RADI, (unsigned long *) (& fields->f_rad32));
        break;
-@@ -534,9 +531,6 @@ or1k_cgen_parse_operand (CGEN_CPU_DESC cd,
+@@ -534,9 +531,6 @@ or1k_cgen_parse_operand (CGEN_CPU_DESC c
      case OR1K_OPERAND_RBD32F :
        errmsg = parse_regpair (cd, strp, OR1K_OPERAND_RBD32F, (unsigned long *) (& fields->f_rbd32));
        break;
@@ -51,7 +21,7 @@ index 55668afee5..11f25868bb 100644
      case OR1K_OPERAND_RBDI :
        errmsg = parse_regpair (cd, strp, OR1K_OPERAND_RBDI, (unsigned long *) (& fields->f_rbd32));
        break;
-@@ -549,9 +543,6 @@ or1k_cgen_parse_operand (CGEN_CPU_DESC cd,
+@@ -549,9 +543,6 @@ or1k_cgen_parse_operand (CGEN_CPU_DESC c
      case OR1K_OPERAND_RDD32F :
        errmsg = parse_regpair (cd, strp, OR1K_OPERAND_RDD32F, (unsigned long *) (& fields->f_rdd32));
        break;
@@ -61,11 +31,10 @@ index 55668afee5..11f25868bb 100644
      case OR1K_OPERAND_RDDI :
        errmsg = parse_regpair (cd, strp, OR1K_OPERAND_RDDI, (unsigned long *) (& fields->f_rdd32));
        break;
-diff --git a/opcodes/or1k-desc.c b/opcodes/or1k-desc.c
-index 3357849a27..10158cd076 100644
---- a/opcodes/or1k-desc.c
-+++ b/opcodes/or1k-desc.c
-@@ -49,8 +49,6 @@ static const CGEN_ATTR_ENTRY MACH_attr[] ATTRIBUTE_UNUSED =
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-desc.c binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-desc.c
+--- a/opcodes/or1k-desc.c	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-desc.c	2025-11-30 01:42:27.244780323 +0000
+@@ -49,8 +49,6 @@ static const CGEN_ATTR_ENTRY MACH_attr[]
    { "base", MACH_BASE },
    { "or32", MACH_OR32 },
    { "or32nd", MACH_OR32ND },
@@ -74,7 +43,7 @@ index 3357849a27..10158cd076 100644
    { "max", MACH_MAX },
    { 0, 0 }
  };
-@@ -129,8 +127,6 @@ static const CGEN_ISA or1k_cgen_isa_table[] = {
+@@ -129,8 +127,6 @@ static const CGEN_ISA or1k_cgen_isa_tabl
  static const CGEN_MACH or1k_cgen_mach_table[] = {
    { "or32", "or1k", MACH_OR32, 0 },
    { "or32nd", "or1knd", MACH_OR32ND, 0 },
@@ -136,7 +105,7 @@ index 3357849a27..10158cd076 100644
  
  /* The hardware table.  */
  
-@@ -284,642 +234,641 @@ const CGEN_HW_ENTRY or1k_cgen_hw_table[] =
+@@ -284,642 +234,641 @@ const CGEN_HW_ENTRY or1k_cgen_hw_table[]
    { "h-uint", HW_H_UINT, CGEN_ASM_NONE, 0, { 0, { { { (1<<MACH_BASE), 0 } } } } },
    { "h-addr", HW_H_ADDR, CGEN_ASM_NONE, 0, { 0, { { { (1<<MACH_BASE), 0 } } } } },
    { "h-iaddr", HW_H_IADDR, CGEN_ASM_NONE, 0, { 0, { { { (1<<MACH_BASE), 0 } } } } },
@@ -1495,7 +1464,7 @@ index 3357849a27..10158cd076 100644
    { OR1K_F_RDOFF_10_1, "f-rdoff-10-1", 0, 32, 10, 1, { 0, { { { (1<<MACH_OR32)|(1<<MACH_OR32ND), 0 } } } }  },
    { OR1K_F_RAOFF_9_1, "f-raoff-9-1", 0, 32, 9, 1, { 0, { { { (1<<MACH_OR32)|(1<<MACH_OR32ND), 0 } } } }  },
    { OR1K_F_RBOFF_8_1, "f-rboff-8-1", 0, 32, 8, 1, { 0, { { { (1<<MACH_OR32)|(1<<MACH_OR32ND), 0 } } } }  },
-@@ -1046,127 +995,115 @@ const CGEN_OPERAND or1k_cgen_operand_table[] =
+@@ -1046,127 +995,115 @@ const CGEN_OPERAND or1k_cgen_operand_tab
  /* sys-sr: supervision register */
    { "sys-sr", OR1K_OPERAND_SYS_SR, HW_H_SYS_SR, 0, 0,
      { 0, { (const PTR) 0 } },
@@ -1651,7 +1620,7 @@ index 3357849a27..10158cd076 100644
  /* rDD32F: destination register (double floating point pair) */
    { "rDD32F", OR1K_OPERAND_RDD32F, HW_H_FD32R, 10, 6,
      { 2, { (const PTR) &OR1K_F_RDD32_MULTI_IFIELD[0] } },
-@@ -1214,502 +1151,497 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1214,502 +1151,497 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* l.j ${disp26} */
    {
      OR1K_INSN_L_J, "l-j", "l.j", 32,
@@ -2253,7 +2222,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.add.d $rDD32F,$rAD32F,$rBD32F */
    {
-@@ -1719,12 +1651,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1719,12 +1651,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sub.s $rDSF,$rASF,$rBSF */
    {
      OR1K_INSN_LF_SUB_S, "lf-sub-s", "lf.sub.s", 32,
@@ -2267,7 +2236,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sub.d $rDD32F,$rAD32F,$rBD32F */
    {
-@@ -1734,12 +1661,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1734,12 +1661,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.mul.s $rDSF,$rASF,$rBSF */
    {
      OR1K_INSN_LF_MUL_S, "lf-mul-s", "lf.mul.s", 32,
@@ -2281,7 +2250,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.mul.d $rDD32F,$rAD32F,$rBD32F */
    {
-@@ -1749,12 +1671,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1749,12 +1671,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.div.s $rDSF,$rASF,$rBSF */
    {
      OR1K_INSN_LF_DIV_S, "lf-div-s", "lf.div.s", 32,
@@ -2295,7 +2264,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.div.d $rDD32F,$rAD32F,$rBD32F */
    {
-@@ -1764,12 +1681,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1764,12 +1681,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.rem.s $rDSF,$rASF,$rBSF */
    {
      OR1K_INSN_LF_REM_S, "lf-rem-s", "lf.rem.s", 32,
@@ -2309,7 +2278,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.rem.d $rDD32F,$rAD32F,$rBD32F */
    {
-@@ -1779,12 +1691,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1779,12 +1691,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.itof.s $rDSF,$rA */
    {
      OR1K_INSN_LF_ITOF_S, "lf-itof-s", "lf.itof.s", 32,
@@ -2323,7 +2292,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.itof.d $rDD32F,$rADI */
    {
-@@ -1794,12 +1701,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1794,12 +1701,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.ftoi.s $rD,$rASF */
    {
      OR1K_INSN_LF_FTOI_S, "lf-ftoi-s", "lf.ftoi.s", 32,
@@ -2337,7 +2306,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.ftoi.d $rDDI,$rAD32F */
    {
-@@ -1809,12 +1711,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1809,12 +1711,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfeq.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFEQ_S, "lf-sfeq-s", "lf.sfeq.s", 32,
@@ -2351,7 +2320,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfeq.d $rAD32F,$rBD32F */
    {
-@@ -1824,12 +1721,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1824,12 +1721,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfne.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFNE_S, "lf-sfne-s", "lf.sfne.s", 32,
@@ -2365,7 +2334,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfne.d $rAD32F,$rBD32F */
    {
-@@ -1839,12 +1731,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1839,12 +1731,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfge.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFGE_S, "lf-sfge-s", "lf.sfge.s", 32,
@@ -2379,7 +2348,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfge.d $rAD32F,$rBD32F */
    {
-@@ -1854,12 +1741,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1854,12 +1741,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfgt.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFGT_S, "lf-sfgt-s", "lf.sfgt.s", 32,
@@ -2393,7 +2362,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfgt.d $rAD32F,$rBD32F */
    {
-@@ -1869,12 +1751,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1869,12 +1751,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sflt.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFLT_S, "lf-sflt-s", "lf.sflt.s", 32,
@@ -2407,7 +2376,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sflt.d $rAD32F,$rBD32F */
    {
-@@ -1884,12 +1761,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1884,12 +1761,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfle.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFLE_S, "lf-sfle-s", "lf.sfle.s", 32,
@@ -2421,7 +2390,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfle.d $rAD32F,$rBD32F */
    {
-@@ -1899,12 +1771,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1899,12 +1771,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfueq.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFUEQ_S, "lf-sfueq-s", "lf.sfueq.s", 32,
@@ -2435,7 +2404,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfueq.d $rAD32F,$rBD32F */
    {
-@@ -1914,12 +1781,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1914,12 +1781,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfune.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFUNE_S, "lf-sfune-s", "lf.sfune.s", 32,
@@ -2449,7 +2418,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfune.d $rAD32F,$rBD32F */
    {
-@@ -1929,12 +1791,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1929,12 +1791,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfugt.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFUGT_S, "lf-sfugt-s", "lf.sfugt.s", 32,
@@ -2463,7 +2432,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfugt.d $rAD32F,$rBD32F */
    {
-@@ -1944,12 +1801,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1944,12 +1801,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfuge.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFUGE_S, "lf-sfuge-s", "lf.sfuge.s", 32,
@@ -2477,7 +2446,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfuge.d $rAD32F,$rBD32F */
    {
-@@ -1959,12 +1811,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1959,12 +1811,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfult.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFULT_S, "lf-sfult-s", "lf.sfult.s", 32,
@@ -2491,7 +2460,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfult.d $rAD32F,$rBD32F */
    {
-@@ -1974,12 +1821,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1974,12 +1821,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfule.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFULE_S, "lf-sfule-s", "lf.sfule.s", 32,
@@ -2505,7 +2474,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfule.d $rAD32F,$rBD32F */
    {
-@@ -1989,12 +1831,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -1989,12 +1831,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.sfun.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_SFUN_S, "lf-sfun-s", "lf.sfun.s", 32,
@@ -2519,7 +2488,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.sfun.d $rAD32F,$rBD32F */
    {
-@@ -2004,12 +1841,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -2004,12 +1841,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.madd.s $rDSF,$rASF,$rBSF */
    {
      OR1K_INSN_LF_MADD_S, "lf-madd-s", "lf.madd.s", 32,
@@ -2533,7 +2502,7 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.madd.d $rDD32F,$rAD32F,$rBD32F */
    {
-@@ -2019,12 +1851,7 @@ static const CGEN_IBASE or1k_cgen_insn_table[MAX_INSNS] =
+@@ -2019,12 +1851,7 @@ static const CGEN_IBASE or1k_cgen_insn_t
  /* lf.cust1.s $rASF,$rBSF */
    {
      OR1K_INSN_LF_CUST1_S, "lf-cust1-s", "lf.cust1.s", 32,
@@ -2547,10 +2516,9 @@ index 3357849a27..10158cd076 100644
    },
  /* lf.cust1.d */
    {
-diff --git a/opcodes/or1k-desc.h b/opcodes/or1k-desc.h
-index 1121c99e49..9b85032616 100644
---- a/opcodes/or1k-desc.h
-+++ b/opcodes/or1k-desc.h
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-desc.h binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-desc.h
+--- a/opcodes/or1k-desc.h	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-desc.h	2025-11-30 01:42:27.248061885 +0000
 @@ -38,7 +38,6 @@ extern "C" {
  
  /* Selected cpu families.  */
@@ -2913,7 +2881,7 @@ index 1121c99e49..9b85032616 100644
  
  /* Maximum number of operands referenced by any insn.  */
  #define MAX_OPERAND_INSTANCES 10
-@@ -687,7 +684,6 @@ extern const CGEN_ATTR_TABLE or1k_cgen_insn_attr_table[];
+@@ -687,7 +684,6 @@ extern const CGEN_ATTR_TABLE or1k_cgen_i
  
  extern CGEN_KEYWORD or1k_cgen_opval_h_gpr;
  extern CGEN_KEYWORD or1k_cgen_opval_h_fsr;
@@ -2921,11 +2889,10 @@ index 1121c99e49..9b85032616 100644
  
  extern const CGEN_HW_ENTRY or1k_cgen_hw_table[];
  
-diff --git a/opcodes/or1k-dis.c b/opcodes/or1k-dis.c
-index dce00b3f28..47c0a69843 100644
---- a/opcodes/or1k-dis.c
-+++ b/opcodes/or1k-dis.c
-@@ -123,9 +123,6 @@ or1k_cgen_print_operand (CGEN_CPU_DESC cd,
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-dis.c binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-dis.c
+--- a/opcodes/or1k-dis.c	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-dis.c	2025-11-30 01:42:27.248971219 +0000
+@@ -123,9 +123,6 @@ or1k_cgen_print_operand (CGEN_CPU_DESC c
      case OR1K_OPERAND_RAD32F :
        print_regpair (cd, info, fields->f_rad32, 0|(1<<CGEN_OPERAND_VIRTUAL), pc, length);
        break;
@@ -2935,7 +2902,7 @@ index dce00b3f28..47c0a69843 100644
      case OR1K_OPERAND_RADI :
        print_regpair (cd, info, fields->f_rad32, 0|(1<<CGEN_OPERAND_VIRTUAL), pc, length);
        break;
-@@ -138,9 +135,6 @@ or1k_cgen_print_operand (CGEN_CPU_DESC cd,
+@@ -138,9 +135,6 @@ or1k_cgen_print_operand (CGEN_CPU_DESC c
      case OR1K_OPERAND_RBD32F :
        print_regpair (cd, info, fields->f_rbd32, 0|(1<<CGEN_OPERAND_VIRTUAL), pc, length);
        break;
@@ -2945,7 +2912,7 @@ index dce00b3f28..47c0a69843 100644
      case OR1K_OPERAND_RBDI :
        print_regpair (cd, info, fields->f_rbd32, 0|(1<<CGEN_OPERAND_VIRTUAL), pc, length);
        break;
-@@ -153,9 +147,6 @@ or1k_cgen_print_operand (CGEN_CPU_DESC cd,
+@@ -153,9 +147,6 @@ or1k_cgen_print_operand (CGEN_CPU_DESC c
      case OR1K_OPERAND_RDD32F :
        print_regpair (cd, info, fields->f_rdd32, 0|(1<<CGEN_OPERAND_VIRTUAL), pc, length);
        break;
@@ -2955,11 +2922,10 @@ index dce00b3f28..47c0a69843 100644
      case OR1K_OPERAND_RDDI :
        print_regpair (cd, info, fields->f_rdd32, 0|(1<<CGEN_OPERAND_VIRTUAL), pc, length);
        break;
-diff --git a/opcodes/or1k-ibld.c b/opcodes/or1k-ibld.c
-index 6271f5c6d1..936057354d 100644
---- a/opcodes/or1k-ibld.c
-+++ b/opcodes/or1k-ibld.c
-@@ -576,14 +576,14 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC cd,
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-ibld.c binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-ibld.c
+--- a/opcodes/or1k-ibld.c	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-ibld.c	2025-11-30 01:42:27.249494330 +0000
+@@ -576,14 +576,14 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_DISP21 :
        {
          long value = fields->f_disp21;
@@ -2976,7 +2942,7 @@ index 6271f5c6d1..936057354d 100644
          errmsg = insert_normal (cd, value, 0|(1<<CGEN_IFLD_SIGNED)|(1<<CGEN_IFLD_PCREL_ADDR), 0, 25, 26, 32, total_length, buffer);
        }
        break;
-@@ -604,9 +604,6 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC cd,
+@@ -604,9 +604,6 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC
            break;
        }
        break;
@@ -2986,7 +2952,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RADI :
        {
  {
-@@ -641,9 +638,6 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC cd,
+@@ -641,9 +638,6 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC
            break;
        }
        break;
@@ -2996,7 +2962,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RBDI :
        {
  {
-@@ -678,9 +672,6 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC cd,
+@@ -678,9 +672,6 @@ or1k_cgen_insert_operand (CGEN_CPU_DESC
            break;
        }
        break;
@@ -3006,7 +2972,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RDDI :
        {
  {
-@@ -783,7 +774,7 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC cd,
+@@ -783,7 +774,7 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC
        {
          long value;
          length = extract_normal (cd, ex_info, insn_value, 0|(1<<CGEN_IFLD_SIGNED)|(1<<CGEN_IFLD_ABS_ADDR), 0, 20, 21, 32, total_length, pc, & value);
@@ -3015,7 +2981,7 @@ index 6271f5c6d1..936057354d 100644
          fields->f_disp21 = value;
        }
        break;
-@@ -807,9 +798,6 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC cd,
+@@ -807,9 +798,6 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC
    FLD (f_rad32) = ((FLD (f_r2)) | (((FLD (f_raoff_9_1)) << (5))));
        }
        break;
@@ -3025,7 +2991,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RADI :
        {
          length = extract_normal (cd, ex_info, insn_value, 0, 0, 20, 5, 32, total_length, pc, & fields->f_r2);
-@@ -834,9 +822,6 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC cd,
+@@ -834,9 +822,6 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC
    FLD (f_rbd32) = ((FLD (f_r3)) | (((FLD (f_rboff_8_1)) << (5))));
        }
        break;
@@ -3035,7 +3001,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RBDI :
        {
          length = extract_normal (cd, ex_info, insn_value, 0, 0, 15, 5, 32, total_length, pc, & fields->f_r3);
-@@ -861,9 +846,6 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC cd,
+@@ -861,9 +846,6 @@ or1k_cgen_extract_operand (CGEN_CPU_DESC
    FLD (f_rdd32) = ((FLD (f_r1)) | (((FLD (f_rdoff_10_1)) << (5))));
        }
        break;
@@ -3045,7 +3011,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RDDI :
        {
          length = extract_normal (cd, ex_info, insn_value, 0, 0, 25, 5, 32, total_length, pc, & fields->f_r1);
-@@ -954,9 +936,6 @@ or1k_cgen_get_int_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -954,9 +936,6 @@ or1k_cgen_get_int_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RAD32F :
        value = fields->f_rad32;
        break;
@@ -3055,7 +3021,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RADI :
        value = fields->f_rad32;
        break;
-@@ -969,9 +948,6 @@ or1k_cgen_get_int_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -969,9 +948,6 @@ or1k_cgen_get_int_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RBD32F :
        value = fields->f_rbd32;
        break;
@@ -3065,7 +3031,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RBDI :
        value = fields->f_rbd32;
        break;
-@@ -984,9 +960,6 @@ or1k_cgen_get_int_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -984,9 +960,6 @@ or1k_cgen_get_int_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RDD32F :
        value = fields->f_rdd32;
        break;
@@ -3075,7 +3041,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RDDI :
        value = fields->f_rdd32;
        break;
-@@ -1041,9 +1014,6 @@ or1k_cgen_get_vma_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1041,9 +1014,6 @@ or1k_cgen_get_vma_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RAD32F :
        value = fields->f_rad32;
        break;
@@ -3085,7 +3051,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RADI :
        value = fields->f_rad32;
        break;
-@@ -1056,9 +1026,6 @@ or1k_cgen_get_vma_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1056,9 +1026,6 @@ or1k_cgen_get_vma_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RBD32F :
        value = fields->f_rbd32;
        break;
@@ -3095,7 +3061,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RBDI :
        value = fields->f_rbd32;
        break;
-@@ -1071,9 +1038,6 @@ or1k_cgen_get_vma_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1071,9 +1038,6 @@ or1k_cgen_get_vma_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RDD32F :
        value = fields->f_rdd32;
        break;
@@ -3105,7 +3071,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RDDI :
        value = fields->f_rdd32;
        break;
-@@ -1135,9 +1099,6 @@ or1k_cgen_set_int_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1135,9 +1099,6 @@ or1k_cgen_set_int_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RAD32F :
        fields->f_rad32 = value;
        break;
@@ -3115,7 +3081,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RADI :
        fields->f_rad32 = value;
        break;
-@@ -1150,9 +1111,6 @@ or1k_cgen_set_int_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1150,9 +1111,6 @@ or1k_cgen_set_int_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RBD32F :
        fields->f_rbd32 = value;
        break;
@@ -3125,7 +3091,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RBDI :
        fields->f_rbd32 = value;
        break;
-@@ -1165,9 +1123,6 @@ or1k_cgen_set_int_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1165,9 +1123,6 @@ or1k_cgen_set_int_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RDD32F :
        fields->f_rdd32 = value;
        break;
@@ -3135,7 +3101,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RDDI :
        fields->f_rdd32 = value;
        break;
-@@ -1219,9 +1174,6 @@ or1k_cgen_set_vma_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1219,9 +1174,6 @@ or1k_cgen_set_vma_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RAD32F :
        fields->f_rad32 = value;
        break;
@@ -3145,7 +3111,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RADI :
        fields->f_rad32 = value;
        break;
-@@ -1234,9 +1186,6 @@ or1k_cgen_set_vma_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1234,9 +1186,6 @@ or1k_cgen_set_vma_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RBD32F :
        fields->f_rbd32 = value;
        break;
@@ -3155,7 +3121,7 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RBDI :
        fields->f_rbd32 = value;
        break;
-@@ -1249,9 +1198,6 @@ or1k_cgen_set_vma_operand (CGEN_CPU_DESC cd ATTRIBUTE_UNUSED,
+@@ -1249,9 +1198,6 @@ or1k_cgen_set_vma_operand (CGEN_CPU_DESC
      case OR1K_OPERAND_RDD32F :
        fields->f_rdd32 = value;
        break;
@@ -3165,11 +3131,10 @@ index 6271f5c6d1..936057354d 100644
      case OR1K_OPERAND_RDDI :
        fields->f_rdd32 = value;
        break;
-diff --git a/opcodes/or1k-opc.c b/opcodes/or1k-opc.c
-index 86e421099a..c390f85e52 100644
---- a/opcodes/or1k-opc.c
-+++ b/opcodes/or1k-opc.c
-@@ -163,10 +163,6 @@ static const CGEN_IFMT ifmt_lf_add_s ATTRIBUTE_UNUSED = {
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-opc.c binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-opc.c
+--- a/opcodes/or1k-opc.c	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-opc.c	2025-11-30 01:42:27.250291987 +0000
+@@ -163,10 +163,6 @@ static const CGEN_IFMT ifmt_lf_add_s ATT
    32, 32, 0xfc0007ff, { { F (F_OPCODE) }, { F (F_R1) }, { F (F_R2) }, { F (F_R3) }, { F (F_RESV_10_3) }, { F (F_OP_7_8) }, { 0 } }
  };
  
@@ -3180,7 +3145,7 @@ index 86e421099a..c390f85e52 100644
  static const CGEN_IFMT ifmt_lf_add_d32 ATTRIBUTE_UNUSED = {
    32, 32, 0xfc0000ff, { { F (F_OPCODE) }, { F (F_RDD32) }, { F (F_RAD32) }, { F (F_RBD32) }, { F (F_OP_7_8) }, { 0 } }
  };
-@@ -175,10 +171,6 @@ static const CGEN_IFMT ifmt_lf_itof_s ATTRIBUTE_UNUSED = {
+@@ -175,10 +171,6 @@ static const CGEN_IFMT ifmt_lf_itof_s AT
    32, 32, 0xfc00ffff, { { F (F_OPCODE) }, { F (F_R1) }, { F (F_R2) }, { F (F_R3) }, { F (F_RESV_10_3) }, { F (F_OP_7_8) }, { 0 } }
  };
  
@@ -3191,7 +3156,7 @@ index 86e421099a..c390f85e52 100644
  static const CGEN_IFMT ifmt_lf_itof_d32 ATTRIBUTE_UNUSED = {
    32, 32, 0xfc00f9ff, { { F (F_OPCODE) }, { F (F_R3) }, { F (F_RDD32) }, { F (F_RAD32) }, { F (F_RESV_8_1) }, { F (F_OP_7_8) }, { 0 } }
  };
-@@ -187,10 +179,6 @@ static const CGEN_IFMT ifmt_lf_ftoi_s ATTRIBUTE_UNUSED = {
+@@ -187,10 +179,6 @@ static const CGEN_IFMT ifmt_lf_ftoi_s AT
    32, 32, 0xfc00ffff, { { F (F_OPCODE) }, { F (F_R1) }, { F (F_R2) }, { F (F_R3) }, { F (F_RESV_10_3) }, { F (F_OP_7_8) }, { 0 } }
  };
  
@@ -3202,7 +3167,7 @@ index 86e421099a..c390f85e52 100644
  static const CGEN_IFMT ifmt_lf_ftoi_d32 ATTRIBUTE_UNUSED = {
    32, 32, 0xfc00f9ff, { { F (F_OPCODE) }, { F (F_R3) }, { F (F_RDD32) }, { F (F_RAD32) }, { F (F_RESV_8_1) }, { F (F_OP_7_8) }, { 0 } }
  };
-@@ -199,10 +187,6 @@ static const CGEN_IFMT ifmt_lf_sfeq_s ATTRIBUTE_UNUSED = {
+@@ -199,10 +187,6 @@ static const CGEN_IFMT ifmt_lf_sfeq_s AT
    32, 32, 0xffe007ff, { { F (F_OPCODE) }, { F (F_R1) }, { F (F_R2) }, { F (F_R3) }, { F (F_RESV_10_3) }, { F (F_OP_7_8) }, { 0 } }
  };
  
@@ -3213,7 +3178,7 @@ index 86e421099a..c390f85e52 100644
  static const CGEN_IFMT ifmt_lf_sfeq_d32 ATTRIBUTE_UNUSED = {
    32, 32, 0xffe004ff, { { F (F_OPCODE) }, { F (F_R1) }, { F (F_RESV_10_1) }, { F (F_RAD32) }, { F (F_RBD32) }, { F (F_OP_7_8) }, { 0 } }
  };
-@@ -211,10 +195,6 @@ static const CGEN_IFMT ifmt_lf_cust1_s ATTRIBUTE_UNUSED = {
+@@ -211,10 +195,6 @@ static const CGEN_IFMT ifmt_lf_cust1_s A
    32, 32, 0xffe007ff, { { F (F_OPCODE) }, { F (F_RESV_25_5) }, { F (F_R2) }, { F (F_R3) }, { F (F_RESV_10_3) }, { F (F_OP_7_8) }, { 0 } }
  };
  
@@ -3224,7 +3189,7 @@ index 86e421099a..c390f85e52 100644
  static const CGEN_IFMT ifmt_lf_cust1_d32 ATTRIBUTE_UNUSED = {
    32, 32, 0xffe004ff, { { F (F_OPCODE) }, { F (F_RESV_25_5) }, { F (F_RESV_10_1) }, { F (F_RAD32) }, { F (F_RBD32) }, { F (F_OP_7_8) }, { 0 } }
  };
-@@ -828,12 +808,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -828,12 +808,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_add_s, { 0xc8000000 }
    },
@@ -3237,7 +3202,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.add.d $rDD32F,$rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -846,12 +820,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -846,12 +820,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_add_s, { 0xc8000001 }
    },
@@ -3250,7 +3215,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sub.d $rDD32F,$rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -864,12 +832,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -864,12 +832,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_add_s, { 0xc8000002 }
    },
@@ -3263,7 +3228,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.mul.d $rDD32F,$rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -882,12 +844,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -882,12 +844,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_add_s, { 0xc8000003 }
    },
@@ -3276,7 +3241,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.div.d $rDD32F,$rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -900,12 +856,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -900,12 +856,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_add_s, { 0xc8000006 }
    },
@@ -3289,7 +3254,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.rem.d $rDD32F,$rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -918,12 +868,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -918,12 +868,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RA), 0 } },
      & ifmt_lf_itof_s, { 0xc8000004 }
    },
@@ -3302,7 +3267,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.itof.d $rDD32F,$rADI */
    {
      { 0, 0, 0, 0 },
-@@ -936,12 +880,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -936,12 +880,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RD), ',', OP (RASF), 0 } },
      & ifmt_lf_ftoi_s, { 0xc8000005 }
    },
@@ -3315,7 +3280,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.ftoi.d $rDDI,$rAD32F */
    {
      { 0, 0, 0, 0 },
-@@ -954,12 +892,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -954,12 +892,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc8000008 }
    },
@@ -3328,7 +3293,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfeq.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -972,12 +904,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -972,12 +904,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc8000009 }
    },
@@ -3341,7 +3306,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfne.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -990,12 +916,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -990,12 +916,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800000b }
    },
@@ -3354,7 +3319,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfge.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1008,12 +928,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1008,12 +928,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800000a }
    },
@@ -3367,7 +3332,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfgt.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1026,12 +940,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1026,12 +940,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800000c }
    },
@@ -3380,7 +3345,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sflt.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1044,12 +952,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1044,12 +952,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800000d }
    },
@@ -3393,7 +3358,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfle.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1062,12 +964,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1062,12 +964,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc8000028 }
    },
@@ -3406,7 +3371,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfueq.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1080,12 +976,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1080,12 +976,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc8000029 }
    },
@@ -3419,7 +3384,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfune.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1098,12 +988,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1098,12 +988,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800002a }
    },
@@ -3432,7 +3397,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfugt.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1116,12 +1000,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1116,12 +1000,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800002b }
    },
@@ -3445,7 +3410,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfuge.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1134,12 +1012,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1134,12 +1012,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800002c }
    },
@@ -3458,7 +3423,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfult.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1152,12 +1024,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1152,12 +1024,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800002d }
    },
@@ -3471,7 +3436,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfule.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1170,12 +1036,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1170,12 +1036,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_sfeq_s, { 0xc800002e }
    },
@@ -3484,7 +3449,7 @@ index 86e421099a..c390f85e52 100644
  /* lf.sfun.d $rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1188,12 +1048,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
+@@ -1188,12 +1048,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
      { { MNEM, ' ', OP (RDSF), ',', OP (RASF), ',', OP (RBSF), 0 } },
      & ifmt_lf_add_s, { 0xc8000007 }
    },
@@ -3497,23 +3462,22 @@ index 86e421099a..c390f85e52 100644
  /* lf.madd.d $rDD32F,$rAD32F,$rBD32F */
    {
      { 0, 0, 0, 0 },
-@@ -1206,12 +1060,6 @@ static const CGEN_OPCODE or1k_cgen_insn_opcode_table[MAX_INSNS] =
-     { { MNEM, ' ', OP (RASF), ',', OP (RBSF), 0 } },
-     & ifmt_lf_cust1_s, { 0xc80000d0 }
+@@ -1208,12 +1062,6 @@ static const CGEN_OPCODE or1k_cgen_insn_
    },
--/* lf.cust1.d */
--  {
+ /* lf.cust1.d */
+   {
 -    { 0, 0, 0, 0 },
 -    { { MNEM, 0 } },
 -    & ifmt_lf_cust1_d, { 0xc80000e0 }
 -  },
- /* lf.cust1.d */
-   {
+-/* lf.cust1.d */
+-  {
      { 0, 0, 0, 0 },
-diff --git a/opcodes/or1k-opc.h b/opcodes/or1k-opc.h
-index 2ec4b4b323..0c392274a2 100644
---- a/opcodes/or1k-opc.h
-+++ b/opcodes/or1k-opc.h
+     { { MNEM, 0 } },
+     & ifmt_lf_cust1_d32, { 0xc80000e0 }
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-opc.h binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-opc.h
+--- a/opcodes/or1k-opc.h	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-opc.h	2025-11-30 01:42:27.251108223 +0000
 @@ -70,23 +70,17 @@ typedef enum cgen_insn_type {
   , OR1K_INSN_L_MACU, OR1K_INSN_L_MSB, OR1K_INSN_L_MSBU, OR1K_INSN_L_CUST1
   , OR1K_INSN_L_CUST2, OR1K_INSN_L_CUST3, OR1K_INSN_L_CUST4, OR1K_INSN_L_CUST5
@@ -3549,11 +3513,10 @@ index 2ec4b4b323..0c392274a2 100644
  } CGEN_INSN_TYPE;
  
  /* Index of `invalid' insn place holder.  */
-diff --git a/opcodes/or1k-opinst.c b/opcodes/or1k-opinst.c
-index 84a0dfe9bc..7be3e5210d 100644
---- a/opcodes/or1k-opinst.c
-+++ b/opcodes/or1k-opinst.c
-@@ -43,54 +43,54 @@ static const CGEN_OPINST sfmt_empty_ops[] ATTRIBUTE_UNUSED = {
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0002-or1k-32bithost-1/opcodes/or1k-opinst.c binutils-2.33.1-0003-or1k-32bithost-2/opcodes/or1k-opinst.c
+--- a/opcodes/or1k-opinst.c	2019-09-09 13:19:45.000000000 +0000
++++ b/opcodes/or1k-opinst.c	2025-11-30 01:42:27.251537677 +0000
+@@ -43,54 +43,54 @@ static const CGEN_OPINST sfmt_empty_ops[
  };
  
  static const CGEN_OPINST sfmt_l_j_ops[] ATTRIBUTE_UNUSED = {
@@ -3632,7 +3595,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { END, (const char *)0, (enum cgen_hw_type)0, (enum cgen_mode)0, (enum cgen_operand_type)0, 0, 0 }
  };
  
-@@ -105,94 +105,94 @@ static const CGEN_OPINST sfmt_l_nop_imm_ops[] ATTRIBUTE_UNUSED = {
+@@ -105,94 +105,94 @@ static const CGEN_OPINST sfmt_l_nop_imm_
  
  static const CGEN_OPINST sfmt_l_movhi_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "uimm16", HW_H_UIMM16, CGEN_MODE_UINT, OP_ENT (UIMM16), 0, 0 },
@@ -3752,7 +3715,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { INPUT, "simm16_split", HW_H_SIMM16, CGEN_MODE_INT, OP_ENT (SIMM16_SPLIT), 0, 0 },
    { OUTPUT, "atomic_reserve", HW_H_ATOMIC_RESERVE, CGEN_MODE_BI, 0, 0, COND_REF },
    { OUTPUT, "h_memory_USI_addr", HW_H_MEMORY, CGEN_MODE_USI, 0, 0, 0 },
-@@ -201,8 +201,8 @@ static const CGEN_OPINST sfmt_l_sw_ops[] ATTRIBUTE_UNUSED = {
+@@ -201,8 +201,8 @@ static const CGEN_OPINST sfmt_l_sw_ops[]
  
  static const CGEN_OPINST sfmt_l_sb_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "atomic_address", HW_H_ATOMIC_ADDRESS, CGEN_MODE_SI, 0, 0, 0 },
@@ -3763,7 +3726,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { INPUT, "simm16_split", HW_H_SIMM16, CGEN_MODE_INT, OP_ENT (SIMM16_SPLIT), 0, 0 },
    { OUTPUT, "atomic_reserve", HW_H_ATOMIC_RESERVE, CGEN_MODE_BI, 0, 0, COND_REF },
    { OUTPUT, "h_memory_UQI_addr", HW_H_MEMORY, CGEN_MODE_UQI, 0, 0, 0 },
-@@ -211,8 +211,8 @@ static const CGEN_OPINST sfmt_l_sb_ops[] ATTRIBUTE_UNUSED = {
+@@ -211,8 +211,8 @@ static const CGEN_OPINST sfmt_l_sb_ops[]
  
  static const CGEN_OPINST sfmt_l_sh_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "atomic_address", HW_H_ATOMIC_ADDRESS, CGEN_MODE_SI, 0, 0, 0 },
@@ -3774,7 +3737,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { INPUT, "simm16_split", HW_H_SIMM16, CGEN_MODE_INT, OP_ENT (SIMM16_SPLIT), 0, 0 },
    { OUTPUT, "atomic_reserve", HW_H_ATOMIC_RESERVE, CGEN_MODE_BI, 0, 0, COND_REF },
    { OUTPUT, "h_memory_UHI_addr", HW_H_MEMORY, CGEN_MODE_UHI, 0, 0, 0 },
-@@ -222,228 +222,228 @@ static const CGEN_OPINST sfmt_l_sh_ops[] ATTRIBUTE_UNUSED = {
+@@ -222,228 +222,228 @@ static const CGEN_OPINST sfmt_l_sh_ops[]
  static const CGEN_OPINST sfmt_l_swa_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "atomic_address", HW_H_ATOMIC_ADDRESS, CGEN_MODE_SI, 0, 0, 0 },
    { INPUT, "atomic_reserve", HW_H_ATOMIC_RESERVE, CGEN_MODE_BI, 0, 0, 0 },
@@ -4085,16 +4048,17 @@ index 84a0dfe9bc..7be3e5210d 100644
 -  { INPUT, "mac_maclo", HW_H_MAC_MACLO, CGEN_MODE_UDI, 0, 0, 0 },
 -  { INPUT, "pc", HW_H_PC, CGEN_MODE_UDI, 0, 0, COND_REF },
 -  { INPUT, "rA", HW_H_GPR, CGEN_MODE_UDI, OP_ENT (RA), 0, 0 },
-+  { INPUT, "mac_machi", HW_H_MAC_MACHI, CGEN_MODE_USI, 0, 0, 0 },
-+  { INPUT, "mac_maclo", HW_H_MAC_MACLO, CGEN_MODE_USI, 0, 0, 0 },
-+  { INPUT, "pc", HW_H_PC, CGEN_MODE_USI, 0, 0, COND_REF },
-+  { INPUT, "rA", HW_H_GPR, CGEN_MODE_USI, OP_ENT (RA), 0, 0 },
-   { INPUT, "simm16", HW_H_SIMM16, CGEN_MODE_INT, OP_ENT (SIMM16), 0, 0 },
+-  { INPUT, "simm16", HW_H_SIMM16, CGEN_MODE_INT, OP_ENT (SIMM16), 0, 0 },
 -  { INPUT, "sys_sr_ov", HW_H_SYS_SR_OV, CGEN_MODE_UDI, 0, 0, 0 },
 -  { INPUT, "sys_sr_ove", HW_H_SYS_SR_OVE, CGEN_MODE_UDI, 0, 0, 0 },
 -  { OUTPUT, "mac_machi", HW_H_MAC_MACHI, CGEN_MODE_UDI, 0, 0, 0 },
 -  { OUTPUT, "mac_maclo", HW_H_MAC_MACLO, CGEN_MODE_UDI, 0, 0, 0 },
 -  { OUTPUT, "sys_sr_ov", HW_H_SYS_SR_OV, CGEN_MODE_UDI, 0, 0, 0 },
++  { INPUT, "mac_machi", HW_H_MAC_MACHI, CGEN_MODE_USI, 0, 0, 0 },
++  { INPUT, "mac_maclo", HW_H_MAC_MACLO, CGEN_MODE_USI, 0, 0, 0 },
++  { INPUT, "pc", HW_H_PC, CGEN_MODE_USI, 0, 0, COND_REF },
++  { INPUT, "rA", HW_H_GPR, CGEN_MODE_USI, OP_ENT (RA), 0, 0 },
++  { INPUT, "simm16", HW_H_SIMM16, CGEN_MODE_INT, OP_ENT (SIMM16), 0, 0 },
 +  { INPUT, "sys_sr_ov", HW_H_SYS_SR_OV, CGEN_MODE_USI, 0, 0, 0 },
 +  { INPUT, "sys_sr_ove", HW_H_SYS_SR_OVE, CGEN_MODE_USI, 0, 0, 0 },
 +  { OUTPUT, "mac_machi", HW_H_MAC_MACHI, CGEN_MODE_USI, 0, 0, 0 },
@@ -4127,7 +4091,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { END, (const char *)0, (enum cgen_hw_type)0, (enum cgen_mode)0, (enum cgen_operand_type)0, 0, 0 }
  };
  
-@@ -454,13 +454,6 @@ static const CGEN_OPINST sfmt_lf_add_s_ops[] ATTRIBUTE_UNUSED = {
+@@ -454,13 +454,6 @@ static const CGEN_OPINST sfmt_lf_add_s_o
    { END, (const char *)0, (enum cgen_hw_type)0, (enum cgen_mode)0, (enum cgen_operand_type)0, 0, 0 }
  };
  
@@ -4141,7 +4105,7 @@ index 84a0dfe9bc..7be3e5210d 100644
  static const CGEN_OPINST sfmt_lf_add_d32_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "rAD32F", HW_H_FD32R, CGEN_MODE_DF, OP_ENT (RAD32F), 0, 0 },
    { INPUT, "rBD32F", HW_H_FD32R, CGEN_MODE_DF, OP_ENT (RBD32F), 0, 0 },
-@@ -469,43 +462,29 @@ static const CGEN_OPINST sfmt_lf_add_d32_ops[] ATTRIBUTE_UNUSED = {
+@@ -469,43 +462,29 @@ static const CGEN_OPINST sfmt_lf_add_d32
  };
  
  static const CGEN_OPINST sfmt_lf_itof_s_ops[] ATTRIBUTE_UNUSED = {
@@ -4191,7 +4155,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { OUTPUT, "rDDI", HW_H_I64R, CGEN_MODE_DI, OP_ENT (RDDI), 0, 0 },
    { END, (const char *)0, (enum cgen_hw_type)0, (enum cgen_mode)0, (enum cgen_operand_type)0, 0, 0 }
  };
-@@ -513,21 +492,14 @@ static const CGEN_OPINST sfmt_lf_ftoi_d32_ops[] ATTRIBUTE_UNUSED = {
+@@ -513,21 +492,14 @@ static const CGEN_OPINST sfmt_lf_ftoi_d3
  static const CGEN_OPINST sfmt_lf_sfeq_s_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "rASF", HW_H_FSR, CGEN_MODE_SF, OP_ENT (RASF), 0, 0 },
    { INPUT, "rBSF", HW_H_FSR, CGEN_MODE_SF, OP_ENT (RBSF), 0, 0 },
@@ -4215,7 +4179,7 @@ index 84a0dfe9bc..7be3e5210d 100644
    { END, (const char *)0, (enum cgen_hw_type)0, (enum cgen_mode)0, (enum cgen_operand_type)0, 0, 0 }
  };
  
-@@ -539,14 +511,6 @@ static const CGEN_OPINST sfmt_lf_madd_s_ops[] ATTRIBUTE_UNUSED = {
+@@ -539,14 +511,6 @@ static const CGEN_OPINST sfmt_lf_madd_s_
    { END, (const char *)0, (enum cgen_hw_type)0, (enum cgen_mode)0, (enum cgen_operand_type)0, 0, 0 }
  };
  
@@ -4230,7 +4194,7 @@ index 84a0dfe9bc..7be3e5210d 100644
  static const CGEN_OPINST sfmt_lf_madd_d32_ops[] ATTRIBUTE_UNUSED = {
    { INPUT, "rAD32F", HW_H_FD32R, CGEN_MODE_DF, OP_ENT (RAD32F), 0, 0 },
    { INPUT, "rBD32F", HW_H_FD32R, CGEN_MODE_DF, OP_ENT (RBD32F), 0, 0 },
-@@ -664,71 +628,49 @@ static const CGEN_OPINST *or1k_cgen_opinst_table[MAX_INSNS] = {
+@@ -664,71 +628,49 @@ static const CGEN_OPINST *or1k_cgen_opin
    & sfmt_l_msync_ops[0],
    & sfmt_l_msync_ops[0],
    & sfmt_lf_add_s_ops[0],
@@ -4302,7 +4266,3 @@ index 84a0dfe9bc..7be3e5210d 100644
  };
  
  /* Function to call before using the operand instance table.  */
--- 
-2.21.0
-
-

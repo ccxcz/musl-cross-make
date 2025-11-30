@@ -1,8 +1,7 @@
-diff --git a/gcc/config/m68k/linux.h b/gcc/config/m68k/linux.h
-index f584d19e179..a3c215550fe 100644
---- a/gcc/config/m68k/linux.h
-+++ b/gcc/config/m68k/linux.h
-@@ -73,6 +73,9 @@ along with GCC; see the file COPYING3.  If not see
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0010-ldbl128-config/gcc/config/m68k/linux.h gcc-8.5.0-0011-m68k/gcc/config/m68k/linux.h
+--- a/gcc/config/m68k/linux.h	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/config/m68k/linux.h	2025-11-30 03:23:38.014800629 +0000
+@@ -73,6 +73,9 @@ along with GCC; see the file COPYING3.
  
  #define GLIBC_DYNAMIC_LINKER "/lib/ld.so.1"
  
@@ -12,10 +11,9 @@ index f584d19e179..a3c215550fe 100644
  #undef LINK_SPEC
  #define LINK_SPEC "-m m68kelf %{shared} \
    %{!shared: \
-diff --git a/libgcc/config/m68k/linux-unwind.h b/libgcc/config/m68k/linux-unwind.h
-index 395e4b3212a..432b757541c 100644
---- a/libgcc/config/m68k/linux-unwind.h
-+++ b/libgcc/config/m68k/linux-unwind.h
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0010-ldbl128-config/libgcc/config/m68k/linux-unwind.h gcc-8.5.0-0011-m68k/libgcc/config/m68k/linux-unwind.h
+--- a/libgcc/config/m68k/linux-unwind.h	2021-05-14 08:42:10.000000000 +0000
++++ b/libgcc/config/m68k/linux-unwind.h	2025-11-30 03:23:38.015946236 +0000
 @@ -37,7 +37,7 @@ struct uw_ucontext {
  	stack_t		  uc_stack;
  	mcontext_t	  uc_mcontext;

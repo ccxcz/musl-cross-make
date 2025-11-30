@@ -1,39 +1,7 @@
-From 7d6e280a0f3b9978b0edb20173d067d071531a3d Mon Sep 17 00:00:00 2001
-From: Szabolcs Nagy <szabolcs.nagy@arm.com>
-Date: Wed, 2 Oct 2019 19:46:46 +0100
-Subject: [PATCH] [PR ld/22263][PR ld/25056] arm: Avoid dynamic TLS relocs in
- PIE
-
-Dynamic relocs are only needed in an executable for TLS symbols if
-those are defined in an external module and even then TLS access
-can be relaxed to use IE model instead of GD.
-
-Several bfd_link_pic checks are turned into bfd_link_dll checks
-to fix TLS handling in PIE, for the same fix some other targets
-used !bfd_link_executable checks, but that includes relocatable
-objects so dll seems safer (in most cases either should work, since
-dynamic relocations are not applied in relocatable objects).
-
-On arm* fixes
-FAIL: Build pr22263-1
-
-bfd/
-2019-10-02  Szabolcs Nagy  <szabolcs.nagy@arm.com>
-	PR ld/22263
-	PR ld/25056
-	* elf32-arm.c (elf32_arm_tls_transition): Use bfd_link_dll instead of
-	bfd_link_pic for TLS checks.
-	(elf32_arm_final_link_relocate): Likewise.
-	(allocate_dynrelocs_for_symbol): Likewise.
----
- bfd/elf32-arm.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/bfd/elf32-arm.c b/bfd/elf32-arm.c
-index bb53e039e3..451949d278 100644
---- a/bfd/elf32-arm.c
-+++ b/bfd/elf32-arm.c
-@@ -4914,7 +4914,7 @@ elf32_arm_tls_transition (struct bfd_link_info *info, int r_type,
+diff -ru --no-dereference --show-c-function binutils-2.32-0001-j2/bfd/elf32-arm.c binutils-2.32-0002-arm-pie-tls/bfd/elf32-arm.c
+--- a/bfd/elf32-arm.c	2019-01-28 17:09:04.000000000 +0000
++++ b/bfd/elf32-arm.c	2025-11-30 01:41:30.421758803 +0000
+@@ -4836,7 +4836,7 @@ elf32_arm_tls_transition (struct bfd_lin
  {
    int is_local = (h == NULL);
  
@@ -42,7 +10,7 @@ index bb53e039e3..451949d278 100644
        || (h && h->root.type == bfd_link_hash_undefweak))
      return r_type;
  
-@@ -11700,7 +11700,7 @@ elf32_arm_final_link_relocate (reloc_howto_type *	    howto,
+@@ -11624,7 +11624,7 @@ elf32_arm_final_link_relocate (reloc_how
  	  {
  	    /* If we don't know the module number, create a relocation
  	       for it.  */
@@ -51,7 +19,7 @@ index bb53e039e3..451949d278 100644
  	      {
  		Elf_Internal_Rela outrel;
  
-@@ -11804,7 +11804,7 @@ elf32_arm_final_link_relocate (reloc_howto_type *	    howto,
+@@ -11728,7 +11728,7 @@ elf32_arm_final_link_relocate (reloc_how
  	       now, and emit any relocations.  If both an IE GOT and a
  	       GD GOT are necessary, we emit the GD first.  */
  
@@ -60,7 +28,7 @@ index bb53e039e3..451949d278 100644
  		&& (h == NULL
  		    || (ELF_ST_VISIBILITY (h->other) == STV_DEFAULT
  			&& !resolved_to_zero)
-@@ -11821,7 +11821,7 @@ elf32_arm_final_link_relocate (reloc_howto_type *	    howto,
+@@ -11745,7 +11745,7 @@ elf32_arm_final_link_relocate (reloc_how
  		/* We should have relaxed, unless this is an undefined
  		   weak symbol.  */
  		BFD_ASSERT ((h && (h->root.type == bfd_link_hash_undefweak))
@@ -69,7 +37,7 @@ index bb53e039e3..451949d278 100644
  		BFD_ASSERT (globals->sgotplt_jump_table_size + offplt + 8
  			    <= globals->root.sgotplt->size);
  
-@@ -16494,7 +16494,7 @@ allocate_dynrelocs_for_symbol (struct elf_link_hash_entry *h, void * inf)
+@@ -16232,7 +16232,7 @@ allocate_dynrelocs_for_symbol (struct el
  	    indx = h->dynindx;
  
  	  if (tls_type != GOT_NORMAL
@@ -78,6 +46,3 @@ index bb53e039e3..451949d278 100644
  	      && (ELF_ST_VISIBILITY (h->other) == STV_DEFAULT
  		  || h->root.type != bfd_link_hash_undefweak))
  	    {
--- 
-2.17.1
-

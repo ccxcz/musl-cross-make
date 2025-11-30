@@ -1,7 +1,7 @@
-diff -ur linux-5.8.5.orig/Makefile linux-5.8.5.tmp/Makefile
---- linux-5.8.5.orig/Makefile	2020-08-27 03:31:49.000000000 -0400
-+++ linux-5.8.5/Makefile	2020-08-28 19:00:50.980172582 -0400
-@@ -1253,7 +1253,7 @@
+diff -ru --no-dereference --show-c-function linux-5.8.5/Makefile linux-5.8.5-0101-archscripts/Makefile
+--- a/Makefile	2020-08-27 07:31:49.000000000 +0000
++++ b/Makefile	2025-11-30 03:40:41.956259141 +0000
+@@ -1253,7 +1253,7 @@ PHONY += archheaders archscripts
  hdr-inst := -f $(srctree)/scripts/Makefile.headersinst obj
  
  PHONY += headers
@@ -10,5 +10,3 @@ diff -ur linux-5.8.5.orig/Makefile linux-5.8.5.tmp/Makefile
  	$(if $(wildcard $(srctree)/arch/$(SRCARCH)/include/uapi/asm/Kbuild),, \
  	  $(error Headers not exportable for the $(SRCARCH) architecture))
  	$(Q)$(MAKE) $(hdr-inst)=include/uapi
-Only in linux-5.8.5.tmp/: Makefile.orig
-Only in linux-5.8.5.tmp/: Makefile.rej

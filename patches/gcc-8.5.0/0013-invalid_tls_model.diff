@@ -1,5 +1,6 @@
---- gcc-7.3.0/libgomp/configure.tgt.orig	2018-09-25 13:44:16.654561098 -0400
-+++ gcc-7.3.0/libgomp/configure.tgt	2018-09-25 13:44:50.452688100 -0400
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0012-static-pie/libgomp/configure.tgt gcc-8.5.0-0013-invalid_tls_model/libgomp/configure.tgt
+--- a/libgomp/configure.tgt	2021-05-14 08:42:11.000000000 +0000
++++ b/libgomp/configure.tgt	2025-11-30 03:24:21.741227349 +0000
 @@ -10,23 +10,6 @@
  #  XCFLAGS		Add extra compile flags to use.
  #  XLDFLAGS		Add extra link flags to use.
@@ -24,8 +25,9 @@
  # Since we require POSIX threads, assume a POSIX system by default.
  config_path="posix"
  
---- gcc-7.3.0/libitm/configure.tgt.orig	2018-09-25 13:47:31.019296903 -0400
-+++ gcc-7.3.0/libitm/configure.tgt	2018-09-25 13:47:37.676322335 -0400
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0012-static-pie/libitm/configure.tgt gcc-8.5.0-0013-invalid_tls_model/libitm/configure.tgt
+--- a/libitm/configure.tgt	2021-05-14 08:42:11.000000000 +0000
++++ b/libitm/configure.tgt	2025-11-30 03:24:21.745055979 +0000
 @@ -27,22 +27,6 @@
  #  XCFLAGS		Add extra compile flags to use.
  #  XLDFLAGS		Add extra link flags to use.

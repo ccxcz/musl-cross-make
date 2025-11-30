@@ -1,7 +1,6 @@
-diff --git a/gcc/config/m68k/m68k.md b/gcc/config/m68k/m68k.md
-index 8e35357ea23..65c8b10b3eb 100644
---- a/gcc/config/m68k/m68k.md
-+++ b/gcc/config/m68k/m68k.md
+diff -ru --no-dereference --show-c-function gcc-10.3.0-0005-libstdc-futex-time64/gcc/config/m68k/m68k.md gcc-10.3.0-0006-m68k-sqrt/gcc/config/m68k/m68k.md
+--- a/gcc/config/m68k/m68k.md	2021-04-08 11:56:28.000000000 +0000
++++ b/gcc/config/m68k/m68k.md	2025-11-30 01:46:37.980071093 +0000
 @@ -4174,13 +4174,13 @@
  (define_expand "sqrt<mode>2"
    [(set (match_operand:FP 0 "nonimmediate_operand" "")

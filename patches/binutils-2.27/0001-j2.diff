@@ -1,7 +1,7 @@
-diff -ur binutils-2.27.orig/bfd/archures.c binutils-2.27/bfd/archures.c
---- binutils-2.27.orig/bfd/archures.c	2016-08-03 03:36:50.000000000 -0400
-+++ binutils-2.27/bfd/archures.c	2016-11-06 22:13:54.556453406 -0500
-@@ -310,10 +310,12 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/bfd/archures.c binutils-2.27-0001-j2/bfd/archures.c
+--- a/bfd/archures.c	2016-08-03 07:36:50.000000000 +0000
++++ b/bfd/archures.c	2025-11-30 01:40:24.382121192 +0000
+@@ -310,10 +310,12 @@ DESCRIPTION
  .#define bfd_mach_sh_dsp     0x2d
  .#define bfd_mach_sh2a       0x2a
  .#define bfd_mach_sh2a_nofpu 0x2b
@@ -14,10 +14,10 @@ diff -ur binutils-2.27.orig/bfd/archures.c binutils-2.27/bfd/archures.c
  .#define bfd_mach_sh2e       0x2e
  .#define bfd_mach_sh3        0x30
  .#define bfd_mach_sh3_nommu  0x31
-diff -ur binutils-2.27.orig/bfd/bfd-in2.h binutils-2.27/bfd/bfd-in2.h
---- binutils-2.27.orig/bfd/bfd-in2.h	2016-08-03 03:36:50.000000000 -0400
-+++ binutils-2.27/bfd/bfd-in2.h	2016-11-06 22:13:54.562451813 -0500
-@@ -2121,10 +2121,12 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/bfd/bfd-in2.h binutils-2.27-0001-j2/bfd/bfd-in2.h
+--- a/bfd/bfd-in2.h	2016-08-03 07:36:50.000000000 +0000
++++ b/bfd/bfd-in2.h	2025-11-30 01:40:24.383928824 +0000
+@@ -2121,10 +2121,12 @@ enum bfd_architecture
  #define bfd_mach_sh_dsp     0x2d
  #define bfd_mach_sh2a       0x2a
  #define bfd_mach_sh2a_nofpu 0x2b
@@ -30,9 +30,9 @@ diff -ur binutils-2.27.orig/bfd/bfd-in2.h binutils-2.27/bfd/bfd-in2.h
  #define bfd_mach_sh2e       0x2e
  #define bfd_mach_sh3        0x30
  #define bfd_mach_sh3_nommu  0x31
-diff -ur binutils-2.27.orig/bfd/cpu-sh.c binutils-2.27/bfd/cpu-sh.c
---- binutils-2.27.orig/bfd/cpu-sh.c	2016-08-03 03:36:50.000000000 -0400
-+++ binutils-2.27/bfd/cpu-sh.c	2016-11-06 22:13:54.562451813 -0500
+diff -ru --no-dereference --show-c-function binutils-2.27/bfd/cpu-sh.c binutils-2.27-0001-j2/bfd/cpu-sh.c
+--- a/bfd/cpu-sh.c	2016-08-03 07:36:50.000000000 +0000
++++ b/bfd/cpu-sh.c	2025-11-30 01:40:24.386020710 +0000
 @@ -44,7 +44,9 @@
  #define SH2A_NOFPU_OR_SH3_NOMMU_NEXT       arch_info_struct + 17
  #define SH2A_OR_SH4_NEXT                   arch_info_struct + 18
@@ -44,7 +44,7 @@ diff -ur binutils-2.27.orig/bfd/cpu-sh.c binutils-2.27/bfd/cpu-sh.c
  
  static const bfd_arch_info_type arch_info_struct[] =
  {
-@@ -348,6 +350,36 @@
+@@ -348,6 +350,36 @@ static const bfd_arch_info_type arch_inf
      bfd_arch_default_fill,
      SH64_NEXT
    },
@@ -81,7 +81,7 @@ diff -ur binutils-2.27.orig/bfd/cpu-sh.c binutils-2.27/bfd/cpu-sh.c
  };
  
  const bfd_arch_info_type bfd_sh_arch =
-@@ -398,6 +430,8 @@
+@@ -398,6 +430,8 @@ static struct { unsigned long bfd_mach,
    { bfd_mach_sh4_nofpu,       arch_sh4_nofpu,       arch_sh4_nofpu_up },
    { bfd_mach_sh4_nommu_nofpu, arch_sh4_nommu_nofpu, arch_sh4_nommu_nofpu_up },
    { bfd_mach_sh4a_nofpu,      arch_sh4a_nofpu,      arch_sh4a_nofpu_up },
@@ -90,10 +90,10 @@ diff -ur binutils-2.27.orig/bfd/cpu-sh.c binutils-2.27/bfd/cpu-sh.c
    { 0, 0, 0 }   /* Terminator.  */
  };
  
-diff -ur binutils-2.27.orig/binutils/readelf.c binutils-2.27/binutils/readelf.c
---- binutils-2.27.orig/binutils/readelf.c	2016-08-03 03:36:51.000000000 -0400
-+++ binutils-2.27/binutils/readelf.c	2016-11-06 22:13:54.571449425 -0500
-@@ -3307,6 +3307,8 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/binutils/readelf.c binutils-2.27-0001-j2/binutils/readelf.c
+--- a/binutils/readelf.c	2016-08-03 07:36:51.000000000 +0000
++++ b/binutils/readelf.c	2025-11-30 01:40:24.388787822 +0000
+@@ -3307,6 +3307,8 @@ get_machine_flags (unsigned e_flags, uns
  	    case EF_SH2A_SH3_NOFPU: strcat (buf, ", sh2a-nofpu-or-sh3-nommu"); break;
  	    case EF_SH2A_SH4: strcat (buf, ", sh2a-or-sh4"); break;
  	    case EF_SH2A_SH3E: strcat (buf, ", sh2a-or-sh3e"); break;
@@ -102,10 +102,10 @@ diff -ur binutils-2.27.orig/binutils/readelf.c binutils-2.27/binutils/readelf.c
  	    default: strcat (buf, _(", unknown ISA")); break;
  	    }
  
-diff -ur binutils-2.27.orig/gas/config/tc-sh.c binutils-2.27/gas/config/tc-sh.c
---- binutils-2.27.orig/gas/config/tc-sh.c	2016-08-03 03:36:51.000000000 -0400
-+++ binutils-2.27/gas/config/tc-sh.c	2016-11-06 22:13:54.575448363 -0500
-@@ -1648,6 +1648,8 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/config/tc-sh.c binutils-2.27-0001-j2/gas/config/tc-sh.c
+--- a/gas/config/tc-sh.c	2016-08-03 07:36:51.000000000 +0000
++++ b/gas/config/tc-sh.c	2025-11-30 01:40:24.390201060 +0000
+@@ -1648,6 +1648,8 @@ get_operands (sh_opcode_info *info, char
  		  ptr++;
  		}
  	      get_operand (&ptr, operand + 2);
@@ -114,7 +114,7 @@ diff -ur binutils-2.27.orig/gas/config/tc-sh.c binutils-2.27/gas/config/tc-sh.c
  	    }
  	  else
  	    {
-@@ -2187,7 +2189,10 @@
+@@ -2187,7 +2189,10 @@ get_specific (sh_opcode_info *opcode, sh
  		goto fail;
  	      reg_m = 4;
  	      break;
@@ -126,9 +126,9 @@ diff -ur binutils-2.27.orig/gas/config/tc-sh.c binutils-2.27/gas/config/tc-sh.c
  	    default:
  	      printf (_("unhandled %d\n"), arg);
  	      goto fail;
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s	2016-11-06 22:13:54.576448097 -0500
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s
+--- a/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s	2025-11-30 01:40:24.391479645 +0000
 @@ -12,8 +12,6 @@
  sh2a_nofpu_or_sh3_nommu:
  ! Instructions introduced into sh2a-nofpu-or-sh3-nommu
@@ -138,9 +138,9 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh3-nommu.s 
  
  ! Instructions inherited from ancestors: sh sh2
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s	2016-11-06 22:13:54.576448097 -0500
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s
+--- a/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-nofpu.s	2025-11-30 01:40:24.391924743 +0000
 @@ -12,7 +12,7 @@
  sh2a_nofpu_or_sh4_nommu_nofpu:
  ! Instructions introduced into sh2a-nofpu-or-sh4-nommu-nofpu
@@ -150,7 +150,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-no
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -119,8 +119,8 @@
+@@ -119,8 +119,8 @@ sh2a_nofpu_or_sh4_nommu_nofpu:
  	rte                       ;!/* 0000000000101011 rte                 */{"rte",{0},{HEX_0,HEX_0,HEX_2,HEX_B}, arch_sh_up}
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -161,10 +161,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu-or-sh4-nommu-no
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu.s	2016-11-06 22:13:54.577447832 -0500
-@@ -64,7 +64,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-nofpu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh2a-nofpu.s
+--- a/gas/testsuite/gas/sh/arch/sh2a-nofpu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh2a-nofpu.s	2025-11-30 01:40:24.392346305 +0000
+@@ -64,7 +64,7 @@ sh2a_nofpu:
  	movu.b @(2048,r5),r4      ;!/* 0011nnnnmmmm0001 1000dddddddddddd movu.b @(<DISP12>,<REG_M>),<REG_N> */  {"movu.b",{A_DISP_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_1,HEX_8,DISP0_12}, arch_sh2a_nofpu_up | arch_op32}
  	movu.w @(2048,r5),r4      ;!/* 0011nnnnmmmm0001 1001dddddddddddd movu.w @(<DISP12>,<REG_M>),<REG_N> */  {"movu.w",{A_DISP_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_1,HEX_9,DISP0_12BY2}, arch_sh2a_nofpu_up | arch_op32}
  
@@ -173,7 +173,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu.s binutils-2.27
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -171,8 +171,8 @@
+@@ -171,8 +171,8 @@ sh2a_nofpu:
  	rte                       ;!/* 0000000000101011 rte                 */{"rte",{0},{HEX_0,HEX_0,HEX_2,HEX_B}, arch_sh_up}
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -184,10 +184,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-nofpu.s binutils-2.27
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s	2016-11-06 22:13:54.578447567 -0500
-@@ -13,7 +13,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s
+--- a/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s	2025-11-30 01:40:24.392745937 +0000
+@@ -13,7 +13,7 @@ sh2a_or_sh3e:
  ! Instructions introduced into sh2a-or-sh3e
  	fsqrt fr1                 ;!/* 1111nnnn01101101 fsqrt <F_REG_N>    */{"fsqrt",{F_REG_N},{HEX_F,REG_N,HEX_6,HEX_D}, arch_sh2a_or_sh3e_up}
  
@@ -196,7 +196,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s binutils-2.
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -124,8 +124,8 @@
+@@ -124,8 +124,8 @@ sh2a_or_sh3e:
  	rte                       ;!/* 0000000000101011 rte                 */{"rte",{0},{HEX_0,HEX_0,HEX_2,HEX_B}, arch_sh_up}
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -207,10 +207,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh3e.s binutils-2.
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s	2016-11-06 22:13:54.579447301 -0500
-@@ -39,7 +39,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s
+--- a/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s	2025-11-30 01:40:24.393142426 +0000
+@@ -39,7 +39,7 @@ sh2a_or_sh4:
  	fsub dr4,dr2              ;!/* 1111nnn0mmm00001 fsub <D_REG_M>,<D_REG_N>*/{"fsub",{D_REG_M,D_REG_N},{HEX_F,REG_N,REG_M,HEX_1}, arch_sh2a_or_sh4_up}
  	ftrc dr2,FPUL             ;!/* 1111nnnn00111101 ftrc <D_REG_N>,FPUL*/{"ftrc",{D_REG_N,FPUL_M},{HEX_F,REG_N,HEX_3,HEX_D}, arch_sh2a_or_sh4_up}
  
@@ -219,7 +219,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s binutils-2.2
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -150,8 +150,8 @@
+@@ -150,8 +150,8 @@ sh2a_or_sh4:
  	rte                       ;!/* 0000000000101011 rte                 */{"rte",{0},{HEX_0,HEX_0,HEX_2,HEX_B}, arch_sh_up}
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -230,10 +230,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a-or-sh4.s binutils-2.2
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a.s binutils-2.27/gas/testsuite/gas/sh/arch/sh2a.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh2a.s	2016-11-06 22:13:54.579447301 -0500
-@@ -16,7 +16,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh2a.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh2a.s
+--- a/gas/testsuite/gas/sh/arch/sh2a.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh2a.s	2025-11-30 01:40:24.393537658 +0000
+@@ -16,7 +16,7 @@ sh2a:
  	fmov.s fr2,@(2048,r4)     ;!/* 0011nnnnmmmm0001 0011dddddddddddd fmov.s <F_REG_M>,@(<DISP12>,<REG_N>) */  {"fmov.s",{F_REG_M,A_DISP_REG_N},{HEX_3,REG_N,REG_M,HEX_1,HEX_3,DISP1_12BY4}, arch_sh2a_up | arch_op32}
  	fmov.s @(2048,r5),fr1     ;!/* 0011nnnnmmmm0001 0111dddddddddddd fmov.s @(<DISP12>,<REG_M>),<F_REG_N> */  {"fmov.s",{A_DISP_REG_M,F_REG_N},{HEX_3,REG_N,REG_M,HEX_1,HEX_7,DISP0_12BY4}, arch_sh2a_up | arch_op32}
  
@@ -242,7 +242,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a.s binutils-2.27/gas/t
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -140,8 +140,8 @@
+@@ -140,8 +140,8 @@ sh2a:
  	rte                       ;!/* 0000000000101011 rte                 */{"rte",{0},{HEX_0,HEX_0,HEX_2,HEX_B}, arch_sh_up}
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -253,9 +253,9 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh2a.s binutils-2.27/gas/t
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-dsp.s binutils-2.27/gas/testsuite/gas/sh/arch/sh3-dsp.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-dsp.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh3-dsp.s	2016-11-06 22:13:54.580447036 -0500
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh3-dsp.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh3-dsp.s
+--- a/gas/testsuite/gas/sh/arch/sh3-dsp.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh3-dsp.s	2025-11-30 01:40:24.395406611 +0000
 @@ -12,7 +12,7 @@
  sh3_dsp:
  ! Instructions introduced into sh3-dsp
@@ -265,7 +265,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-dsp.s binutils-2.27/ga
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -152,8 +152,8 @@
+@@ -152,8 +152,8 @@ sh3_dsp:
  	setrc #4                  ;!/* 10000010i8*1.... setrc #<imm>        */{"setrc",{A_IMM},{HEX_8,HEX_2,IMM0_8}, arch_sh_dsp_up}
  	repeat 10 20 r4           ;!/* repeat start end <REG_N>       	*/{"repeat",{A_DISP_PC,A_DISP_PC,A_REG_N},{REPEAT,REG_N,HEX_1,HEX_4}, arch_sh_dsp_up}
  	repeat 10 20 #4           ;!/* repeat start end #<imm>        	*/{"repeat",{A_DISP_PC,A_DISP_PC,A_IMM},{REPEAT,HEX_2,IMM0_8,HEX_8}, arch_sh_dsp_up}
@@ -276,10 +276,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-dsp.s binutils-2.27/ga
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-nommu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh3-nommu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-nommu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh3-nommu.s	2016-11-06 22:13:54.581446771 -0500
-@@ -26,7 +26,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh3-nommu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh3-nommu.s
+--- a/gas/testsuite/gas/sh/arch/sh3-nommu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh3-nommu.s	2025-11-30 01:40:24.395930211 +0000
+@@ -26,7 +26,7 @@ sh3_nommu:
  	stc.l SPC,@-r4            ;!/* 0100nnnn01000011 stc.l SPC,@-<REG_N> */{"stc.l",{A_SPC,A_DEC_N},{HEX_4,REG_N,HEX_4,HEX_3}, arch_sh3_nommu_up}
  	stc.l r1_bank,@-r4        ;!/* 0100nnnn1xxx0011 stc.l Rn_BANK,@-<REG_N> */{"stc.l",{A_REG_B,A_DEC_N},{HEX_4,REG_N,REG_B,HEX_3}, arch_sh3_nommu_up}
  
@@ -288,7 +288,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-nommu.s binutils-2.27/
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -133,8 +133,8 @@
+@@ -133,8 +133,8 @@ sh3_nommu:
  	rte                       ;!/* 0000000000101011 rte                 */{"rte",{0},{HEX_0,HEX_0,HEX_2,HEX_B}, arch_sh_up}
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -299,10 +299,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3-nommu.s binutils-2.27/
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3.s binutils-2.27/gas/testsuite/gas/sh/arch/sh3.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh3.s	2016-11-06 22:13:54.581446771 -0500
-@@ -13,7 +13,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh3.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh3.s
+--- a/gas/testsuite/gas/sh/arch/sh3.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh3.s	2025-11-30 01:40:24.396311404 +0000
+@@ -13,7 +13,7 @@ sh3:
  ! Instructions introduced into sh3
  	ldtlb                     ;!/* 0000000000111000 ldtlb               */{"ldtlb",{0},{HEX_0,HEX_0,HEX_3,HEX_8}, arch_sh3_up}
  
@@ -311,7 +311,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3.s binutils-2.27/gas/te
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -128,8 +128,8 @@
+@@ -128,8 +128,8 @@ sh3:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -322,9 +322,9 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3.s binutils-2.27/gas/te
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3e.s binutils-2.27/gas/testsuite/gas/sh/arch/sh3e.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3e.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh3e.s	2016-11-06 22:13:54.582446505 -0500
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh3e.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh3e.s
+--- a/gas/testsuite/gas/sh/arch/sh3e.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh3e.s	2025-11-30 01:40:24.396733246 +0000
 @@ -12,7 +12,7 @@
  sh3e:
  ! Instructions introduced into sh3e
@@ -334,7 +334,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3e.s binutils-2.27/gas/t
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -132,8 +132,8 @@
+@@ -132,8 +132,8 @@ sh3e:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -345,9 +345,9 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh3e.s binutils-2.27/gas/t
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nofpu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh4-nofpu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nofpu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh4-nofpu.s	2016-11-06 22:13:54.583446240 -0500
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh4-nofpu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh4-nofpu.s
+--- a/gas/testsuite/gas/sh/arch/sh4-nofpu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh4-nofpu.s	2025-11-30 01:40:24.397157392 +0000
 @@ -12,7 +12,7 @@
  sh4_nofpu:
  ! Instructions introduced into sh4-nofpu
@@ -357,7 +357,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nofpu.s binutils-2.27/
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -136,8 +136,8 @@
+@@ -136,8 +136,8 @@ sh4_nofpu:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -368,10 +368,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nofpu.s binutils-2.27/
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s	2016-11-06 22:13:54.583446240 -0500
-@@ -24,7 +24,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s
+--- a/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s	2025-11-30 01:40:24.397590687 +0000
+@@ -24,7 +24,7 @@ sh4_nommu_nofpu:
  	stc.l SGR,@-r4            ;!/* 0100nnnn00110010 stc.l SGR,@-<REG_N> */{"stc.l",{A_SGR,A_DEC_N},{HEX_4,REG_N,HEX_3,HEX_2}, arch_sh4_nommu_nofpu_up}
  	stc.l DBR,@-r4            ;!/* 0100nnnn11110010 stc.l DBR,@-<REG_N> */{"stc.l",{A_DBR,A_DEC_N},{HEX_4,REG_N,HEX_F,HEX_2}, arch_sh4_nommu_nofpu_up}
  
@@ -380,7 +380,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s binutils
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -139,8 +139,8 @@
+@@ -139,8 +139,8 @@ sh4_nommu_nofpu:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -391,10 +391,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4-nommu-nofpu.s binutils
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4.s binutils-2.27/gas/testsuite/gas/sh/arch/sh4.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh4.s	2016-11-06 22:13:54.584445974 -0500
-@@ -17,7 +17,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh4.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh4.s
+--- a/gas/testsuite/gas/sh/arch/sh4.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh4.s	2025-11-30 01:40:24.398017837 +0000
+@@ -17,7 +17,7 @@ sh4:
  	fsrra fr1                 ;!/* 1111nnnn01111101 fsrra <F_REG_N>    */{"fsrra",{F_REG_N},{HEX_F,REG_N,HEX_7,HEX_D}, arch_sh4_up}
  	ftrv xmtrx,fv0            ;!/* 1111nn0111111101 ftrv XMTRX_M4,<V_REG_n>*/{"ftrv",{XMTRX_M4,V_REG_N},{HEX_F,REG_N_B01,HEX_F,HEX_D}, arch_sh4_up}
  
@@ -403,7 +403,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4.s binutils-2.27/gas/te
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -145,8 +145,8 @@
+@@ -145,8 +145,8 @@ sh4:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -414,10 +414,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4.s binutils-2.27/gas/te
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a-nofpu.s binutils-2.27/gas/testsuite/gas/sh/arch/sh4a-nofpu.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a-nofpu.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh4a-nofpu.s	2016-11-06 22:13:54.584445974 -0500
-@@ -19,7 +19,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh4a-nofpu.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh4a-nofpu.s
+--- a/gas/testsuite/gas/sh/arch/sh4a-nofpu.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh4a-nofpu.s	2025-11-30 01:40:24.398497786 +0000
+@@ -19,7 +19,7 @@ sh4a_nofpu:
  	prefi @r4                 ;!/* 0000nnnn11010011 prefi @<REG_N>      */{"prefi",{A_IND_N},{HEX_0,REG_N,HEX_D,HEX_3}, arch_sh4a_nofpu_up}
  	synco                     ;!/* 0000000010101011 synco               */{"synco",{0},{HEX_0,HEX_0,HEX_A,HEX_B}, arch_sh4a_nofpu_up}
  
@@ -426,7 +426,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a-nofpu.s binutils-2.27
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -143,8 +143,8 @@
+@@ -143,8 +143,8 @@ sh4a_nofpu:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -437,10 +437,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a-nofpu.s binutils-2.27
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a.s binutils-2.27/gas/testsuite/gas/sh/arch/sh4a.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh4a.s	2016-11-06 22:13:54.585445709 -0500
-@@ -13,7 +13,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh4a.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh4a.s
+--- a/gas/testsuite/gas/sh/arch/sh4a.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh4a.s	2025-11-30 01:40:24.398950288 +0000
+@@ -13,7 +13,7 @@ sh4a:
  ! Instructions introduced into sh4a
  	fpchg                     ;!/* 1111011111111101 fpchg               */{"fpchg",{0},{HEX_F,HEX_7,HEX_F,HEX_D}, arch_sh4a_up}
  
@@ -449,7 +449,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a.s binutils-2.27/gas/t
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -147,8 +147,8 @@
+@@ -147,8 +147,8 @@ sh4a:
  	rts                       ;!/* 0000000000001011 rts                 */{"rts",{0},{HEX_0,HEX_0,HEX_0,HEX_B}, arch_sh_up}
  	sets                      ;!/* 0000000001011000 sets                */{"sets",{0},{HEX_0,HEX_0,HEX_5,HEX_8}, arch_sh3_nommu_up}
  	sett                      ;!/* 0000000000011000 sett                */{"sett",{0},{HEX_0,HEX_0,HEX_1,HEX_8}, arch_sh_up}
@@ -460,10 +460,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4a.s binutils-2.27/gas/t
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4al-dsp.s binutils-2.27/gas/testsuite/gas/sh/arch/sh4al-dsp.s
---- binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4al-dsp.s	2015-11-13 03:27:41.000000000 -0500
-+++ binutils-2.27/gas/testsuite/gas/sh/arch/sh4al-dsp.s	2016-11-06 22:13:54.586445443 -0500
-@@ -48,7 +48,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/gas/testsuite/gas/sh/arch/sh4al-dsp.s binutils-2.27-0001-j2/gas/testsuite/gas/sh/arch/sh4al-dsp.s
+--- a/gas/testsuite/gas/sh/arch/sh4al-dsp.s	2015-11-13 08:27:41.000000000 +0000
++++ b/gas/testsuite/gas/sh/arch/sh4al-dsp.s	2025-11-30 01:40:24.400063627 +0000
+@@ -48,7 +48,7 @@ sh4al_dsp:
  	dct pswap x1,m0           ;!/* 10011101xx01zzzz pswap <DSP_REG_X>,<DSP_REG_N> */  {"pswap", {DSP_REG_X,DSP_REG_N},{PPI,PPIC,HEX_9,HEX_D,HEX_1}, arch_sh4al_dsp_up}
  	dct pswap y0,m0           ;!/* 1011110101yyzzzz pswap <DSP_REG_Y>,<DSP_REG_N> */  {"pswap", {DSP_REG_Y,DSP_REG_N},{PPI,PPIC,HEX_B,HEX_D,HEX_4}, arch_sh4al_dsp_up}
  
@@ -472,7 +472,7 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4al-dsp.s binutils-2.27/
  	add #4,r4                 ;!/* 0111nnnni8*1.... add #<imm>,<REG_N>  */{"add",{A_IMM,A_REG_N},{HEX_7,REG_N,IMM0_8}, arch_sh_up}
  	add r5,r4                 ;!/* 0011nnnnmmmm1100 add <REG_M>,<REG_N> */{"add",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_C}, arch_sh_up}
  	addc r5,r4                ;!/* 0011nnnnmmmm1110 addc <REG_M>,<REG_N>*/{"addc",{ A_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_E}, arch_sh_up}
-@@ -202,8 +202,8 @@
+@@ -202,8 +202,8 @@ sh4al_dsp:
  	setrc #4                  ;!/* 10000010i8*1.... setrc #<imm>        */{"setrc",{A_IMM},{HEX_8,HEX_2,IMM0_8}, arch_sh_dsp_up}
  	repeat 10 20 r4           ;!/* repeat start end <REG_N>       	*/{"repeat",{A_DISP_PC,A_DISP_PC,A_REG_N},{REPEAT,REG_N,HEX_1,HEX_4}, arch_sh_dsp_up}
  	repeat 10 20 #4           ;!/* repeat start end #<imm>        	*/{"repeat",{A_DISP_PC,A_DISP_PC,A_IMM},{REPEAT,HEX_2,IMM0_8,HEX_8}, arch_sh_dsp_up}
@@ -483,10 +483,10 @@ diff -ur binutils-2.27.orig/gas/testsuite/gas/sh/arch/sh4al-dsp.s binutils-2.27/
  	shal r4                   ;!/* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up}
  	shar r4                   ;!/* 0100nnnn00100001 shar <REG_N>        */{"shar",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_1}, arch_sh_up}
  	shll r4                   ;!/* 0100nnnn00000000 shll <REG_N>        */{"shll",{A_REG_N},{HEX_4,REG_N,HEX_0,HEX_0}, arch_sh_up}
-diff -ur binutils-2.27.orig/include/elf/sh.h binutils-2.27/include/elf/sh.h
---- binutils-2.27.orig/include/elf/sh.h	2016-08-03 03:36:53.000000000 -0400
-+++ binutils-2.27/include/elf/sh.h	2016-11-06 22:13:54.586445443 -0500
-@@ -39,6 +39,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/include/elf/sh.h binutils-2.27-0001-j2/include/elf/sh.h
+--- a/include/elf/sh.h	2016-08-03 07:36:53.000000000 +0000
++++ b/include/elf/sh.h	2025-11-30 01:40:24.400851507 +0000
+@@ -39,6 +39,7 @@ extern "C" {
  #define EF_SH2E            11
  #define EF_SH4A		   12
  #define EF_SH2A            13
@@ -494,7 +494,7 @@ diff -ur binutils-2.27.orig/include/elf/sh.h binutils-2.27/include/elf/sh.h
  
  #define EF_SH4_NOFPU	   16
  #define EF_SH4A_NOFPU	   17
-@@ -50,6 +51,7 @@
+@@ -50,6 +51,7 @@ extern "C" {
  #define EF_SH2A_SH3_NOFPU  22
  #define EF_SH2A_SH4        23
  #define EF_SH2A_SH3E       24
@@ -502,7 +502,7 @@ diff -ur binutils-2.27.orig/include/elf/sh.h binutils-2.27/include/elf/sh.h
  
  /* This one can only mix in objects from other EF_SH5 objects.  */
  #define EF_SH5		  10
-@@ -72,7 +74,8 @@
+@@ -72,7 +74,8 @@ extern "C" {
  /* EF_SH2E		*/ bfd_mach_sh2e	, \
  /* EF_SH4A		*/ bfd_mach_sh4a	, \
  /* EF_SH2A		*/ bfd_mach_sh2a        , \
@@ -512,7 +512,7 @@ diff -ur binutils-2.27.orig/include/elf/sh.h binutils-2.27/include/elf/sh.h
  /* EF_SH4_NOFPU		*/ bfd_mach_sh4_nofpu	, \
  /* EF_SH4A_NOFPU	*/ bfd_mach_sh4a_nofpu	, \
  /* EF_SH4_NOMMU_NOFPU	*/ bfd_mach_sh4_nommu_nofpu, \
-@@ -81,7 +84,8 @@
+@@ -81,7 +84,8 @@ extern "C" {
  /* EF_SH2A_SH4_NOFPU    */ bfd_mach_sh2a_nofpu_or_sh4_nommu_nofpu, \
  /* EF_SH2A_SH3_NOFPU    */ bfd_mach_sh2a_nofpu_or_sh3_nommu, \
  /* EF_SH2A_SH4          */ bfd_mach_sh2a_or_sh4 , \
@@ -522,10 +522,10 @@ diff -ur binutils-2.27.orig/include/elf/sh.h binutils-2.27/include/elf/sh.h
  
  /* Convert arch_sh* into EF_SH*.  */
  int sh_find_elf_flags (unsigned int arch_set);
-diff -ur binutils-2.27.orig/opcodes/sh-dis.c binutils-2.27/opcodes/sh-dis.c
---- binutils-2.27.orig/opcodes/sh-dis.c	2016-08-03 03:36:55.000000000 -0400
-+++ binutils-2.27/opcodes/sh-dis.c	2016-11-06 22:13:54.587445178 -0500
-@@ -868,6 +868,9 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/opcodes/sh-dis.c binutils-2.27-0001-j2/opcodes/sh-dis.c
+--- a/opcodes/sh-dis.c	2016-08-03 07:36:55.000000000 +0000
++++ b/opcodes/sh-dis.c	2025-11-30 01:40:24.401294371 +0000
+@@ -868,6 +868,9 @@ print_insn_sh (bfd_vma memaddr, struct d
  	    case XMTRX_M4:
  	      fprintf_fn (stream, "xmtrx");
  	      break;
@@ -535,10 +535,10 @@ diff -ur binutils-2.27.orig/opcodes/sh-dis.c binutils-2.27/opcodes/sh-dis.c
  	    default:
  	      abort ();
  	    }
-diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
---- binutils-2.27.orig/opcodes/sh-opc.h	2016-08-03 03:36:55.000000000 -0400
-+++ binutils-2.27/opcodes/sh-opc.h	2016-11-06 22:13:54.588444913 -0500
-@@ -191,7 +191,8 @@
+diff -ru --no-dereference --show-c-function binutils-2.27/opcodes/sh-opc.h binutils-2.27-0001-j2/opcodes/sh-opc.h
+--- a/opcodes/sh-opc.h	2016-08-03 07:36:55.000000000 +0000
++++ b/opcodes/sh-opc.h	2025-11-30 01:40:24.401891723 +0000
+@@ -191,7 +191,8 @@ typedef enum
      FPUL_N,
      FPUL_M,
      FPSCR_N,
@@ -548,7 +548,7 @@ diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
    }
  sh_arg_type;
  
-@@ -218,9 +219,11 @@
+@@ -218,9 +219,11 @@ sh_dsp_reg_nums;
  #define arch_sh4_base	    (1 << 5)
  #define arch_sh4a_base	    (1 << 6)
  #define arch_sh2a_base      (1 << 7)
@@ -562,7 +562,7 @@ diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
  
  /* This is an annotation on instruction types, but we
     abuse the arch field in instructions to denote it.  */
-@@ -258,6 +261,8 @@
+@@ -258,6 +261,8 @@ sh_dsp_reg_nums;
  #define arch_sh2a_nofpu_or_sh3_nommu       (arch_sh2a_sh3_base|arch_sh_no_mmu |arch_sh_no_co)
  #define arch_sh2a_or_sh3e                  (arch_sh2a_sh4_base|arch_sh_no_mmu |arch_sh_sp_fpu)
  #define arch_sh2a_or_sh4                   (arch_sh2a_sh4_base|arch_sh_no_mmu |arch_sh_dp_fpu)
@@ -571,7 +571,7 @@ diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
  
  #define SH_MERGE_ARCH_SET(SET1, SET2) ((SET1) & (SET2))
  #define SH_VALID_BASE_ARCH_SET(SET) (((SET) & arch_sh_base_mask) != 0)
-@@ -323,7 +328,8 @@
+@@ -323,7 +328,8 @@ SH4AL-dsp
  #define arch_sh2_up                            (arch_sh2 \
  		| arch_sh2e_up \
  		| arch_sh2a_nofpu_or_sh3_nommu_up \
@@ -581,7 +581,7 @@ diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
  #define arch_sh2a_nofpu_or_sh3_nommu_up        (arch_sh2a_nofpu_or_sh3_nommu \
  		| arch_sh2a_nofpu_or_sh4_nommu_nofpu_up \
  		| arch_sh2a_or_sh3e_up \
-@@ -349,6 +355,12 @@
+@@ -349,6 +355,12 @@ SH4AL-dsp
  #define arch_sh4a_nofpu_up                     (arch_sh4a_nofpu \
  		| arch_sh4a_up \
  		| arch_sh4al_dsp_up)
@@ -594,7 +594,7 @@ diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
  
  /* Right branches.  */
  #define arch_sh2e_up                           (arch_sh2e \
-@@ -717,9 +729,9 @@
+@@ -717,9 +729,9 @@ const sh_opcode_info sh_table[] =
  
  /* repeat start end #<imm>        	*/{"repeat",{A_DISP_PC,A_DISP_PC,A_IMM},{REPEAT,HEX_2,IMM0_8,HEX_8}, arch_sh_dsp_up},
  
@@ -606,7 +606,7 @@ diff -ur binutils-2.27.orig/opcodes/sh-opc.h binutils-2.27/opcodes/sh-opc.h
  
  /* 0100nnnn00100000 shal <REG_N>        */{"shal",{A_REG_N},{HEX_4,REG_N,HEX_2,HEX_0}, arch_sh_up},
  
-@@ -1197,7 +1209,7 @@
+@@ -1197,7 +1209,7 @@ const sh_opcode_info sh_table[] =
  {"movu.b",{A_DISP_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_1,HEX_8,DISP0_12}, arch_sh2a_nofpu_up | arch_op32},
  /* 0011nnnnmmmm0001 1001dddddddddddd movu.w @(<DISP12>,<REG_M>),<REG_N> */
  {"movu.w",{A_DISP_REG_M,A_REG_N},{HEX_3,REG_N,REG_M,HEX_1,HEX_9,DISP0_12BY2}, arch_sh2a_nofpu_up | arch_op32},

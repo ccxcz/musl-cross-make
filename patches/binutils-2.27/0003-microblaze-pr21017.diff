@@ -1,6 +1,7 @@
---- binutils-2.27/bfd/elf32-microblaze.c.orig	2017-01-02 15:44:42.110115295 -0500
-+++ binutils-2.27/bfd/elf32-microblaze.c	2017-01-02 15:43:22.768999626 -0500
-@@ -2399,6 +2399,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.27-0002-pr17739-sh-gc-sections-bug/bfd/elf32-microblaze.c binutils-2.27-0003-microblaze-pr21017/bfd/elf32-microblaze.c
+--- a/bfd/elf32-microblaze.c	2016-08-03 07:36:50.000000000 +0000
++++ b/bfd/elf32-microblaze.c	2025-11-30 01:40:35.082062476 +0000
+@@ -2399,6 +2399,7 @@ microblaze_elf_check_relocs (bfd * abfd,
            tls_type |= (TLS_TLS | TLS_LD);
          dogottls:
            sec->has_tls_reloc = 1;

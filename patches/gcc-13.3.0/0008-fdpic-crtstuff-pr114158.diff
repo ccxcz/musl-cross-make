@@ -1,6 +1,7 @@
---- a/libgcc/crtstuff.c	2023-05-29 17:46:32.000000000 +0900
-+++ b/libgcc/crtstuff.c	2024-03-14 06:03:42.398079615 +0900
-@@ -441,17 +441,9 @@
+diff -ru --no-dereference --show-c-function gcc-13.3.0-0007-fdpic-unwind/libgcc/crtstuff.c gcc-13.3.0-0008-fdpic-crtstuff-pr114158/libgcc/crtstuff.c
+--- a/libgcc/crtstuff.c	2024-05-21 07:47:41.000000000 +0000
++++ b/libgcc/crtstuff.c	2025-11-30 02:14:43.704154105 +0000
+@@ -442,17 +442,9 @@ __do_global_dtors_aux (void)
  #ifdef FINI_SECTION_ASM_OP
  CRT_CALL_STATIC_FUNCTION (FINI_SECTION_ASM_OP, __do_global_dtors_aux)
  #elif defined (FINI_ARRAY_SECTION_ASM_OP)
@@ -18,7 +19,7 @@
  #else /* !FINI_SECTION_ASM_OP && !FINI_ARRAY_SECTION_ASM_OP */
  static void __attribute__((used))
  __do_global_dtors_aux_1 (void)
-@@ -494,17 +486,9 @@
+@@ -495,17 +487,9 @@ frame_dummy (void)
  #ifdef __LIBGCC_INIT_SECTION_ASM_OP__
  CRT_CALL_STATIC_FUNCTION (__LIBGCC_INIT_SECTION_ASM_OP__, frame_dummy)
  #else /* defined(__LIBGCC_INIT_SECTION_ASM_OP__) */

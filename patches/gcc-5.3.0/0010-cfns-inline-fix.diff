@@ -1,8 +1,7 @@
-diff --git a/gcc/cp/cfns.h b/gcc/cp/cfns.h
-index 1c6665d..69699c4 100644
---- a/gcc/cp/cfns.h
-+++ b/gcc/cp/cfns.h
-@@ -54,6 +54,7 @@ static unsigned int hash (const char *, unsigned int);
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0009-mipsdw/gcc/cp/cfns.h gcc-5.3.0-0010-cfns-inline-fix/gcc/cp/cfns.h
+--- a/gcc/cp/cfns.h	2015-01-05 12:33:28.000000000 +0000
++++ b/gcc/cp/cfns.h	2025-11-30 02:48:03.833178504 +0000
+@@ -54,6 +54,7 @@ static unsigned int hash (const char *,
  #ifdef __GNUC__
  __inline
  #endif
@@ -10,7 +9,7 @@ index 1c6665d..69699c4 100644
  const char * libc_name_p (const char *, unsigned int);
  /* maximum key range = 391, duplicates = 0 */
  
-@@ -124,10 +125,8 @@ hash (register const char *str, register unsigned int len)
+@@ -124,10 +125,8 @@ hash (register const char *str, register
  
  #ifdef __GNUC__
  __inline

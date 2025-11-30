@@ -1,6 +1,7 @@
---- gcc-9.2.0/libstdc++-v3/src/c++11/futex.cc.orig	2020-01-20 14:55:05.507548334 -0500
-+++ gcc-9.2.0/libstdc++-v3/src/c++11/futex.cc	2020-01-20 14:56:52.458268068 -0500
-@@ -61,7 +61,15 @@
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0015-riscv-tls-copy-relocs/libstdc++-v3/src/c++11/futex.cc gcc-9.4.0-0016-libstdc++-futex-time64/libstdc++-v3/src/c++11/futex.cc
+--- a/libstdc++-v3/src/c++11/futex.cc	2021-06-01 07:53:06.000000000 +0000
++++ b/libstdc++-v3/src/c++11/futex.cc	2025-11-30 03:35:31.494218782 +0000
+@@ -61,7 +61,15 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
  	struct timeval tv;
  	gettimeofday (&tv, NULL);
  	// Convert the absolute timeout value to a relative timeout

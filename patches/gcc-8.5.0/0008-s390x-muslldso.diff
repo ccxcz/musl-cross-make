@@ -1,8 +1,7 @@
-diff --git a/gcc/config/s390/linux.h b/gcc/config/s390/linux.h
-index 525c17c2c9f..2d4f4a0654e 100644
---- a/gcc/config/s390/linux.h
-+++ b/gcc/config/s390/linux.h
-@@ -76,6 +76,9 @@ along with GCC; see the file COPYING3.  If not see
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0007-j2/gcc/config/s390/linux.h gcc-8.5.0-0008-s390x-muslldso/gcc/config/s390/linux.h
+--- a/gcc/config/s390/linux.h	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/config/s390/linux.h	2025-11-30 03:22:33.971818728 +0000
+@@ -76,6 +76,9 @@ along with GCC; see the file COPYING3.
  #define GLIBC_DYNAMIC_LINKER32 "/lib/ld.so.1"
  #define GLIBC_DYNAMIC_LINKER64 "/lib/ld64.so.1"
  

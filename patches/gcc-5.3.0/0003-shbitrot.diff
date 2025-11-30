@@ -1,6 +1,7 @@
---- gcc-5.2.0.orig/gcc/config.gcc
-+++ gcc-5.2.0/gcc/config.gcc
-@@ -4096,7 +4099,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0002-pr66609/gcc/config.gcc gcc-5.3.0-0003-shbitrot/gcc/config.gcc
+--- a/gcc/config.gcc	2025-11-30 02:44:32.000000000 +0000
++++ b/gcc/config.gcc	2025-11-30 02:45:18.827417297 +0000
+@@ -4105,7 +4105,7 @@ case "${target}" in
  		esac
  		;;
  
@@ -9,9 +10,10 @@
  		supported_defaults="cpu"
  		case "`echo $with_cpu | tr ABCDEFGHIJKLMNOPQRSTUVWXYZ_ abcdefghijklmnopqrstuvwxyz- | sed s/sh/m/`" in
  		"" | m1 | m2 | m2e | m3 | m3e | m4 | m4-single | m4-single-only | m4-nofpu )
---- gcc-5.2.0.base/gcc/configure.ac	2015-08-11 16:23:36.000000000 +0000
-+++ gcc-5.2.0/gcc/configure.ac	2015-09-13 08:17:31.714972082 +0000
-@@ -3300,7 +3300,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0002-pr66609/gcc/configure gcc-5.3.0-0003-shbitrot/gcc/configure
+--- a/gcc/configure	2025-11-30 02:44:32.000000000 +0000
++++ b/gcc/configure	2025-11-30 02:45:18.837417242 +0000
+@@ -23754,7 +23754,7 @@ foo:	.long	25
  	tls_first_minor=14
  	tls_as_opt="-m64 -Aesame --fatal-warnings"
  	;;
@@ -20,9 +22,10 @@
      conftest_s='
  	.section ".tdata","awT",@progbits
  foo:	.long	25
---- gcc-5.2.0.base/gcc/configure	2015-08-11 16:23:35.000000000 +0000
-+++ gcc-5.2.0/gcc/configure	2015-09-13 08:17:42.608304751 +0000
-@@ -23754,7 +23754,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0002-pr66609/gcc/configure.ac gcc-5.3.0-0003-shbitrot/gcc/configure.ac
+--- a/gcc/configure.ac	2025-11-30 02:44:32.000000000 +0000
++++ b/gcc/configure.ac	2025-11-30 02:45:18.830750612 +0000
+@@ -3300,7 +3300,7 @@ foo:	.long	25
  	tls_first_minor=14
  	tls_as_opt="-m64 -Aesame --fatal-warnings"
  	;;

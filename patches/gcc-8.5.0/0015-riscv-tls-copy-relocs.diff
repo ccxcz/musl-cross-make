@@ -1,8 +1,7 @@
-diff --git a/gcc/config/riscv/riscv.c b/gcc/config/riscv/riscv.c
-index 677728e77ed..444d01e87ec 100644
---- a/gcc/config/riscv/riscv.c
-+++ b/gcc/config/riscv/riscv.c
-@@ -1209,9 +1209,11 @@ riscv_legitimize_tls_address (rtx loc)
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0014-fix-gthr-weak-refs-for-libgcc.patch/gcc/config/riscv/riscv.c gcc-8.5.0-0015-riscv-tls-copy-relocs/gcc/config/riscv/riscv.c
+--- a/gcc/config/riscv/riscv.c	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/config/riscv/riscv.c	2025-11-30 03:25:06.464315267 +0000
+@@ -1166,9 +1166,11 @@ riscv_legitimize_tls_address (rtx loc)
    rtx dest, tp, tmp;
    enum tls_model model = SYMBOL_REF_TLS_MODEL (loc);
  

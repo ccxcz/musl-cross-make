@@ -1,6 +1,7 @@
---- binutils-2.25.1/bfd/elf32-arm.c.orig	2019-10-06 20:40:39.213623570 -0400
-+++ binutils-2.25.1/bfd/elf32-arm.c	2019-10-06 20:45:09.688207243 -0400
-@@ -4097,7 +4097,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0008-mips-pie-tls/bfd/elf32-arm.c binutils-2.25.1-0009-arm-pie-tls/bfd/elf32-arm.c
+--- a/bfd/elf32-arm.c	2025-11-30 01:39:11.000000000 +0000
++++ b/bfd/elf32-arm.c	2025-11-30 01:39:46.872327025 +0000
+@@ -4097,7 +4097,7 @@ elf32_arm_tls_transition (struct bfd_lin
  {
    int is_local = (h == NULL);
  
@@ -9,7 +10,7 @@
      return r_type;
  
    /* We do not support relaxations for Old TLS models.  */
-@@ -9493,7 +9493,7 @@
+@@ -9493,7 +9493,7 @@ elf32_arm_final_link_relocate (reloc_how
  	  {
  	    /* If we don't know the module number, create a relocation
  	       for it.  */
@@ -18,7 +19,7 @@
  	      {
  		Elf_Internal_Rela outrel;
  
-@@ -9581,7 +9581,7 @@
+@@ -9581,7 +9581,7 @@ elf32_arm_final_link_relocate (reloc_how
  	       now, and emit any relocations.  If both an IE GOT and a
  	       GD GOT are necessary, we emit the GD first.  */
  
@@ -27,7 +28,7 @@
  		&& (h == NULL
  		    || ELF_ST_VISIBILITY (h->other) == STV_DEFAULT
  		    || h->root.type != bfd_link_hash_undefweak))
-@@ -9597,7 +9597,7 @@
+@@ -9597,7 +9597,7 @@ elf32_arm_final_link_relocate (reloc_how
  		/* We should have relaxed, unless this is an undefined
  		   weak symbol.  */
  		BFD_ASSERT ((h && (h->root.type == bfd_link_hash_undefweak))
@@ -36,7 +37,7 @@
  		BFD_ASSERT (globals->sgotplt_jump_table_size + offplt + 8
  			    <= globals->root.sgotplt->size);
  
-@@ -13504,7 +13504,7 @@
+@@ -13504,7 +13504,7 @@ allocate_dynrelocs_for_symbol (struct el
  	    indx = h->dynindx;
  
  	  if (tls_type != GOT_NORMAL

@@ -1,5 +1,6 @@
---- gcc-5.3.0.orig/config.sub
-+++ gcc-5.3.0/config.sub
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0024-gcc-reload-spill-bool/config.sub gcc-5.3.0-0025-configsub-sheb/config.sub
+--- a/config.sub	2015-01-02 09:30:21.000000000 +0000
++++ b/config.sub	2025-11-30 02:52:39.058334887 +0000
 @@ -1,8 +1,8 @@
  #! /bin/sh
  # Configuration validation subroutine script.
@@ -11,7 +12,7 @@
  
  # This file is free software; you can redistribute it and/or modify it
  # under the terms of the GNU General Public License as published by
-@@ -33,7 +33,7 @@
+@@ -33,7 +33,7 @@ timestamp='2015-01-01'
  # Otherwise, we print the canonical config type on stdout and succeed.
  
  # You can get the latest version of this script from:
@@ -20,7 +21,7 @@
  
  # This file is supposed to be the same for all GNU packages
  # and recognize all the CPU types, system types and aliases
-@@ -53,8 +53,7 @@
+@@ -53,8 +53,7 @@ timestamp='2015-01-01'
  me=`echo "$0" | sed -e 's,.*/,,'`
  
  usage="\
@@ -30,7 +31,7 @@
  
  Canonicalize a configuration name.
  
-@@ -68,7 +67,7 @@
+@@ -68,7 +67,7 @@ Report bugs and patches to <config-patch
  version="\
  GNU config.sub ($timestamp)
  
@@ -39,7 +40,7 @@
  
  This is free software; see the source for copying conditions.  There is NO
  warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
-@@ -117,7 +116,7 @@
+@@ -117,7 +116,7 @@ maybe_os=`echo $1 | sed 's/^\(.*\)-\([^-
  case $maybe_os in
    nto-qnx* | linux-gnu* | linux-android* | linux-dietlibc | linux-newlib* | \
    linux-musl* | linux-uclibc* | uclinux-uclibc* | uclinux-gnu* | kfreebsd*-gnu* | \
@@ -48,7 +49,7 @@
    kopensolaris*-gnu* | \
    storm-chaos* | os2-emx* | rtmk-nova*)
      os=-$maybe_os
-@@ -255,11 +254,12 @@
+@@ -255,11 +254,12 @@ case $basic_machine in
  	| arc | arceb \
  	| arm | arm[bl]e | arme[lb] | armv[2-8] | armv[3-8][lb] | armv7[arm] \
  	| avr | avr32 \
@@ -62,7 +63,7 @@
  	| fido | fr30 | frv | ft32 \
  	| h8300 | h8500 | hppa | hppa1.[01] | hppa2.0 | hppa2.0[nw] | hppa64 \
  	| hexagon \
-@@ -305,7 +305,7 @@
+@@ -305,7 +305,7 @@ case $basic_machine in
  	| riscv32 | riscv64 \
  	| rl78 | rx \
  	| score \
@@ -71,7 +72,7 @@
  	| sh64 | sh64le \
  	| sparc | sparc64 | sparc64b | sparc64v | sparc86x | sparclet | sparclite \
  	| sparcv8 | sparcv9 | sparcv9b | sparcv9v \
-@@ -376,12 +376,13 @@
+@@ -376,12 +376,13 @@ case $basic_machine in
  	| alphapca5[67]-* | alpha64pca5[67]-* | arc-* | arceb-* \
  	| arm-*  | armbe-* | armle-* | armeb-* | armv*-* \
  	| avr-* | avr32-* \
@@ -86,7 +87,7 @@
  	| f30[01]-* | f700-* | fido-* | fr30-* | frv-* | fx80-* \
  	| h8300-* | h8500-* \
  	| hppa-* | hppa1.[01]-* | hppa2.0-* | hppa2.0[nw]-* | hppa64-* \
-@@ -428,12 +429,13 @@
+@@ -428,12 +429,13 @@ case $basic_machine in
  	| pdp10-* | pdp11-* | pj-* | pjl-* | pn-* | power-* \
  	| powerpc-* | powerpc64-* | powerpc64le-* | powerpcle-* \
  	| pyramid-* \
@@ -101,7 +102,7 @@
  	| tahoe-* \
  	| tic30-* | tic4x-* | tic54x-* | tic55x-* | tic6x-* | tic80-* \
  	| tile*-* \
-@@ -518,6 +520,9 @@
+@@ -518,6 +520,9 @@ case $basic_machine in
  		basic_machine=i386-pc
  		os=-aros
  		;;
@@ -111,7 +112,7 @@
  	aux)
  		basic_machine=m68k-apple
  		os=-aux
-@@ -1373,11 +1378,11 @@
+@@ -1373,11 +1378,11 @@ case $os in
  	      | -hpux* | -unos* | -osf* | -luna* | -dgux* | -auroraux* | -solaris* \
  	      | -sym* | -kopensolaris* | -plan9* \
  	      | -amigaos* | -amigados* | -msdos* | -newsos* | -unicos* | -aof* \
@@ -125,7 +126,7 @@
  	      | -ekkobsd* | -kfreebsd* | -freebsd* | -riscix* | -lynxos* \
  	      | -bosx* | -nextstep* | -cxux* | -aout* | -elf* | -oabi* \
  	      | -ptx* | -coff* | -ecoff* | -winnt* | -domain* | -vsta* \
-@@ -1393,7 +1398,8 @@
+@@ -1393,7 +1398,8 @@ case $os in
  	      | -os2* | -vos* | -palmos* | -uclinux* | -nucleus* \
  	      | -morphos* | -superux* | -rtmk* | -rtmk-nova* | -windiss* \
  	      | -powermax* | -dnix* | -nx6 | -nx7 | -sei* | -dragonfly* \
@@ -135,12 +136,12 @@
  	# Remember, each alternative MUST END IN *, to match a version number.
  		;;
  	-qnx*)
-@@ -1524,6 +1530,8 @@
- 		os=-dicos
+@@ -1525,6 +1531,8 @@ case $os in
  		;;
  	-nacl*)
-+		;;
-+	-ios)
  		;;
++	-ios)
++		;;
  	-none)
  		;;
+ 	*)

@@ -1,7 +1,6 @@
-diff --git a/libgomp/configure.tgt b/libgomp/configure.tgt
-index b88bf72fe3d..747d0485bf8 100644
---- a/libgomp/configure.tgt
-+++ b/libgomp/configure.tgt
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0012-static-pie/libgomp/configure.tgt gcc-9.4.0-0013-invalid-tls-model/libgomp/configure.tgt
+--- a/libgomp/configure.tgt	2021-06-01 07:53:06.000000000 +0000
++++ b/libgomp/configure.tgt	2025-11-30 03:34:17.604624247 +0000
 @@ -17,6 +17,9 @@ if test $gcc_cv_have_tls = yes ; then
      *-*-k*bsd*-gnu*)
  	;;
@@ -12,10 +11,9 @@ index b88bf72fe3d..747d0485bf8 100644
      *-*-linux* | *-*-gnu*)
  	XCFLAGS="${XCFLAGS} -ftls-model=initial-exec -DUSING_INITIAL_EXEC_TLS"
  	;;
-diff --git a/libitm/configure.tgt b/libitm/configure.tgt
-index 4c0b602034b..65e1c83550a 100644
---- a/libitm/configure.tgt
-+++ b/libitm/configure.tgt
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0012-static-pie/libitm/configure.tgt gcc-9.4.0-0013-invalid-tls-model/libitm/configure.tgt
+--- a/libitm/configure.tgt	2021-06-01 07:53:06.000000000 +0000
++++ b/libitm/configure.tgt	2025-11-30 03:34:17.605937124 +0000
 @@ -31,6 +31,9 @@
  if test "$gcc_cv_have_tls" = yes ; then
    case "${target}" in

@@ -1,5 +1,6 @@
---- gcc-5.3.0.orig/libcc1/ChangeLog
-+++ gcc-5.3.0/libcc1/ChangeLog
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0022-i386-bool-null/libcc1/ChangeLog gcc-5.3.0-0023-cow-libcc1/libcc1/ChangeLog
+--- a/libcc1/ChangeLog	2015-12-04 10:45:05.000000000 +0000
++++ b/libcc1/ChangeLog	2025-11-30 02:51:48.918610026 +0000
 @@ -98,3 +98,4 @@
  	* plugin.cc: New file.
  	* rpc.hh: New file.

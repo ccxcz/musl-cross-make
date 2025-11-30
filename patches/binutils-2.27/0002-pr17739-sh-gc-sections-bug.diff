@@ -1,41 +1,6 @@
-From a94d834c9d0108f0bb50ddc311554d1bed320f54 Mon Sep 17 00:00:00 2001
-From: Nick Clifton <nickc@redhat.com>
-Date: Tue, 2 Aug 2016 11:56:55 +0100
-Subject: [PATCH] Fix SH GOT allocation in the presence of linker garbage collection.
-
-	PR ld/17739
-ld	* emulparams/shelf.sh (CHECK_RELOCS_AFTER_OPEN_INPUT): Define with
-	valye 'yes'.
-	* emulparams/shelf32.sh: Likewise.
-	* emulparams/shelf32.sh: Likewise.
-	* emulparams/shelf_nto.sh: Likewise.
-	* emulparams/shelf_nto.sh: Likewise.
-	* emulparams/shelf_vxworks.sh: Likewise.
-	* emulparams/shelf_vxworks.sh: Likewise.
-	* emulparams/shlelf32_linux.sh: Likewise.
-	* emulparams/shlelf32_linux.sh: Likewise.
-	* emulparams/shlelf_linux.sh: Likewise.
-	* emulparams/shlelf_linux.sh: Likewise.
-	* emulparams/shlelf_nto.sh: Likewise.
-	* emulparams/shlelf_nto.sh: Likewise.
-
-bfd	* elf32-sh.c (sh_elf_gc_sweep_hook): Delete.
-	(elf_backend_sweep_hook): Delete.
----
- bfd/elf32-sh.c                  |  215 ---------------------------------------
- ld/emulparams/shelf.sh          |    3 +
- ld/emulparams/shelf32.sh        |    3 +
- ld/emulparams/shelf_nto.sh      |    3 +
- ld/emulparams/shelf_vxworks.sh  |    4 +
- ld/emulparams/shlelf32_linux.sh |    4 +-
- ld/emulparams/shlelf_linux.sh   |    3 +
- ld/emulparams/shlelf_nto.sh     |    3 +
- 10 files changed, 46 insertions(+), 216 deletions(-)
-
-diff --git a/bfd/elf32-sh.c b/bfd/elf32-sh.c
-index 52a5fd1..84c5b1e 100644
---- a/bfd/elf32-sh.c
-+++ b/bfd/elf32-sh.c
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/bfd/elf32-sh.c binutils-2.27-0002-pr17739-sh-gc-sections-bug/bfd/elf32-sh.c
+--- a/bfd/elf32-sh.c	2016-08-03 07:36:51.000000000 +0000
++++ b/bfd/elf32-sh.c	2025-11-30 01:40:29.765424984 +0000
 @@ -5682,220 +5682,6 @@ sh_elf_gc_mark_hook (asection *sec,
    return _bfd_elf_gc_mark_hook (sec, info, rel, h, sym);
  }
@@ -265,10 +230,9 @@ index 52a5fd1..84c5b1e 100644
  #define elf_backend_check_relocs	sh_elf_check_relocs
  #define elf_backend_copy_indirect_symbol \
  					sh_elf_copy_indirect_symbol
-diff --git a/ld/emulparams/shelf.sh b/ld/emulparams/shelf.sh
-index 83680a6..d3f4752 100644
---- a/ld/emulparams/shelf.sh
-+++ b/ld/emulparams/shelf.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shelf.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shelf.sh
+--- a/ld/emulparams/shelf.sh	2016-08-03 07:36:54.000000000 +0000
++++ b/ld/emulparams/shelf.sh	2025-11-30 01:40:29.766176058 +0000
 @@ -11,6 +11,9 @@ MACHINE=
  TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
@@ -279,10 +243,9 @@ index 83680a6..d3f4752 100644
  
  # These are for compatibility with the COFF toolchain.
  ENTRY=start
-diff --git a/ld/emulparams/shelf32.sh b/ld/emulparams/shelf32.sh
-index 966bd30..bf362c5 100644
---- a/ld/emulparams/shelf32.sh
-+++ b/ld/emulparams/shelf32.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shelf32.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shelf32.sh
+--- a/ld/emulparams/shelf32.sh	2013-11-04 15:33:39.000000000 +0000
++++ b/ld/emulparams/shelf32.sh	2025-11-30 01:40:29.766509759 +0000
 @@ -11,6 +11,9 @@ ALIGNMENT=8
  TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
@@ -293,10 +256,9 @@ index 966bd30..bf362c5 100644
  
  DATA_START_SYMBOLS='PROVIDE (___data = .);'
  
-diff --git a/ld/emulparams/shelf_nto.sh b/ld/emulparams/shelf_nto.sh
-index c4d71aa..46efd87 100644
---- a/ld/emulparams/shelf_nto.sh
-+++ b/ld/emulparams/shelf_nto.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shelf_nto.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shelf_nto.sh
+--- a/ld/emulparams/shelf_nto.sh	2013-11-04 15:33:39.000000000 +0000
++++ b/ld/emulparams/shelf_nto.sh	2025-11-30 01:40:29.766801835 +0000
 @@ -9,3 +9,6 @@ TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
  TEXT_START_SYMBOLS='_btext = .;'
@@ -304,10 +266,9 @@ index c4d71aa..46efd87 100644
 +# PR 17739.  Delay checking relocs until after all files have
 +# been opened and linker garbage collection has taken place.
 +CHECK_RELOCS_AFTER_OPEN_INPUT=yes
-diff --git a/ld/emulparams/shelf_vxworks.sh b/ld/emulparams/shelf_vxworks.sh
-index 77619cb..759ffac 100644
---- a/ld/emulparams/shelf_vxworks.sh
-+++ b/ld/emulparams/shelf_vxworks.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shelf_vxworks.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shelf_vxworks.sh
+--- a/ld/emulparams/shelf_vxworks.sh	2013-11-04 15:33:39.000000000 +0000
++++ b/ld/emulparams/shelf_vxworks.sh	2025-11-30 01:40:29.767058991 +0000
 @@ -14,6 +14,10 @@ TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
  ENTRY=__start
@@ -319,10 +280,9 @@ index 77619cb..759ffac 100644
  GOT=".got          ${RELOCATING-0} : {
    PROVIDE(__GLOBAL_OFFSET_TABLE_ = .);
    *(.got.plt) *(.got) }"
-diff --git a/ld/emulparams/shlelf32_linux.sh b/ld/emulparams/shlelf32_linux.sh
-index 81aea39..0327e57 100644
---- a/ld/emulparams/shlelf32_linux.sh
-+++ b/ld/emulparams/shlelf32_linux.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shlelf32_linux.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shlelf32_linux.sh
+--- a/ld/emulparams/shlelf32_linux.sh	2013-11-04 15:33:39.000000000 +0000
++++ b/ld/emulparams/shlelf32_linux.sh	2025-11-30 01:40:29.767295474 +0000
 @@ -13,7 +13,9 @@ ALIGNMENT=8
  TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
@@ -334,10 +294,9 @@ index 81aea39..0327e57 100644
  
  DATA_START_SYMBOLS='PROVIDE (___data = .);'
  
-diff --git a/ld/emulparams/shlelf_linux.sh b/ld/emulparams/shlelf_linux.sh
-index c14aae2..4e2a581 100644
---- a/ld/emulparams/shlelf_linux.sh
-+++ b/ld/emulparams/shlelf_linux.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shlelf_linux.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shlelf_linux.sh
+--- a/ld/emulparams/shlelf_linux.sh	2013-11-04 15:33:39.000000000 +0000
++++ b/ld/emulparams/shlelf_linux.sh	2025-11-30 01:40:29.767531398 +0000
 @@ -12,6 +12,9 @@ MACHINE=
  TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
@@ -348,10 +307,9 @@ index c14aae2..4e2a581 100644
  
  DATA_START_SYMBOLS='PROVIDE (__data_start = .);';
  
-diff --git a/ld/emulparams/shlelf_nto.sh b/ld/emulparams/shlelf_nto.sh
-index 16f6508..f8ffc13 100644
---- a/ld/emulparams/shlelf_nto.sh
-+++ b/ld/emulparams/shlelf_nto.sh
+diff -ru --no-dereference --show-c-function binutils-2.27-0001-j2/ld/emulparams/shlelf_nto.sh binutils-2.27-0002-pr17739-sh-gc-sections-bug/ld/emulparams/shlelf_nto.sh
+--- a/ld/emulparams/shlelf_nto.sh	2013-11-04 15:33:39.000000000 +0000
++++ b/ld/emulparams/shlelf_nto.sh	2025-11-30 01:40:29.767772420 +0000
 @@ -9,3 +9,6 @@ TEMPLATE_NAME=elf32
  GENERATE_SHLIB_SCRIPT=yes
  TEXT_START_SYMBOLS='_btext = .;'
@@ -359,6 +317,3 @@ index 16f6508..f8ffc13 100644
 +# PR 17739.  Delay checking relocs until after all files have
 +# been opened and linker garbage collection has taken place.
 +CHECK_RELOCS_AFTER_OPEN_INPUT=yes
--- 
-1.7.1
-

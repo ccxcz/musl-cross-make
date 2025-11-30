@@ -1,5 +1,6 @@
---- binutils-2.25.1/bfd/elf32-sh.c.orig	2015-10-08 16:33:04.413334344 +0000
-+++ binutils-2.25.1/bfd/elf32-sh.c	2015-10-08 16:23:05.709980166 +0000
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0004-shfdpicflag/bfd/elf32-sh.c binutils-2.25.1-0005-shfdpicgot/bfd/elf32-sh.c
+--- a/bfd/elf32-sh.c	2025-11-30 01:39:25.222445827 +0000
++++ b/bfd/elf32-sh.c	2025-11-30 01:39:29.619088368 +0000
 @@ -3604,7 +3604,7 @@ sh_elf_size_dynamic_sections (bfd *outpu
  	    return FALSE;
  	}

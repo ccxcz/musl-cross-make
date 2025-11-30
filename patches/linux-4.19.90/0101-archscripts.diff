@@ -1,6 +1,7 @@
---- linux-4.19.90.orig/Makefile	2019-12-17 14:36:04.000000000 -0500
-+++ linux-4.19.90/Makefile	2020-01-30 22:06:04.216550425 -0500
-@@ -1173,7 +1173,7 @@
+diff -ru --no-dereference --show-c-function linux-4.19.90-0001-asound-time64/Makefile linux-4.19.90-0101-archscripts/Makefile
+--- a/Makefile	2019-12-17 19:36:04.000000000 +0000
++++ b/Makefile	2025-11-30 03:39:47.002816692 +0000
+@@ -1173,7 +1173,7 @@ PHONY += archscripts
  archscripts:
  
  PHONY += __headers

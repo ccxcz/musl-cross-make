@@ -1,8 +1,7 @@
-diff --git a/libitm/testsuite/Makefile.am b/libitm/testsuite/Makefile.am
-index 41cfbc46e4b..16f82bdf691 100644
---- a/libitm/testsuite/Makefile.am
-+++ b/libitm/testsuite/Makefile.am
-@@ -11,3 +11,9 @@ EXPECT = $(shell if test -f $(top_builddir)/../expect/expect; then \
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0004-libgomp-test-fix/libitm/testsuite/Makefile.am gcc-9.4.0-0005-libitm-test-fix/libitm/testsuite/Makefile.am
+--- a/libitm/testsuite/Makefile.am	2021-06-01 07:53:06.000000000 +0000
++++ b/libitm/testsuite/Makefile.am	2025-11-30 03:31:08.945659503 +0000
+@@ -11,3 +11,9 @@ EXPECT = $(shell if test -f $(top_buildd
  _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  RUNTEST = $(_RUNTEST) $(AM_RUNTESTFLAGS)
@@ -12,11 +11,10 @@ index 41cfbc46e4b..16f82bdf691 100644
 +extra.exp:
 +	echo 'set BUILD_CC "$(CC)"' > $@.tmp
 +	mv $@.tmp $@
-diff --git a/libitm/testsuite/Makefile.in b/libitm/testsuite/Makefile.in
-index 991f02c0b3b..fa331cabfc4 100644
---- a/libitm/testsuite/Makefile.in
-+++ b/libitm/testsuite/Makefile.in
-@@ -285,6 +285,7 @@ _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0004-libgomp-test-fix/libitm/testsuite/Makefile.in gcc-9.4.0-0005-libitm-test-fix/libitm/testsuite/Makefile.in
+--- a/libitm/testsuite/Makefile.in	2021-06-01 07:53:40.000000000 +0000
++++ b/libitm/testsuite/Makefile.in	2025-11-30 03:31:08.950891733 +0000
+@@ -285,6 +285,7 @@ _RUNTEST = $(shell if test -f $(top_srcd
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  
  RUNTEST = $(_RUNTEST) $(AM_RUNTESTFLAGS)
@@ -35,10 +33,9 @@ index 991f02c0b3b..fa331cabfc4 100644
  # Tell versions [3.59,3.63) of GNU make to not export all variables.
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
-diff --git a/libitm/testsuite/lib/libitm.exp b/libitm/testsuite/lib/libitm.exp
-index b3d247b9f98..47c2cd55dac 100644
---- a/libitm/testsuite/lib/libitm.exp
-+++ b/libitm/testsuite/lib/libitm.exp
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0004-libgomp-test-fix/libitm/testsuite/lib/libitm.exp gcc-9.4.0-0005-libitm-test-fix/libitm/testsuite/lib/libitm.exp
+--- a/libitm/testsuite/lib/libitm.exp	2021-06-01 07:53:06.000000000 +0000
++++ b/libitm/testsuite/lib/libitm.exp	2025-11-30 03:31:08.951306800 +0000
 @@ -77,6 +77,7 @@ proc libitm_init { args } {
      global ALWAYS_CFLAGS
      global CFLAGS

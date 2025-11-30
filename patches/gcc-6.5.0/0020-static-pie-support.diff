@@ -1,8 +1,7 @@
-diff --git a/gcc/config/gnu-user.h b/gcc/config/gnu-user.h
-index b0bf40a..d4b56fe 100644
---- a/gcc/config/gnu-user.h
-+++ b/gcc/config/gnu-user.h
-@@ -51,10 +51,10 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0019-Revert-RS6000-linux-startfile-endfile/gcc/config/gnu-user.h gcc-6.5.0-0020-static-pie-support/gcc/config/gnu-user.h
+--- a/gcc/config/gnu-user.h	2025-11-30 03:02:07.000000000 +0000
++++ b/gcc/config/gnu-user.h	2025-11-30 03:03:01.441586259 +0000
+@@ -51,10 +51,10 @@ see the files COPYING3 and COPYING.RUNTI
  #if defined HAVE_LD_PIE
  #define GNU_USER_TARGET_STARTFILE_SPEC \
    "%{!shared: %{pg|p|profile:gcrt1.o%s;: \
@@ -16,11 +15,10 @@ index b0bf40a..d4b56fe 100644
     %{fvtable-verify=none:%s; \
       fvtable-verify=preinit:vtv_start_preinit.o%s; \
       fvtable-verify=std:vtv_start.o%s} \
-diff --git a/gcc/gcc.c b/gcc/gcc.c
-index 0576ea7..0a280e0 100644
---- a/gcc/gcc.c
-+++ b/gcc/gcc.c
-@@ -870,7 +870,7 @@ proper position among the other output files.  */
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0019-Revert-RS6000-linux-startfile-endfile/gcc/gcc.c gcc-6.5.0-0020-static-pie-support/gcc/gcc.c
+--- a/gcc/gcc.c	2025-11-30 03:02:07.000000000 +0000
++++ b/gcc/gcc.c	2025-11-30 03:03:01.444919574 +0000
+@@ -870,7 +870,7 @@ proper position among the other output f
  #endif
  
  #ifdef ENABLE_DEFAULT_PIE
@@ -29,7 +27,7 @@ index 0576ea7..0a280e0 100644
  #define PIE_SPEC		NO_PIE_SPEC "|r|shared:;"
  #define NO_FPIE1_SPEC		"fno-pie"
  #define FPIE1_SPEC		NO_FPIE1_SPEC ":;"
-@@ -916,7 +916,7 @@ proper position among the other output files.  */
+@@ -916,7 +916,7 @@ proper position among the other output f
  #ifndef LINK_PIE_SPEC
  #ifdef HAVE_LD_PIE
  #ifndef LD_PIE_SPEC

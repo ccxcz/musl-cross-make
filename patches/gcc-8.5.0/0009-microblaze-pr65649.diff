@@ -1,8 +1,7 @@
-diff --git a/gcc/config/microblaze/microblaze.c b/gcc/config/microblaze/microblaze.c
-index 9a4a287be23..60aadaf51f7 100644
---- a/gcc/config/microblaze/microblaze.c
-+++ b/gcc/config/microblaze/microblaze.c
-@@ -2399,7 +2399,7 @@ print_operand (FILE * file, rtx op, int letter)
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0008-s390x-muslldso/gcc/config/microblaze/microblaze.c gcc-8.5.0-0009-microblaze-pr65649/gcc/config/microblaze/microblaze.c
+--- a/gcc/config/microblaze/microblaze.c	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/config/microblaze/microblaze.c	2025-11-30 03:22:55.478367379 +0000
+@@ -2399,7 +2399,7 @@ print_operand (FILE * file, rtx op, int
  	  unsigned long value_long;
  	  REAL_VALUE_TO_TARGET_SINGLE (*CONST_DOUBLE_REAL_VALUE (op),
  				       value_long);
@@ -11,7 +10,7 @@ index 9a4a287be23..60aadaf51f7 100644
  	}
        else
  	{
-@@ -2458,7 +2458,7 @@ print_operand (FILE * file, rtx op, int letter)
+@@ -2458,7 +2458,7 @@ print_operand (FILE * file, rtx op, int
        print_operand_address (file, XEXP (op, 0));
      }
    else if (letter == 'm')

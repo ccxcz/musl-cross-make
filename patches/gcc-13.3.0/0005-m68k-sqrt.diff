@@ -1,7 +1,6 @@
-diff --git a/gcc/config/m68k/m68k.md b/gcc/config/m68k/m68k.md
-index 59a456cd496..dbfddea41bd 100644
---- a/gcc/config/m68k/m68k.md
-+++ b/gcc/config/m68k/m68k.md
+diff -ru --no-dereference --show-c-function gcc-13.3.0-0004-static-pie/gcc/config/m68k/m68k.md gcc-13.3.0-0005-m68k-sqrt/gcc/config/m68k/m68k.md
+--- a/gcc/config/m68k/m68k.md	2024-05-21 07:47:38.000000000 +0000
++++ b/gcc/config/m68k/m68k.md	2025-11-30 02:13:02.034712011 +0000
 @@ -4174,13 +4174,13 @@
  (define_expand "sqrt<mode>2"
    [(set (match_operand:FP 0 "nonimmediate_operand" "")

@@ -1,8 +1,7 @@
-diff --git a/libatomic/testsuite/Makefile.am b/libatomic/testsuite/Makefile.am
-index 561b7e2..2548a1b 100644
---- a/libatomic/testsuite/Makefile.am
-+++ b/libatomic/testsuite/Makefile.am
-@@ -11,3 +11,9 @@ EXPECT = $(shell if test -f $(top_builddir)/../expect/expect; then \
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0005-cilkrts/libatomic/testsuite/Makefile.am gcc-6.5.0-0006-libatomic-test-fix/libatomic/testsuite/Makefile.am
+--- a/libatomic/testsuite/Makefile.am	2012-05-01 15:48:28.000000000 +0000
++++ b/libatomic/testsuite/Makefile.am	2025-11-30 02:57:48.349970999 +0000
+@@ -11,3 +11,9 @@ EXPECT = $(shell if test -f $(top_buildd
  _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  RUNTEST = "$(_RUNTEST) $(AM_RUNTESTFLAGS)"
@@ -12,11 +11,10 @@ index 561b7e2..2548a1b 100644
 +extra.exp:
 +	echo 'set BUILD_CC "$(CC)"' > $@.tmp
 +	mv $@.tmp $@
-diff --git a/libatomic/testsuite/Makefile.in b/libatomic/testsuite/Makefile.in
-index 34f83e0..4af67ad 100644
---- a/libatomic/testsuite/Makefile.in
-+++ b/libatomic/testsuite/Makefile.in
-@@ -222,6 +222,7 @@ _RUNTEST = $(shell if test -f $(top_srcdir)/../dejagnu/runtest; then \
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0005-cilkrts/libatomic/testsuite/Makefile.in gcc-6.5.0-0006-libatomic-test-fix/libatomic/testsuite/Makefile.in
+--- a/libatomic/testsuite/Makefile.in	2018-10-26 09:56:36.000000000 +0000
++++ b/libatomic/testsuite/Makefile.in	2025-11-30 02:57:48.353102123 +0000
+@@ -222,6 +222,7 @@ _RUNTEST = $(shell if test -f $(top_srcd
  	     echo $(top_srcdir)/../dejagnu/runtest; else echo runtest; fi)
  
  RUNTEST = "$(_RUNTEST) $(AM_RUNTESTFLAGS)"
@@ -35,10 +33,9 @@ index 34f83e0..4af67ad 100644
  # Tell versions [3.59,3.63) of GNU make to not export all variables.
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
-diff --git a/libatomic/testsuite/lib/libatomic.exp b/libatomic/testsuite/lib/libatomic.exp
-index cafab54..dd2e1a4 100644
---- a/libatomic/testsuite/lib/libatomic.exp
-+++ b/libatomic/testsuite/lib/libatomic.exp
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0005-cilkrts/libatomic/testsuite/lib/libatomic.exp gcc-6.5.0-0006-libatomic-test-fix/libatomic/testsuite/lib/libatomic.exp
+--- a/libatomic/testsuite/lib/libatomic.exp	2015-10-09 13:55:23.000000000 +0000
++++ b/libatomic/testsuite/lib/libatomic.exp	2025-11-30 02:57:48.353531089 +0000
 @@ -74,6 +74,7 @@ proc libatomic_init { args } {
      global ALWAYS_CFLAGS
      global CFLAGS

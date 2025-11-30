@@ -1,7 +1,6 @@
-diff --git a/gcc/config/linux.h b/gcc/config/linux.h
-index 1967b46..39f8cb4 100644
---- a/gcc/config/linux.h
-+++ b/gcc/config/linux.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0003-shbitrot/gcc/config/linux.h gcc-4.2.1-0005-staticpie/gcc/config/linux.h
+--- a/gcc/config/linux.h	2025-11-30 02:41:57.000000000 +0000
++++ b/gcc/config/linux.h	2025-11-30 02:42:26.045032098 +0000
 @@ -41,8 +41,8 @@ Boston, MA 02110-1301, USA.  */
  #undef	STARTFILE_SPEC
  #if defined HAVE_LD_PIE
@@ -13,11 +12,10 @@ index 1967b46..39f8cb4 100644
  #else
  #define STARTFILE_SPEC \
    "%{!shared: %{pg|p|profile:gcrt1.o%s;:crt1.o%s}} \
-diff --git a/gcc/gcc.c b/gcc/gcc.c
-index 0b5ee4b..41d17a5 100644
---- a/gcc/gcc.c
-+++ b/gcc/gcc.c
-@@ -684,7 +684,7 @@ proper position among the other output files.  */
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0003-shbitrot/gcc/gcc.c gcc-4.2.1-0005-staticpie/gcc/gcc.c
+--- a/gcc/gcc.c	2007-03-05 20:37:05.000000000 +0000
++++ b/gcc/gcc.c	2025-11-30 02:42:26.049089877 +0000
+@@ -684,7 +684,7 @@ proper position among the other output f
  
  #ifndef LINK_PIE_SPEC
  #ifdef HAVE_LD_PIE

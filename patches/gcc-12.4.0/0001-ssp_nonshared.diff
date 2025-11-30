@@ -1,8 +1,7 @@
-diff --git a/gcc/gcc.cc b/gcc/gcc.cc
-index 7837553958b..3c81c5798d8 100644
---- a/gcc/gcc.cc
-+++ b/gcc/gcc.cc
-@@ -980,7 +980,8 @@ proper position among the other output files.  */
+diff -ru --no-dereference --show-c-function gcc-12.4.0/gcc/gcc.cc gcc-12.4.0-0001-ssp_nonshared/gcc/gcc.cc
+--- a/gcc/gcc.cc	2024-06-20 08:08:06.000000000 +0000
++++ b/gcc/gcc.cc	2025-11-30 02:04:17.054259480 +0000
+@@ -989,7 +989,8 @@ proper position among the other output f
  #ifndef LINK_SSP_SPEC
  #ifdef TARGET_LIBC_PROVIDES_SSP
  #define LINK_SSP_SPEC "%{fstack-protector|fstack-protector-all" \

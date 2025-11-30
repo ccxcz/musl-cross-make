@@ -1,7 +1,6 @@
-diff --git a/libstdc++-v3/src/c++11/futex.cc b/libstdc++-v3/src/c++11/futex.cc
-index 698737d9b21..230d32574c6 100644
---- a/libstdc++-v3/src/c++11/futex.cc
-+++ b/libstdc++-v3/src/c++11/futex.cc
+diff -ru --no-dereference --show-c-function gcc-10.3.0-0004-static-pie/libstdc++-v3/src/c++11/futex.cc gcc-10.3.0-0005-libstdc-futex-time64/libstdc++-v3/src/c++11/futex.cc
+--- a/libstdc++-v3/src/c++11/futex.cc	2021-04-08 11:56:30.000000000 +0000
++++ b/libstdc++-v3/src/c++11/futex.cc	2025-11-30 01:46:11.663548837 +0000
 @@ -46,13 +46,23 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
  
  namespace

@@ -1,7 +1,6 @@
-diff --git a/gcc/common.opt b/gcc/common.opt
-index b52ef0b38c8..0ce5857e01d 100644
---- a/gcc/common.opt
-+++ b/gcc/common.opt
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0011-m68k/gcc/common.opt gcc-8.5.0-0012-static-pie/gcc/common.opt
+--- a/gcc/common.opt	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/common.opt	2025-11-30 03:23:59.181351145 +0000
 @@ -3197,11 +3197,11 @@ Driver
  
  no-pie
@@ -16,11 +15,10 @@ index b52ef0b38c8..0ce5857e01d 100644
  
  static-pie
  Driver RejectNegative Negative(pie)
-diff --git a/gcc/config/gnu-user.h b/gcc/config/gnu-user.h
-index 8620de3e42d..235328a2642 100644
---- a/gcc/config/gnu-user.h
-+++ b/gcc/config/gnu-user.h
-@@ -52,13 +52,12 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0011-m68k/gcc/config/gnu-user.h gcc-8.5.0-0012-static-pie/gcc/config/gnu-user.h
+--- a/gcc/config/gnu-user.h	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/config/gnu-user.h	2025-11-30 03:23:59.185146600 +0000
+@@ -52,13 +52,12 @@ see the files COPYING3 and COPYING.RUNTI
  #define GNU_USER_TARGET_STARTFILE_SPEC \
    "%{shared:; \
       pg|p|profile:%{static-pie:grcrt1.o%s;:gcrt1.o%s}; \
@@ -37,7 +35,7 @@ index 8620de3e42d..235328a2642 100644
       :crtbegin.o%s} \
     %{fvtable-verify=none:%s; \
       fvtable-verify=preinit:vtv_start_preinit.o%s; \
-@@ -92,8 +91,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+@@ -92,8 +91,7 @@ see the files COPYING3 and COPYING.RUNTI
    "%{fvtable-verify=none:%s; \
       fvtable-verify=preinit:vtv_end_preinit.o%s; \
       fvtable-verify=std:vtv_end.o%s} \
@@ -47,7 +45,7 @@ index 8620de3e42d..235328a2642 100644
       :crtend.o%s} \
     crtn.o%s \
     " CRTOFFLOADEND
-@@ -133,7 +131,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+@@ -133,7 +131,7 @@ see the files COPYING3 and COPYING.RUNTI
  #define LIB_SPEC GNU_USER_TARGET_LIB_SPEC
  
  #if defined(HAVE_LD_EH_FRAME_HDR)
@@ -56,11 +54,10 @@ index 8620de3e42d..235328a2642 100644
  #endif
  
  #undef LINK_GCC_C_SEQUENCE_SPEC
-diff --git a/gcc/config/rs6000/sysv4.h b/gcc/config/rs6000/sysv4.h
-index bb19d0dcd41..bb2a2324eb0 100644
---- a/gcc/config/rs6000/sysv4.h
-+++ b/gcc/config/rs6000/sysv4.h
-@@ -763,12 +763,12 @@ ENDIAN_SELECT(" -mbig", " -mlittle", DEFAULT_ASM_ENDIAN)
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0011-m68k/gcc/config/rs6000/sysv4.h gcc-8.5.0-0012-static-pie/gcc/config/rs6000/sysv4.h
+--- a/gcc/config/rs6000/sysv4.h	2021-05-14 08:42:08.000000000 +0000
++++ b/gcc/config/rs6000/sysv4.h	2025-11-30 03:23:59.185616004 +0000
+@@ -763,12 +763,12 @@ ENDIAN_SELECT(" -mbig", " -mlittle", DEF
  #define	STARTFILE_LINUX_SPEC \
    "%{shared:; \
       pg|p|profile:gcrt1.o%s; \
@@ -77,7 +74,7 @@ index bb19d0dcd41..bb2a2324eb0 100644
       :crtbegin.o%s} \
     %{fvtable-verify=none:%s; \
       fvtable-verify=preinit:vtv_start_preinit.o%s; \
-@@ -781,8 +781,7 @@ ENDIAN_SELECT(" -mbig", " -mlittle", DEFAULT_ASM_ENDIAN)
+@@ -781,8 +781,7 @@ ENDIAN_SELECT(" -mbig", " -mlittle", DEF
    "%{fvtable-verify=none:%s; \
       fvtable-verify=preinit:vtv_end_preinit.o%s; \
       fvtable-verify=std:vtv_end.o%s} \
@@ -87,11 +84,10 @@ index bb19d0dcd41..bb2a2324eb0 100644
       :crtend.o%s} \
     %{mnewlib:ecrtn.o%s;:crtn.o%s} \
     " CRTOFFLOADEND
-diff --git a/gcc/gcc.c b/gcc/gcc.c
-index eb1610ba8b0..87560afb03c 100644
---- a/gcc/gcc.c
-+++ b/gcc/gcc.c
-@@ -900,7 +900,7 @@ proper position among the other output files.  */
+diff -ru --no-dereference --show-c-function gcc-8.5.0-0011-m68k/gcc/gcc.c gcc-8.5.0-0012-static-pie/gcc/gcc.c
+--- a/gcc/gcc.c	2025-11-30 03:20:09.000000000 +0000
++++ b/gcc/gcc.c	2025-11-30 03:23:59.186223064 +0000
+@@ -900,7 +900,7 @@ proper position among the other output f
  #define NO_FPIE_AND_FPIC_SPEC	NO_FPIE_SPEC "|" NO_FPIC_SPEC
  #define FPIE_OR_FPIC_SPEC	NO_FPIE_AND_FPIC_SPEC ":;"
  #else
@@ -100,7 +96,7 @@ index eb1610ba8b0..87560afb03c 100644
  #define FPIE1_SPEC		"fpie"
  #define NO_FPIE1_SPEC		FPIE1_SPEC ":;"
  #define FPIE2_SPEC		"fPIE"
-@@ -924,12 +924,12 @@ proper position among the other output files.  */
+@@ -924,12 +924,12 @@ proper position among the other output f
  #ifndef LINK_PIE_SPEC
  #ifdef HAVE_LD_PIE
  #ifndef LD_PIE_SPEC

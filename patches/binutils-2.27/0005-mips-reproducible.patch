@@ -1,15 +1,7 @@
-[PATCH] fix deterministic output for mips archiver
-
-for historical reasons mips uses a slightly different archive format,
-and when the --enable-deterministic-archives option was implemented,
-it was only done for the generic archive format, but not for the one
-used by mips.
-
-Signed-off-by: John Spencer <maillist-binutils@barfooze.de>
-
---- binutils-2.24.90.org/bfd/archive64.c
-+++ binutils-2.24.90/bfd/archive64.c
-@@ -171,7 +171,8 @@
+diff -ru --no-dereference --show-c-function binutils-2.27-0004-mips-pie-tls/bfd/archive64.c binutils-2.27-0005-mips-reproducible.patch/bfd/archive64.c
+--- a/bfd/archive64.c	2016-08-03 07:36:50.000000000 +0000
++++ b/bfd/archive64.c	2025-11-30 01:40:45.118674068 +0000
+@@ -177,7 +177,8 @@ _bfd_archive_64_bit_write_armap (bfd *ar
    if (!_bfd_ar_sizepad (hdr.ar_size, sizeof (hdr.ar_size), mapsize))
      return FALSE;
    _bfd_ar_spacepad (hdr.ar_date, sizeof (hdr.ar_date), "%ld",

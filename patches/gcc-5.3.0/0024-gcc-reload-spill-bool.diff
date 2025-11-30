@@ -1,6 +1,7 @@
---- gcc-5.3.0/gcc/reload.h
-+++ gcc-5.3.0.orig/gcc/reload.h
-@@ -168,7 +168,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0023-cow-libcc1/gcc/reload.h gcc-5.3.0-0024-gcc-reload-spill-bool/gcc/reload.h
+--- a/gcc/reload.h	2015-01-05 12:33:28.000000000 +0000
++++ b/gcc/reload.h	2025-11-30 02:52:14.015138977 +0000
+@@ -168,7 +168,7 @@ struct target_reload {
       value indicates the level of indirect addressing supported, e.g., two
       means that (MEM (MEM (REG n))) is also valid if (REG n) does not get
       a hard register.  */

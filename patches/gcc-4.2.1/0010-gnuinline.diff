@@ -1,8 +1,7 @@
-diff --git a/gcc/toplev.c b/gcc/toplev.c
-index 53fcdfe..85f8504 100644
---- a/gcc/toplev.c
-+++ b/gcc/toplev.c
-@@ -533,6 +533,7 @@ read_integral_parameter (const char *p, const char *pname, const int  defval)
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0009-shdiv/gcc/toplev.c gcc-4.2.1-0010-gnuinline/gcc/toplev.c
+--- a/gcc/toplev.c	2006-10-09 16:27:14.000000000 +0000
++++ b/gcc/toplev.c	2025-11-30 02:43:02.424832466 +0000
+@@ -533,6 +533,7 @@ read_integral_parameter (const char *p,
  
  #if GCC_VERSION < 3004 || !defined (__cplusplus)
  
@@ -18,11 +17,10 @@ index 53fcdfe..85f8504 100644
  
  #endif /*  GCC_VERSION < 3004 || !defined (__cplusplus)  */
  
-diff --git a/gcc/toplev.h b/gcc/toplev.h
-index c935f7e..c8d4bb2 100644
---- a/gcc/toplev.h
-+++ b/gcc/toplev.h
-@@ -152,10 +152,10 @@ extern void decode_d_option		(const char *);
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0009-shdiv/gcc/toplev.h gcc-4.2.1-0010-gnuinline/gcc/toplev.h
+--- a/gcc/toplev.h	2006-02-26 20:23:40.000000000 +0000
++++ b/gcc/toplev.h	2025-11-30 02:43:02.426123622 +0000
+@@ -152,10 +152,10 @@ extern void decode_d_option		(const char
  extern bool fast_math_flags_set_p	(void);
  
  /* Return log2, or -1 if not exact.  */
@@ -35,7 +33,7 @@ index c935f7e..c8d4bb2 100644
  
  /* Inline versions of the above for speed.  */
  #if GCC_VERSION >= 3004
-@@ -170,13 +170,13 @@ extern int floor_log2                  (unsigned HOST_WIDE_INT);
+@@ -170,13 +170,13 @@ extern int floor_log2                  (
  #  define CTZ_HWI __builtin_ctz
  # endif
  

@@ -1,16 +1,7 @@
-From d840c081f8082e8b9e63fead5306643975a97bb3 Mon Sep 17 00:00:00 2001
-From: Richard Earnshaw <Richard.Earnshaw@arm.com>
-Date: Thu, 20 Nov 2014 17:02:47 +0000
-Subject: [PATCH] * config/tc-arm.c (rotate_left): Avoid undefined behaviour
- when N = 0.
-
----
-
-diff --git a/gas/config/tc-arm.c b/gas/config/tc-arm.c
-index 5077f87..9100fb2 100644
---- a/gas/config/tc-arm.c
-+++ b/gas/config/tc-arm.c
-@@ -7251,7 +7251,7 @@ parse_operands (char *str, const unsigned int *pattern, bfd_boolean thumb)
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0006-mbbadsymindx/gas/config/tc-arm.c binutils-2.25.1-0007-tcarm/gas/config/tc-arm.c
+--- a/gas/config/tc-arm.c	2015-07-21 08:20:58.000000000 +0000
++++ b/gas/config/tc-arm.c	2025-11-30 01:39:38.429040023 +0000
+@@ -7261,7 +7261,7 @@ parse_operands (char *str, const unsigne
  
  /* Functions for operand encoding.  ARM, then Thumb.  */
  

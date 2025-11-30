@@ -1,7 +1,6 @@
-diff --git a/gcc/config/i386/pmm_malloc.h b/gcc/config/i386/pmm_malloc.h
-index a9c2be4..2596a90 100644
---- a/gcc/config/i386/pmm_malloc.h
-+++ b/gcc/config/i386/pmm_malloc.h
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0003-mips-unwind/gcc/config/i386/pmm_malloc.h gcc-6.5.0-0004-posix_memalign/gcc/config/i386/pmm_malloc.h
+--- a/gcc/config/i386/pmm_malloc.h	2017-06-01 19:38:29.000000000 +0000
++++ b/gcc/config/i386/pmm_malloc.h	2025-11-30 02:56:58.516911122 +0000
 @@ -27,12 +27,13 @@
  #include <stdlib.h>
  
@@ -19,7 +18,7 @@ index a9c2be4..2596a90 100644
  
  static __inline void *
  _mm_malloc (size_t __size, size_t __alignment)
-@@ -42,7 +43,7 @@ _mm_malloc (size_t __size, size_t __alignment)
+@@ -42,7 +43,7 @@ _mm_malloc (size_t __size, size_t __alig
      return malloc (__size);
    if (__alignment == 2 || (sizeof (void *) == 8 && __alignment == 4))
      __alignment = sizeof (void *);

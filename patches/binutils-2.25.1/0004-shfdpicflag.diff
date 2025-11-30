@@ -1,7 +1,7 @@
-diff -ur binutils-2.25.1.orig/bfd/elf32-sh.c binutils-2.25.1/bfd/elf32-sh.c
---- binutils-2.25.1.orig/bfd/elf32-sh.c	2015-09-03 21:52:17.000000000 +0000
-+++ binutils-2.25.1/bfd/elf32-sh.c	2015-09-14 17:08:48.114426847 +0000
-@@ -5487,7 +5487,7 @@
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0003-shemuls/bfd/elf32-sh.c binutils-2.25.1-0004-shfdpicflag/bfd/elf32-sh.c
+--- a/bfd/elf32-sh.c	2025-11-30 01:39:11.000000000 +0000
++++ b/bfd/elf32-sh.c	2025-11-30 01:39:25.222445827 +0000
+@@ -5487,7 +5487,7 @@ sh_elf_relocate_section (bfd *output_bfd
  		   input_bfd, input_section, rel->r_offset, symname);
  	    }
  
@@ -10,7 +10,7 @@ diff -ur binutils-2.25.1.orig/bfd/elf32-sh.c binutils-2.25.1/bfd/elf32-sh.c
  	}
  
        if (r != bfd_reloc_ok)
-@@ -6644,7 +6644,7 @@
+@@ -6644,7 +6644,7 @@ sh_elf_merge_private_data (bfd *ibfd, bf
        elf_elfheader (obfd)->e_flags = elf_elfheader (ibfd)->e_flags;
        sh_elf_set_mach_from_flags (obfd);
        if (elf_elfheader (obfd)->e_flags & EF_SH_FDPIC)

@@ -1,43 +1,6 @@
-From: Stafford Horne <shorne@gmail.com>
-To: GNU Binutils <binutils@sourceware.org>
-Cc: Openrisc <openrisc@lists.librecores.org>,	dalias@libc.org,	Stafford Horne <shorne@gmail.com>
-Subject: [PATCH 1/2] or1k: Remove 64-bit support, it's not used and it breaks 32-bit hosts
-Date: Wed, 11 Dec 2019 06:49:05 +0900
-
-Reported by Rich Felker when building on 32-bit hosts.  Backwards jump
-negative offsets were not calculated correctly due to improper 32-bit
-to 64-bit zero-extension.  The 64-bit fields are present because we
-are mixing 32-bit and 64-bit architectures in our cpu descriptions.
-
-Removing 64-bit fixes the issue.  We don't use 64-bit, there is an architecture
-spec for 64-bit but no implementations or simulators.  My thought is if
-we need them in the future we should do the proper work to support both
-32-bit and 64-bit implementations co-existing then.
-
-cpu/ChangeLog:
-
-yyyy-mm-dd  Stafford Horne  <shorne@gmail.com>
-
-	PR 25184
-	* or1k.cpu (arch or1k): Remove or64 and or64nd machs.
-	(ORBIS-MACHS, ORFPX32-MACHS): Remove pmacros.
-	(cpu or1k64bf, mach or64, mach or64nd): Remove definitions.
-	* or1kcommon.cpu (h-fdr): Remove hardware.
-	* or1korfpx.cpu (rDDF, rADF, rBDF): Remove operand definitions.
-	(float-regreg-insn): Remove lf- mnemonic -d instruction pattern.
-	(float-setflag-insn-base): Remove lf-sf mnemonic -d pattern.
-	(float-cust-insn): Remove "lf-cust" cust-num "-d" pattern.
-	(lf-rem-d, lf-itof-d, lf-ftoi-d, lf-madd-d): Remove.
----
- cpu/or1k.cpu       | 35 +++----------------------
- cpu/or1kcommon.cpu | 14 ----------
- cpu/or1korfpx.cpu  | 64 ----------------------------------------------
- 3 files changed, 3 insertions(+), 110 deletions(-)
-
-diff --git a/cpu/or1k.cpu b/cpu/or1k.cpu
-index b796862d1b..9784f7a0fa 100644
---- a/cpu/or1k.cpu
-+++ b/cpu/or1k.cpu
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0001-j2/cpu/or1k.cpu binutils-2.33.1-0002-or1k-32bithost-1/cpu/or1k.cpu
+--- a/cpu/or1k.cpu	2019-09-09 13:19:43.000000000 +0000
++++ b/cpu/or1k.cpu	2025-11-30 01:42:20.361484761 +0000
 @@ -31,7 +31,7 @@
    (comment "OpenRISC 1000")
    (default-alignment aligned)
@@ -60,10 +23,11 @@ index b796862d1b..9784f7a0fa 100644
  (define-pmacro ORFPX64A32-MACHS or32,or32nd) ; float64 for 32-bit machs
  
  (define-attr
-@@ -100,33 +98,6 @@
+@@ -99,33 +97,6 @@
+         )
        )
      )
- 
+-
 -(if (keep-mach? (or64 or64nd))
 -    (begin
 -      (define-cpu
@@ -90,19 +54,16 @@ index b796862d1b..9784f7a0fa 100644
 -        )
 -      )
 -    )
--
+ 
  (include "or1kcommon.cpu")
  (include "or1korbis.cpu")
- (include "or1korfpx.cpu")
-diff --git a/cpu/or1kcommon.cpu b/cpu/or1kcommon.cpu
-index 65154407df..9f102c93a1 100644
---- a/cpu/or1kcommon.cpu
-+++ b/cpu/or1kcommon.cpu
-@@ -114,20 +114,6 @@
-   (set (index newval) (set UWI (reg h-gpr index) (zext UWI (subword SI newval 0))))
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0001-j2/cpu/or1kcommon.cpu binutils-2.33.1-0002-or1k-32bithost-1/cpu/or1kcommon.cpu
+--- a/cpu/or1kcommon.cpu	2019-09-09 13:19:43.000000000 +0000
++++ b/cpu/or1kcommon.cpu	2025-11-30 01:42:20.363730228 +0000
+@@ -115,20 +115,6 @@
    )
  
--;
+ ;
 -; Hardware: virtual registerts for FPU (double precision)
 -;           mapped to GPRs
 -;
@@ -116,13 +77,13 @@ index 65154407df..9f102c93a1 100644
 -  (set (index newval) (set UDI (reg h-gpr index) (zext UDI (subword DI newval 0))))
 -  )
 -
- ;
+-;
  ; Register pairs are offset by 2 for registers r16 and above.  This is to
  ; be able to allow registers to be call saved in GCC across function calls.
-diff --git a/cpu/or1korfpx.cpu b/cpu/or1korfpx.cpu
-index f43522f2e6..0bd469cff5 100644
---- a/cpu/or1korfpx.cpu
-+++ b/cpu/or1korfpx.cpu
+ ;
+diff -ru --no-dereference --show-c-function binutils-2.33.1-0001-j2/cpu/or1korfpx.cpu binutils-2.33.1-0002-or1k-32bithost-1/cpu/or1korfpx.cpu
+--- a/cpu/or1korfpx.cpu	2019-09-09 13:19:43.000000000 +0000
++++ b/cpu/or1korfpx.cpu	2025-11-30 01:42:20.364171485 +0000
 @@ -84,10 +84,6 @@
  (dnop rASF "source register A (single floating point mode)"    ((MACH ORFPX32-MACHS)) h-fsr f-r2)
  (dnop rBSF "source register B (single floating point mode)"    ((MACH ORFPX32-MACHS)) h-fsr f-r3)
@@ -243,7 +204,3 @@ index f43522f2e6..0bd469cff5 100644
      (dni (.sym "lf-cust" cust-num "-d32")
           (.str "lf.cust" cust-num ".d")
           ((MACH ORFPX64A32-MACHS))
--- 
-2.21.0
-
-

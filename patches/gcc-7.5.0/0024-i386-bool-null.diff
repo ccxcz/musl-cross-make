@@ -1,6 +1,7 @@
---- gcc-6.5.0.orig/gcc/config/i386/i386.c
-+++ gcc-6.5.0/gcc/config/i386/i386.c
-@@ -8747,7 +8747,7 @@
+diff -ru --no-dereference --show-c-function gcc-7.5.0-0023-sh-fdpic-pr114641/gcc/config/i386/i386.c gcc-7.5.0-0024-i386-bool-null/gcc/config/i386/i386.c
+--- a/gcc/config/i386/i386.c	2019-11-01 20:30:26.000000000 +0000
++++ b/gcc/config/i386/i386.c	2025-11-30 03:17:20.676871251 +0000
+@@ -9628,7 +9628,7 @@ function_arg_advance_32 (CUMULATIVE_ARGS
  			 HOST_WIDE_INT words)
  {
    int res = 0;

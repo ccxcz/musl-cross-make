@@ -1,7 +1,6 @@
-diff --git a/config.sub b/config.sub
-index fab0aa3..b83660a 100755
---- a/config.sub
-+++ b/config.sub
+diff -ru --no-dereference --show-c-function gcc-4.2.1/config.sub gcc-4.2.1-0001-musl/config.sub
+--- a/config.sub	2006-10-16 03:27:17.000000000 +0000
++++ b/config.sub	2025-11-30 02:41:57.778520542 +0000
 @@ -120,7 +120,7 @@ esac
  # Here we must recognize all the valid KERNEL-OS combinations.
  maybe_os=`echo $1 | sed 's/^\(.*\)-\([^-]*-[^-]*\)$/\2/'`
@@ -20,10 +19,9 @@ index fab0aa3..b83660a 100755
  	      | -uxpv* | -beos* | -mpeix* | -udk* \
  	      | -interix* | -uwin* | -mks* | -rhapsody* | -darwin* | -opened* \
  	      | -openstep* | -oskit* | -conix* | -pw32* | -nonstopux* \
-diff --git a/fixincludes/mkfixinc.sh b/fixincludes/mkfixinc.sh
-index ef048f7..f1cb8a5 100755
---- a/fixincludes/mkfixinc.sh
-+++ b/fixincludes/mkfixinc.sh
+diff -ru --no-dereference --show-c-function gcc-4.2.1/fixincludes/mkfixinc.sh gcc-4.2.1-0001-musl/fixincludes/mkfixinc.sh
+--- a/fixincludes/mkfixinc.sh	2004-11-23 22:45:53.000000000 +0000
++++ b/fixincludes/mkfixinc.sh	2025-11-30 02:41:57.781041254 +0000
 @@ -28,7 +28,8 @@ case $machine in
      powerpc-*-eabi*    | \
      powerpc-*-rtems*   | \
@@ -34,31 +32,9 @@ index ef048f7..f1cb8a5 100755
  	#  IF there is no include fixing,
  	#  THEN create a no-op fixer and exit
  	(echo "#! /bin/sh" ; echo "exit 0" ) > ${target}
-diff --git a/gcc/config.gcc b/gcc/config.gcc
-index 9a142e2..25136b7 100644
---- a/gcc/config.gcc
-+++ b/gcc/config.gcc
-@@ -468,11 +468,14 @@ case ${target} in
-   esac
-   tmake_file="t-slibgcc-elf-ver t-linux"
-   case ${target} in
-+    *-*-*musl*)
-+      tm_defines="${tm_defines} UCLIBC_DEFAULT=0 MUSL_DEFAULT=1"
-+      ;;
-     *-*-*uclibc*)
--      tm_defines="${tm_defines} UCLIBC_DEFAULT=1"
-+      tm_defines="${tm_defines} UCLIBC_DEFAULT=1 MUSL_DEFAULT=0"
-       ;;
-     *)
--      tm_defines="${tm_defines} UCLIBC_DEFAULT=0"
-+      tm_defines="${tm_defines} UCLIBC_DEFAULT=0 MUSL_DEFAULT=0"
-       ;;
-   esac
-   # Assume that glibc or uClibc are being used and so __cxa_atexit is provided.
-diff --git a/gcc/config/arm/linux-eabi.h b/gcc/config/arm/linux-eabi.h
-index 6612f74..f2ce735 100644
---- a/gcc/config/arm/linux-eabi.h
-+++ b/gcc/config/arm/linux-eabi.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/arm/linux-eabi.h gcc-4.2.1-0001-musl/gcc/config/arm/linux-eabi.h
+--- a/gcc/config/arm/linux-eabi.h	2006-02-16 23:29:10.000000000 +0000
++++ b/gcc/config/arm/linux-eabi.h	2025-11-30 02:41:57.782361673 +0000
 @@ -55,6 +55,23 @@
  #undef GLIBC_DYNAMIC_LINKER
  #define GLIBC_DYNAMIC_LINKER "/lib/ld-linux.so.3"
@@ -83,10 +59,9 @@ index 6612f74..f2ce735 100644
  /* At this point, bpabi.h will have clobbered LINK_SPEC.  We want to
     use the GNU/Linux version, not the generic BPABI version.  */
  #undef LINK_SPEC
-diff --git a/gcc/config/i386/linux.h b/gcc/config/i386/linux.h
-index 7eb2395..213b586 100644
---- a/gcc/config/i386/linux.h
-+++ b/gcc/config/i386/linux.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/i386/linux.h gcc-4.2.1-0001-musl/gcc/config/i386/linux.h
+--- a/gcc/config/i386/linux.h	2006-04-06 22:16:11.000000000 +0000
++++ b/gcc/config/i386/linux.h	2025-11-30 02:41:57.782648861 +0000
 @@ -103,6 +103,9 @@ Boston, MA 02110-1301, USA.  */
  #define LINK_EMULATION "elf_i386"
  #define GLIBC_DYNAMIC_LINKER "/lib/ld-linux.so.2"
@@ -97,10 +72,9 @@ index 7eb2395..213b586 100644
  #undef  SUBTARGET_EXTRA_SPECS
  #define SUBTARGET_EXTRA_SPECS \
    { "link_emulation", LINK_EMULATION },\
-diff --git a/gcc/config/i386/linux64.h b/gcc/config/i386/linux64.h
-index cc8ed16..f0f025e 100644
---- a/gcc/config/i386/linux64.h
-+++ b/gcc/config/i386/linux64.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/i386/linux64.h gcc-4.2.1-0001-musl/gcc/config/i386/linux64.h
+--- a/gcc/config/i386/linux64.h	2006-02-18 11:12:51.000000000 +0000
++++ b/gcc/config/i386/linux64.h	2025-11-30 02:41:57.782933883 +0000
 @@ -52,6 +52,13 @@ Boston, MA 02110-1301, USA.  */
  #define GLIBC_DYNAMIC_LINKER32 "/lib/ld-linux.so.2"
  #define GLIBC_DYNAMIC_LINKER64 "/lib64/ld-linux-x86-64.so.2"
@@ -115,10 +89,9 @@ index cc8ed16..f0f025e 100644
  #undef	LINK_SPEC
  #define LINK_SPEC "%{!m32:-m elf_x86_64} %{m32:-m elf_i386} \
    %{shared:-shared} \
-diff --git a/gcc/config/linux.h b/gcc/config/linux.h
-index 59e3e85..1967b46 100644
---- a/gcc/config/linux.h
-+++ b/gcc/config/linux.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/linux.h gcc-4.2.1-0001-musl/gcc/config/linux.h
+--- a/gcc/config/linux.h	2006-02-18 11:12:51.000000000 +0000
++++ b/gcc/config/linux.h	2025-11-30 02:41:57.783163870 +0000
 @@ -102,10 +102,12 @@ Boston, MA 02110-1301, USA.  */
  /* Determine which dynamic linker to use depending on whether GLIBC or
     uClibc is the default C library and whether -muclibc or -mglibc has
@@ -228,10 +201,9 @@ index 59e3e85..1967b46 100644
 +    { 0, 0, 0, 0, 0, 0 }				\
 +  }
 +#endif
-diff --git a/gcc/config/linux.opt b/gcc/config/linux.opt
-index 3f615bb..31fb21b 100644
---- a/gcc/config/linux.opt
-+++ b/gcc/config/linux.opt
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/linux.opt gcc-4.2.1-0001-musl/gcc/config/linux.opt
+--- a/gcc/config/linux.opt	2006-02-18 11:12:51.000000000 +0000
++++ b/gcc/config/linux.opt	2025-11-30 02:41:57.783543598 +0000
 @@ -27,3 +27,7 @@ Use uClibc instead of GNU libc
  mglibc
  Target RejectNegative Report InverseMask(UCLIBC, GLIBC) Var(linux_uclibc) VarExists
@@ -240,10 +212,9 @@ index 3f615bb..31fb21b 100644
 +mmusl
 +Target RejectNegative Report Var(linux_musl)
 +Use musl C library
-diff --git a/gcc/config/mips/linux.h b/gcc/config/mips/linux.h
-index ff268d4..97bfc38 100644
---- a/gcc/config/mips/linux.h
-+++ b/gcc/config/mips/linux.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/mips/linux.h gcc-4.2.1-0001-musl/gcc/config/mips/linux.h
+--- a/gcc/config/mips/linux.h	2006-12-17 13:53:07.000000000 +0000
++++ b/gcc/config/mips/linux.h	2025-11-30 02:41:57.783804804 +0000
 @@ -179,3 +179,9 @@ Boston, MA 02110-1301, USA.  */
    %{profile:-lc_p} %{!profile: -lc}}"
  
@@ -254,11 +225,10 @@ index ff268d4..97bfc38 100644
 +#undef MUSL_DYNAMIC_LINKER64
 +#define MUSL_DYNAMIC_LINKER64 "/lib/ld-musl-mips64%{EL:el}%{msoft-float:-sf}.so.1"
 +#define MUSL_DYNAMIC_LINKERN32 "/lib/ld-musl-mipsn32%{EL:el}%{msoft-float:-sf}.so.1"
-diff --git a/gcc/config/sh/linux-unwind.h b/gcc/config/sh/linux-unwind.h
-index de84a77..98d1661 100644
---- a/gcc/config/sh/linux-unwind.h
-+++ b/gcc/config/sh/linux-unwind.h
-@@ -80,10 +80,10 @@ shmedia_fallback_frame_state (struct _Unwind_Context *context,
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/sh/linux-unwind.h gcc-4.2.1-0001-musl/gcc/config/sh/linux-unwind.h
+--- a/gcc/config/sh/linux-unwind.h	2006-03-16 02:44:10.000000000 +0000
++++ b/gcc/config/sh/linux-unwind.h	2025-11-30 02:41:57.784139623 +0000
+@@ -80,10 +80,10 @@ shmedia_fallback_frame_state (struct _Un
  	   && (*(unsigned long *) (pc+11)  == 0x6ff0fff0))
      {
        struct rt_sigframe {
@@ -272,7 +242,7 @@ index de84a77..98d1661 100644
        } *rt_ = context->cfa;
        /* The void * cast is necessary to avoid an aliasing warning.
           The aliasing warning is correct, but should not be a problem
-@@ -179,8 +179,8 @@ sh_fallback_frame_state (struct _Unwind_Context *context,
+@@ -179,8 +179,8 @@ sh_fallback_frame_state (struct _Unwind_
  		&& (*(unsigned short *) (pc+14)  == 0x00ad))))
      {
        struct rt_sigframe {
@@ -283,10 +253,9 @@ index de84a77..98d1661 100644
        } *rt_ = context->cfa;
        /* The void * cast is necessary to avoid an aliasing warning.
           The aliasing warning is correct, but should not be a problem
-diff --git a/gcc/config/sh/linux.h b/gcc/config/sh/linux.h
-index 94c3166..306a08c 100644
---- a/gcc/config/sh/linux.h
-+++ b/gcc/config/sh/linux.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config/sh/linux.h gcc-4.2.1-0001-musl/gcc/config/sh/linux.h
+--- a/gcc/config/sh/linux.h	2006-02-18 11:12:51.000000000 +0000
++++ b/gcc/config/sh/linux.h	2025-11-30 02:41:57.784545122 +0000
 @@ -48,6 +48,29 @@ Boston, MA 02110-1301, USA.  */
  
  #define TARGET_ASM_FILE_END file_end_indicate_exec_stack
@@ -317,10 +286,29 @@ index 94c3166..306a08c 100644
  #define GLIBC_DYNAMIC_LINKER "/lib/ld-linux.so.2"
  
  #undef SUBTARGET_LINK_EMUL_SUFFIX
-diff --git a/gcc/unwind-dw2-fde-glibc.c b/gcc/unwind-dw2-fde-glibc.c
-index 25bf2bb..59f7615 100644
---- a/gcc/unwind-dw2-fde-glibc.c
-+++ b/gcc/unwind-dw2-fde-glibc.c
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/config.gcc gcc-4.2.1-0001-musl/gcc/config.gcc
+--- a/gcc/config.gcc	2007-02-03 05:25:20.000000000 +0000
++++ b/gcc/config.gcc	2025-11-30 02:41:57.781381800 +0000
+@@ -468,11 +468,14 @@ case ${target} in
+   esac
+   tmake_file="t-slibgcc-elf-ver t-linux"
+   case ${target} in
++    *-*-*musl*)
++      tm_defines="${tm_defines} UCLIBC_DEFAULT=0 MUSL_DEFAULT=1"
++      ;;
+     *-*-*uclibc*)
+-      tm_defines="${tm_defines} UCLIBC_DEFAULT=1"
++      tm_defines="${tm_defines} UCLIBC_DEFAULT=1 MUSL_DEFAULT=0"
+       ;;
+     *)
+-      tm_defines="${tm_defines} UCLIBC_DEFAULT=0"
++      tm_defines="${tm_defines} UCLIBC_DEFAULT=0 MUSL_DEFAULT=0"
+       ;;
+   esac
+   # Assume that glibc or uClibc are being used and so __cxa_atexit is provided.
+diff -ru --no-dereference --show-c-function gcc-4.2.1/gcc/unwind-dw2-fde-glibc.c gcc-4.2.1-0001-musl/gcc/unwind-dw2-fde-glibc.c
+--- a/gcc/unwind-dw2-fde-glibc.c	2005-12-15 16:17:50.000000000 +0000
++++ b/gcc/unwind-dw2-fde-glibc.c	2025-11-30 02:41:57.784861782 +0000
 @@ -49,7 +49,7 @@
  #include "gthr.h"
  
@@ -330,10 +318,9 @@ index 25bf2bb..59f7615 100644
  	|| (__GLIBC__ == 2 && __GLIBC_MINOR__ == 2 && defined(DT_CONFIG)))
  
  #ifndef __RELOC_POINTER
-diff --git a/libstdc++-v3/config/os/generic/os_defines.h b/libstdc++-v3/config/os/generic/os_defines.h
-index bcc533c..a9bfded 100644
---- a/libstdc++-v3/config/os/generic/os_defines.h
-+++ b/libstdc++-v3/config/os/generic/os_defines.h
+diff -ru --no-dereference --show-c-function gcc-4.2.1/libstdc++-v3/config/os/generic/os_defines.h gcc-4.2.1-0001-musl/libstdc++-v3/config/os/generic/os_defines.h
+--- a/libstdc++-v3/config/os/generic/os_defines.h	2006-12-07 09:33:51.000000000 +0000
++++ b/libstdc++-v3/config/os/generic/os_defines.h	2025-11-30 02:41:57.785211477 +0000
 @@ -38,4 +38,9 @@
  // System-specific #define, typedefs, corrections, etc, go here.  This
  // file will come before all others.
@@ -344,10 +331,9 @@ index bcc533c..a9bfded 100644
 +#define _GLIBCXX_GTHREAD_USE_WEAK 0
 +
  #endif
-diff --git a/libstdc++-v3/configure.host b/libstdc++-v3/configure.host
-index 441eb4c..37e80ab 100644
---- a/libstdc++-v3/configure.host
-+++ b/libstdc++-v3/configure.host
+diff -ru --no-dereference --show-c-function gcc-4.2.1/libstdc++-v3/configure.host gcc-4.2.1-0001-musl/libstdc++-v3/configure.host
+--- a/libstdc++-v3/configure.host	2006-07-14 22:41:43.000000000 +0000
++++ b/libstdc++-v3/configure.host	2025-11-30 02:41:57.785495801 +0000
 @@ -210,6 +210,9 @@ case "${host_os}" in
    freebsd*)
      os_include_dir="os/bsd/freebsd"

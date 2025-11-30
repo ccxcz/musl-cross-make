@@ -1,8 +1,7 @@
-diff --git a/bfd/elf32-arm.c b/bfd/elf32-arm.c
-index bb53e039e3..d52c046979 100644
---- a/bfd/elf32-arm.c
-+++ b/bfd/elf32-arm.c
-@@ -12027,9 +12027,9 @@ elf32_arm_final_link_relocate (reloc_howto_type *	    howto,
+diff -ru --no-dereference --show-c-function binutils-2.25.1-0009-arm-pie-tls/bfd/elf32-arm.c binutils-2.25.1-0010-arm-tlsdesc-64bithost/bfd/elf32-arm.c
+--- a/bfd/elf32-arm.c	2025-11-30 01:39:46.872327025 +0000
++++ b/bfd/elf32-arm.c	2025-11-30 01:39:51.095637183 +0000
+@@ -9803,9 +9803,9 @@ elf32_arm_final_link_relocate (reloc_how
  	    unsigned long data, insn;
  	    unsigned thumb;
  

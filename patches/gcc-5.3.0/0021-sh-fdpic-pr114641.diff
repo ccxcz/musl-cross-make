@@ -1,6 +1,7 @@
---- gcc-11.4.0/gcc/config/sh/sh.c.orig	2024-04-04 05:52:42.125373614 +0900
-+++ gcc-11.4.0/gcc/config/sh/sh.c	2024-04-04 22:54:01.875106654 +0900
-@@ -9147,7 +9147,7 @@
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0020-powerpcspe-musl-ldsoname/gcc/config/sh/sh.c gcc-5.3.0-0021-sh-fdpic-pr114641/gcc/config/sh/sh.c
+--- a/gcc/config/sh/sh.c	2025-11-30 02:46:51.000000000 +0000
++++ b/gcc/config/sh/sh.c	2025-11-30 02:50:58.198888348 +0000
+@@ -10598,7 +10598,7 @@ legitimize_pic_address (rtx orig, machin
  	{
  	  /* Weak functions may be NULL which doesn't work with
  	     GOTOFFFUNCDESC because the runtime offset is not known.  */
@@ -9,4 +10,3 @@
  	    emit_insn (gen_symGOTFUNCDESC2reg (reg, orig));
  	  else
  	    emit_insn (gen_symGOTOFFFUNCDESC2reg (reg, orig));
-

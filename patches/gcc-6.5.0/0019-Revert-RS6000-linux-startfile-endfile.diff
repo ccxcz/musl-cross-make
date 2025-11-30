@@ -1,8 +1,7 @@
-diff --git a/gcc/config/rs6000/sysv4.h b/gcc/config/rs6000/sysv4.h
-index cbee89140dd..de386291a51 100644
---- a/gcc/config/rs6000/sysv4.h
-+++ b/gcc/config/rs6000/sysv4.h
-@@ -757,34 +757,24 @@ ENDIAN_SELECT(" -mbig", " -mlittle", DEFAULT_ASM_ENDIAN)
+diff -ru --no-dereference --show-c-function gcc-6.5.0-0018-Revert-PR-driver-81523-Make-static-override-pie/gcc/config/rs6000/sysv4.h gcc-6.5.0-0019-Revert-RS6000-linux-startfile-endfile/gcc/config/rs6000/sysv4.h
+--- a/gcc/config/rs6000/sysv4.h	2017-08-29 08:27:02.000000000 +0000
++++ b/gcc/config/rs6000/sysv4.h	2025-11-30 03:02:34.661733212 +0000
+@@ -752,34 +752,24 @@ ENDIAN_SELECT(" -mbig", " -mlittle", DEF
  #define CRTOFFLOADEND ""
  #endif
  
@@ -22,18 +21,6 @@ index cbee89140dd..de386291a51 100644
 -     fvtable-verify=preinit:vtv_start_preinit.o%s; \
 -     fvtable-verify=std:vtv_start.o%s} \
 -   " CRTOFFLOADBEGIN
--
--/* ENDFILE_LINUX_SPEC should be the same as GNU_USER_TARGET_ENDFILE_SPEC
--   but with the mnewlib ecrtn.o%s selection substituted for crtn.o%s.  */
--#define ENDFILE_LINUX_SPEC \
--  "%{fvtable-verify=none:%s; \
--     fvtable-verify=preinit:vtv_end_preinit.o%s; \
--     fvtable-verify=std:vtv_end.o%s} \
--   %{static:crtend.o%s; \
--     shared|" PIE_SPEC ":crtendS.o%s; \
--     :crtend.o%s} \
--   %{mnewlib:ecrtn.o%s;:crtn.o%s} \
--   " CRTOFFLOADEND
 +#ifdef HAVE_LD_PIE
 +#define	STARTFILE_LINUX_SPEC "\
 +%{!shared: %{pg|p|profile:gcrt1.o%s;pie:Scrt1.o%s;:crt1.o%s}} \
@@ -47,7 +34,18 @@ index cbee89140dd..de386291a51 100644
 +%{static:crtbeginT.o%s;shared|pie:crtbeginS.o%s;:crtbegin.o%s} \
 +" CRTOFFLOADBEGIN
 +#endif
-+
+ 
+-/* ENDFILE_LINUX_SPEC should be the same as GNU_USER_TARGET_ENDFILE_SPEC
+-   but with the mnewlib ecrtn.o%s selection substituted for crtn.o%s.  */
+-#define ENDFILE_LINUX_SPEC \
+-  "%{fvtable-verify=none:%s; \
+-     fvtable-verify=preinit:vtv_end_preinit.o%s; \
+-     fvtable-verify=std:vtv_end.o%s} \
+-   %{static:crtend.o%s; \
+-     shared|" PIE_SPEC ":crtendS.o%s; \
+-     :crtend.o%s} \
+-   %{mnewlib:ecrtn.o%s;:crtn.o%s} \
+-   " CRTOFFLOADEND
 +#define	ENDFILE_LINUX_SPEC "\
 +%{shared|pie:crtendS.o%s;:crtend.o%s} \
 +%{mnewlib:ecrtn.o%s;:crtn.o%s} \

@@ -1,6 +1,7 @@
---- gcc-9.2.0.orig/gcc/config/m68k/m68k.md	2019-01-01 07:31:55.000000000 -0500
-+++ gcc-9.2.0/gcc/config/m68k/m68k.md	2020-07-01 15:57:20.528408009 -0400
-@@ -4126,13 +4126,13 @@
+diff -ru --no-dereference --show-c-function gcc-7.5.0-0020-pr93402/gcc/config/m68k/m68k.md gcc-7.5.0-0021-m68k-sqrt/gcc/config/m68k/m68k.md
+--- a/gcc/config/m68k/m68k.md	2017-06-20 10:27:32.000000000 +0000
++++ b/gcc/config/m68k/m68k.md	2025-11-30 03:16:18.457212678 +0000
+@@ -4114,13 +4114,13 @@
  (define_expand "sqrt<mode>2"
    [(set (match_operand:FP 0 "nonimmediate_operand" "")
  	(sqrt:FP (match_operand:FP 1 "general_operand" "")))]

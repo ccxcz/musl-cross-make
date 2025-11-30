@@ -1,8 +1,7 @@
-diff --git a/gcc/configure b/gcc/configure
-index 3dcf7752b7f..78aaa36dce6 100755
---- a/gcc/configure
-+++ b/gcc/configure
-@@ -29356,6 +29356,15 @@ if test "${with_long_double_128+set}" = set; then :
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0009-microblaze-pr65649/gcc/configure gcc-9.4.0-0010-ldbl128-config/gcc/configure
+--- a/gcc/configure	2021-06-01 07:53:40.000000000 +0000
++++ b/gcc/configure	2025-11-30 03:33:04.845023512 +0000
+@@ -29389,6 +29389,15 @@ if test "${with_long_double_128+set}" =
    withval=$with_long_double_128; gcc_cv_target_ldbl128="$with_long_double_128"
  else
  
@@ -18,7 +17,7 @@ index 3dcf7752b7f..78aaa36dce6 100755
  if test $glibc_version_major -gt 2 \
    || ( test $glibc_version_major -eq 2 && test $glibc_version_minor -ge 4 ); then :
    gcc_cv_target_ldbl128=yes
-@@ -29367,6 +29376,10 @@ else
+@@ -29400,6 +29409,10 @@ else
        && gcc_cv_target_ldbl128=yes
  
  fi
@@ -29,11 +28,10 @@ index 3dcf7752b7f..78aaa36dce6 100755
  fi
  
      ;;
-diff --git a/gcc/configure.ac b/gcc/configure.ac
-index 51f520c1508..a6498239698 100644
---- a/gcc/configure.ac
-+++ b/gcc/configure.ac
-@@ -6020,13 +6020,25 @@ case "$target" in
+diff -ru --no-dereference --show-c-function gcc-9.4.0-0009-microblaze-pr65649/gcc/configure.ac gcc-9.4.0-0010-ldbl128-config/gcc/configure.ac
+--- a/gcc/configure.ac	2021-06-01 07:53:04.000000000 +0000
++++ b/gcc/configure.ac	2025-11-30 03:33:04.845597467 +0000
+@@ -6024,13 +6024,25 @@ case "$target" in
      AC_ARG_WITH(long-double-128,
        [AS_HELP_STRING([--with-long-double-128],
  		      [use 128-bit long double by default])],

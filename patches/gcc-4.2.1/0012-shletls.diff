@@ -1,6 +1,7 @@
---- gcc-4.2.1/gcc/config/sh/sh.c.orig	2015-11-06 04:41:52.683021006 +0000
-+++ gcc-4.2.1/gcc/config/sh/sh.c	2015-11-06 04:42:00.643020520 +0000
-@@ -8343,6 +8343,7 @@ nonpic_symbol_mentioned_p (rtx x)
+diff -ru --no-dereference --show-c-function gcc-4.2.1-0011-inhibitlibc/gcc/config/sh/sh.c gcc-4.2.1-0012-shletls/gcc/config/sh/sh.c
+--- a/gcc/config/sh/sh.c	2007-05-20 23:27:22.000000000 +0000
++++ b/gcc/config/sh/sh.c	2025-11-30 02:43:20.198068270 +0000
+@@ -8342,6 +8342,7 @@ nonpic_symbol_mentioned_p (rtx x)
  	  || XINT (x, 1) == UNSPEC_GOTPLT
  	  || XINT (x, 1) == UNSPEC_GOTTPOFF
  	  || XINT (x, 1) == UNSPEC_DTPOFF

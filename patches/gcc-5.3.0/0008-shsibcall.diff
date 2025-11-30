@@ -1,25 +1,26 @@
---- a/gcc/config/sh/sh.md
-+++ b/gcc/config/sh/sh.md
-@@ -10476,7 +10476,7 @@
-        (call (mem:SI (match_operand:SI 1 "symbol_ref_operand" ""))
-              (match_operand 2 "" "")))
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0007-fdpic/gcc/config/sh/sh.md gcc-5.3.0-0008-shsibcall/gcc/config/sh/sh.md
+--- a/gcc/config/sh/sh.md	2025-11-30 02:46:51.093577658 +0000
++++ b/gcc/config/sh/sh.md	2025-11-30 02:47:14.630115170 +0000
+@@ -10443,7 +10443,7 @@ label:
+ 	(call (mem:SI (match_operand:SI 1 "symbol_ref_operand" ""))
+ 	      (match_operand 2 "" "")))
     (use (reg:SI FPSCR_MODES_REG))
 -   (clobber (match_scratch:SI 3 "=&k"))
 +   (clobber (reg:SI R1_REG))
     (return)]
    "TARGET_SH2 && !TARGET_FDPIC"
    "#"
-@@ -10491,6 +10495,8 @@
+@@ -10453,6 +10453,8 @@ label:
    rtx lab = PATTERN (gen_call_site ());
    rtx call_insn;
-
+ 
 +  operands[3] =  gen_rtx_REG (SImode, R1_REG);
 +
    sh_expand_sym_label2reg (operands[3], operands[1], lab, true);
    call_insn = emit_call_insn (gen_sibcall_valuei_pcrel (operands[0],
-                                                        operands[3],
-@@ -10511,7 +10519,7 @@
-              (match_operand 2)))
+ 							operands[3],
+@@ -10473,7 +10475,7 @@ label:
+ 	      (match_operand 2)))
     (use (reg:SI FPSCR_MODES_REG))
     (use (reg:SI PIC_REG))
 -   (clobber (match_scratch:SI 3 "=k"))
@@ -27,13 +28,12 @@
     (return)]
    "TARGET_SH2 && TARGET_FDPIC"
    "#"
-@@ -10520,6 +10528,8 @@
+@@ -10482,6 +10484,8 @@ label:
  {
    rtx lab = PATTERN (gen_call_site ());
-
+ 
 +  operands[3] =  gen_rtx_REG (SImode, R1_REG);
 +
    sh_expand_sym_label2reg (operands[3], operands[1], lab, true);
    rtx i = emit_call_insn (gen_sibcall_valuei_pcrel_fdpic (operands[0],
-                                                          operands[3],
-
+ 							  operands[3],

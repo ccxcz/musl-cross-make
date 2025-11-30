@@ -1,6 +1,7 @@
---- a/gcc/config/sh/sh-protos.h	
-+++ a/gcc/config/sh/sh-protos.h	
-@@ -159,6 +159,7 @@ extern int sh_eval_treg_value (rtx op);
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0001-musl/gcc/config/sh/sh-protos.h gcc-5.3.0-0002-pr66609/gcc/config/sh/sh-protos.h
+--- a/gcc/config/sh/sh-protos.h	2015-09-28 13:44:32.000000000 +0000
++++ b/gcc/config/sh/sh-protos.h	2025-11-30 02:44:55.424212388 +0000
+@@ -160,6 +160,7 @@ extern int sh_eval_treg_value (rtx op);
  extern HOST_WIDE_INT sh_disp_addr_displacement (rtx mem_op);
  extern int sh_max_mov_insn_displacement (machine_mode mode, bool consider_sh2a);
  extern bool sh_movsf_ie_ra_split_p (rtx, rtx, rtx);
@@ -8,9 +9,10 @@
  
  /* Result value of sh_find_set_of_reg.  */
  struct set_of_reg
---- a/gcc/config/sh/sh.c	
-+++ a/gcc/config/sh/sh.c	
-@@ -1604,6 +1604,10 @@ sh_asm_output_addr_const_extra (FILE *file, rtx x)
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0001-musl/gcc/config/sh/sh.c gcc-5.3.0-0002-pr66609/gcc/config/sh/sh.c
+--- a/gcc/config/sh/sh.c	2015-10-03 15:20:58.000000000 +0000
++++ b/gcc/config/sh/sh.c	2025-11-30 02:44:55.427545703 +0000
+@@ -1650,6 +1650,10 @@ sh_asm_output_addr_const_extra (FILE *fi
  	  output_addr_const (file, XVECEXP (x, 0, 0));
  	  fputs ("@GOTPLT", file);
  	  break;
@@ -21,7 +23,7 @@
  	case UNSPEC_DTPOFF:
  	  output_addr_const (file, XVECEXP (x, 0, 0));
  	  fputs ("@DTPOFF", file);
-@@ -10441,6 +10445,7 @@ nonpic_symbol_mentioned_p (rtx x)
+@@ -10465,6 +10469,7 @@ nonpic_symbol_mentioned_p (rtx x)
  	  || XINT (x, 1) == UNSPEC_DTPOFF
  	  || XINT (x, 1) == UNSPEC_TPOFF
  	  || XINT (x, 1) == UNSPEC_PLT
@@ -29,7 +31,7 @@
  	  || XINT (x, 1) == UNSPEC_SYMOFF
  	  || XINT (x, 1) == UNSPEC_PCREL_SYMOFF))
      return false;
-@@ -10714,7 +10719,8 @@ sh_delegitimize_address (rtx orig_x)
+@@ -10738,7 +10743,8 @@ sh_delegitimize_address (rtx orig_x)
  		  rtx symplt = XEXP (XVECEXP (y, 0, 0), 0);
  
  		  if (GET_CODE (symplt) == UNSPEC
@@ -39,7 +41,7 @@
  		    return XVECEXP (symplt, 0, 0);
  		}
  	    }
-@@ -11702,9 +11708,24 @@ sh_function_ok_for_sibcall (tree decl, tree exp ATTRIBUTE_UNUSED)
+@@ -11726,9 +11732,24 @@ sh_function_ok_for_sibcall (tree decl, t
  	      || crtl->args.info.stack_regs == 0)
  	  && ! sh_cfun_interrupt_handler_p ()
  	  && (! flag_pic
@@ -65,9 +67,10 @@
  
  /* Machine specific built-in functions.  */
  
---- a/gcc/config/sh/sh.md	
-+++ a/gcc/config/sh/sh.md	
-@@ -135,6 +135,7 @@ 
+diff -ru --no-dereference --show-c-function gcc-5.3.0-0001-musl/gcc/config/sh/sh.md gcc-5.3.0-0002-pr66609/gcc/config/sh/sh.md
+--- a/gcc/config/sh/sh.md	2015-11-16 14:22:10.000000000 +0000
++++ b/gcc/config/sh/sh.md	2025-11-30 02:44:55.434212333 +0000
+@@ -135,6 +135,7 @@
    UNSPEC_PLT
    UNSPEC_CALLER
    UNSPEC_GOTPLT
@@ -75,7 +78,7 @@
    UNSPEC_ICACHE
    UNSPEC_INIT_TRAMP
    UNSPEC_FCOSA
-@@ -9470,11 +9471,8 @@ label:
+@@ -9526,11 +9527,8 @@ label:
    [(const_int 0)]
  {
    rtx lab = PATTERN (gen_call_site ());
@@ -89,7 +92,7 @@
    emit_call_insn (gen_calli_pcrel (operands[2], operands[1], copy_rtx (lab)));
    DONE;
  }
-@@ -9605,10 +9603,7 @@ label:
+@@ -9661,10 +9659,7 @@ label:
  {
    rtx lab = PATTERN (gen_call_site ());
  
@@ -101,7 +104,7 @@
    emit_call_insn (gen_call_valuei_pcrel (operands[0], operands[3],
  					 operands[2], copy_rtx (lab)));
    DONE;
-@@ -10008,7 +10003,7 @@ label:
+@@ -10064,7 +10059,7 @@ label:
    rtx lab = PATTERN (gen_call_site ());
    rtx call_insn;
  
@@ -110,7 +113,7 @@
    call_insn = emit_call_insn (gen_sibcalli_pcrel (operands[2], operands[1],
  						  copy_rtx (lab)));
    SIBLING_CALL_P (call_insn) = 1;
-@@ -10200,7 +10195,7 @@ label:
+@@ -10256,7 +10251,7 @@ label:
    rtx lab = PATTERN (gen_call_site ());
    rtx call_insn;
  
@@ -119,7 +122,7 @@
    call_insn = emit_call_insn (gen_sibcall_valuei_pcrel (operands[0],
  							operands[3],
  							operands[2],
-@@ -10748,6 +10743,16 @@ label:
+@@ -10804,6 +10799,16 @@ label:
  			     UNSPEC_SYMOFF)))]
    "TARGET_SH1" "")
  
